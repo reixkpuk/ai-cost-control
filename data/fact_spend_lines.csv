@@ -1,0 +1,887 @@
+line_id,month,version,source,vendor,category,use_case,business_unit,tagged,shadow,amount_usd,note
+L000001,2025-01,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,14121.38,920 coding assistant seats
+L000002,2025-01,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,6185.84,500 office copilot seats
+L000003,2025-01,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,47096.56,Fraud model training and inference
+L000004,2025-01,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,22393.46,"Gateway, vector store, evaluation and observability"
+L000005,2025-01,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,201324.46,14 FTE AI platform team
+L000006,2025-01,Actual,SAAS_AP,V-C,SEATS,,,false,false,21758.62,Untagged usage on invoice
+L000007,2025-01,Actual,SAAS_AP,V-D,SEATS,,,false,false,8814.16,Untagged usage on invoice
+L000008,2025-01,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,31557.49,Untagged usage on invoice
+L000009,2025-01,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,38061.78,Untagged usage on invoice
+L000010,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,6191.21,AI subscriptions found by AP and card scan
+L000011,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,1504.83,AI subscriptions found by AP and card scan
+L000012,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1015.29,AI subscriptions found by AP and card scan
+L000013,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,713.94,AI subscriptions found by AP and card scan
+L000014,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1441.96,AI subscriptions found by AP and card scan
+L000015,2025-01,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,2401.15,AI subscriptions found by AP and card scan
+L000016,2025-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,2367.28,Frontier model tokens
+L000017,2025-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,76.93,Small model tokens
+L000018,2025-02,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,13681.53,920 coding assistant seats
+L000019,2025-02,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,7416.30,500 office copilot seats
+L000020,2025-02,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,46367.97,Fraud model training and inference
+L000021,2025-02,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,25144.41,"Gateway, vector store, evaluation and observability"
+L000022,2025-02,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,202947.00,14 FTE AI platform team
+L000023,2025-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,2862.00,Untagged usage on invoice
+L000024,2025-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,102.36,Untagged usage on invoice
+L000025,2025-02,Actual,SAAS_AP,V-C,SEATS,,,false,false,22198.47,Untagged usage on invoice
+L000026,2025-02,Actual,SAAS_AP,V-D,SEATS,,,false,false,7583.70,Untagged usage on invoice
+L000027,2025-02,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,27047.03,Untagged usage on invoice
+L000028,2025-02,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,34026.04,Untagged usage on invoice
+L000029,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,3025.09,AI subscriptions found by AP and card scan
+L000030,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2110.44,AI subscriptions found by AP and card scan
+L000031,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1058.70,AI subscriptions found by AP and card scan
+L000032,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,817.78,AI subscriptions found by AP and card scan
+L000033,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1037.64,AI subscriptions found by AP and card scan
+L000034,2025-02,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3575.94,AI subscriptions found by AP and card scan
+L000035,2025-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,3847.37,Frontier model tokens
+L000036,2025-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,108.08,Small model tokens
+L000037,2025-03,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,16077.73,920 coding assistant seats
+L000038,2025-03,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,6340.18,500 office copilot seats
+L000039,2025-03,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,45026.35,Fraud model training and inference
+L000040,2025-03,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,28903.13,"Gateway, vector store, evaluation and observability"
+L000041,2025-03,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,205633.36,14 FTE AI platform team
+L000042,2025-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,3584.39,Untagged usage on invoice
+L000043,2025-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,146.72,Untagged usage on invoice
+L000044,2025-03,Actual,SAAS_AP,V-C,SEATS,,,false,false,19802.27,Untagged usage on invoice
+L000045,2025-03,Actual,SAAS_AP,V-D,SEATS,,,false,false,8659.82,Untagged usage on invoice
+L000046,2025-03,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,29965.78,Untagged usage on invoice
+L000047,2025-03,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,30718.69,Untagged usage on invoice
+L000048,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,5643.91,AI subscriptions found by AP and card scan
+L000049,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2105.76,AI subscriptions found by AP and card scan
+L000050,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1582.92,AI subscriptions found by AP and card scan
+L000051,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,290.48,AI subscriptions found by AP and card scan
+L000052,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1861.49,AI subscriptions found by AP and card scan
+L000053,2025-03,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,2121.43,AI subscriptions found by AP and card scan
+L000054,2025-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,253.27,Frontier model tokens
+L000055,2025-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,14.93,Small model tokens
+L000056,2025-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,6160.41,Frontier model tokens
+L000057,2025-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,174.71,Small model tokens
+L000058,2025-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,1854.37,Coding agent tokens (frontier)
+L000059,2025-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,29.20,Coding agent tokens (small)
+L000060,2025-04,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,8095.09,Agent sandboxes and orchestration
+L000061,2025-04,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,16904.65,920 coding assistant seats
+L000062,2025-04,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,7443.91,500 office copilot seats
+L000063,2025-04,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,53622.55,Fraud model training and inference
+L000064,2025-04,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,27316.85,"Gateway, vector store, evaluation and observability"
+L000065,2025-04,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,203161.61,14 FTE AI platform team
+L000066,2025-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,6607.48,Untagged usage on invoice
+L000067,2025-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,224.49,Untagged usage on invoice
+L000068,2025-04,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,44450.34,Untagged usage on invoice
+L000069,2025-04,Actual,SAAS_AP,V-C,SEATS,,,false,false,18975.35,Untagged usage on invoice
+L000070,2025-04,Actual,SAAS_AP,V-D,SEATS,,,false,false,7556.09,Untagged usage on invoice
+L000071,2025-04,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,29209.82,Untagged usage on invoice
+L000072,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,3092.08,AI subscriptions found by AP and card scan
+L000073,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,3175.08,AI subscriptions found by AP and card scan
+L000074,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1992.54,AI subscriptions found by AP and card scan
+L000075,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,673.48,AI subscriptions found by AP and card scan
+L000076,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1000.28,AI subscriptions found by AP and card scan
+L000077,2025-04,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3640.66,AI subscriptions found by AP and card scan
+L000078,2025-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,383.35,Frontier model tokens
+L000079,2025-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,21.12,Small model tokens
+L000080,2025-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,6685.89,Frontier model tokens
+L000081,2025-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,230.94,Small model tokens
+L000082,2025-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,2813.54,Coding agent tokens (frontier)
+L000083,2025-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,44.56,Coding agent tokens (small)
+L000084,2025-05,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,8621.92,Agent sandboxes and orchestration
+L000085,2025-05,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,18184.08,920 coding assistant seats
+L000086,2025-05,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,28658.19,2000 office copilot seats
+L000087,2025-05,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,55463.59,Fraud model training and inference
+L000088,2025-05,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,30445.44,"Gateway, vector store, evaluation and observability"
+L000089,2025-05,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,315733.46,22 FTE AI platform team
+L000090,2025-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,9766.39,Untagged usage on invoice
+L000091,2025-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,280.43,Untagged usage on invoice
+L000092,2025-05,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,39463.68,Untagged usage on invoice
+L000093,2025-05,Actual,SAAS_AP,V-C,SEATS,,,false,false,17695.92,Untagged usage on invoice
+L000094,2025-05,Actual,SAAS_AP,V-D,SEATS,,,false,false,31341.81,Untagged usage on invoice
+L000095,2025-05,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,26481.43,Untagged usage on invoice
+L000096,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,2538.39,AI subscriptions found by AP and card scan
+L000097,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2315.67,AI subscriptions found by AP and card scan
+L000098,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1920.25,AI subscriptions found by AP and card scan
+L000099,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,934.45,AI subscriptions found by AP and card scan
+L000100,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,3079.15,AI subscriptions found by AP and card scan
+L000101,2025-05,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3533.42,AI subscriptions found by AP and card scan
+L000102,2025-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,653.12,Frontier model tokens
+L000103,2025-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,31.82,Small model tokens
+L000104,2025-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,1272.11,Frontier model tokens
+L000105,2025-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,11.76,Small model tokens
+L000106,2025-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,11789.25,Frontier model tokens
+L000107,2025-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,386.82,Small model tokens
+L000108,2025-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,4570.93,Coding agent tokens (frontier)
+L000109,2025-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,65.45,Coding agent tokens (small)
+L000110,2025-06,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,9314.60,Agent sandboxes and orchestration
+L000111,2025-06,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,18661.80,920 coding assistant seats
+L000112,2025-06,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,28965.66,2000 office copilot seats
+L000113,2025-06,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,60872.61,Fraud model training and inference
+L000114,2025-06,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,27138.07,"Gateway, vector store, evaluation and observability"
+L000115,2025-06,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,325781.41,22 FTE AI platform team
+L000116,2025-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,12732.63,Untagged usage on invoice
+L000117,2025-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,375.98,Untagged usage on invoice
+L000118,2025-06,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,41522.19,Untagged usage on invoice
+L000119,2025-06,Actual,SAAS_AP,V-C,SEATS,,,false,false,17218.20,Untagged usage on invoice
+L000120,2025-06,Actual,SAAS_AP,V-D,SEATS,,,false,false,31034.34,Untagged usage on invoice
+L000121,2025-06,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,25389.85,Untagged usage on invoice
+L000122,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4343.71,AI subscriptions found by AP and card scan
+L000123,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2926.48,AI subscriptions found by AP and card scan
+L000124,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1334.69,AI subscriptions found by AP and card scan
+L000125,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,942.03,AI subscriptions found by AP and card scan
+L000126,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1799.86,AI subscriptions found by AP and card scan
+L000127,2025-06,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3460.20,AI subscriptions found by AP and card scan
+L000128,2025-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,779.80,Frontier model tokens
+L000129,2025-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,35.68,Small model tokens
+L000130,2025-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,1449.41,Frontier model tokens
+L000131,2025-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,12.55,Small model tokens
+L000132,2025-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,10606.20,Frontier model tokens
+L000133,2025-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,375.69,Small model tokens
+L000134,2025-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,4330.42,Coding agent tokens (frontier)
+L000135,2025-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,52.76,Coding agent tokens (small)
+L000136,2025-07,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,10346.39,Agent sandboxes and orchestration
+L000137,2025-07,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,20343.80,920 coding assistant seats
+L000138,2025-07,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,33946.47,2000 office copilot seats
+L000139,2025-07,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,57287.64,Fraud model training and inference
+L000140,2025-07,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,73437.76,"Gateway, vector store, evaluation and observability"
+L000141,2025-07,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,317731.91,22 FTE AI platform team
+L000142,2025-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,13294.47,Untagged usage on invoice
+L000143,2025-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,320.66,Untagged usage on invoice
+L000144,2025-07,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,76712.09,Untagged usage on invoice
+L000145,2025-07,Actual,SAAS_AP,V-C,SEATS,,,false,false,15536.20,Untagged usage on invoice
+L000146,2025-07,Actual,SAAS_AP,V-D,SEATS,,,false,false,26053.53,Untagged usage on invoice
+L000147,2025-07,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,27100.32,Untagged usage on invoice
+L000148,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,6925.32,AI subscriptions found by AP and card scan
+L000149,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2518.90,AI subscriptions found by AP and card scan
+L000150,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1206.07,AI subscriptions found by AP and card scan
+L000151,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,984.53,AI subscriptions found by AP and card scan
+L000152,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2841.56,AI subscriptions found by AP and card scan
+L000153,2025-07,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,4888.81,AI subscriptions found by AP and card scan
+L000154,2025-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,1181.32,Frontier model tokens
+L000155,2025-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,55.44,Small model tokens
+L000156,2025-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,1809.51,Frontier model tokens
+L000157,2025-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,16.75,Small model tokens
+L000158,2025-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,17208.33,Frontier model tokens
+L000159,2025-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,577.99,Small model tokens
+L000160,2025-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,6530.26,Coding agent tokens (frontier)
+L000161,2025-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,73.74,Coding agent tokens (small)
+L000162,2025-08,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,10585.92,Agent sandboxes and orchestration
+L000163,2025-08,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,21348.29,920 coding assistant seats
+L000164,2025-08,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,36167.86,2000 office copilot seats
+L000165,2025-08,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,58696.32,Fraud model training and inference
+L000166,2025-08,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,77682.71,"Gateway, vector store, evaluation and observability"
+L000167,2025-08,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,319671.55,22 FTE AI platform team
+L000168,2025-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,16915.94,Untagged usage on invoice
+L000169,2025-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,449.90,Untagged usage on invoice
+L000170,2025-08,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,67916.76,Untagged usage on invoice
+L000171,2025-08,Actual,SAAS_AP,V-C,SEATS,,,false,false,14531.71,Untagged usage on invoice
+L000172,2025-08,Actual,SAAS_AP,V-D,SEATS,,,false,false,23832.14,Untagged usage on invoice
+L000173,2025-08,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,23670.68,Untagged usage on invoice
+L000174,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,2917.18,AI subscriptions found by AP and card scan
+L000175,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,4323.36,AI subscriptions found by AP and card scan
+L000176,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2098.47,AI subscriptions found by AP and card scan
+L000177,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,887.21,AI subscriptions found by AP and card scan
+L000178,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,3305.31,AI subscriptions found by AP and card scan
+L000179,2025-08,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3361.01,AI subscriptions found by AP and card scan
+L000180,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,9534.79,Frontier model tokens
+L000181,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,194.10,Small model tokens
+L000182,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,1746.22,Frontier model tokens
+L000183,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,85.15,Small model tokens
+L000184,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,2831.50,Frontier model tokens
+L000185,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,21.80,Small model tokens
+L000186,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,20026.82,Frontier model tokens
+L000187,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,690.63,Small model tokens
+L000188,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,7959.66,Coding agent tokens (frontier)
+L000189,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,108.92,Coding agent tokens (small)
+L000190,2025-09,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,9908.44,Agent sandboxes and orchestration
+L000191,2025-09,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,18660.26,920 coding assistant seats
+L000192,2025-09,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,36546.39,2000 office copilot seats
+L000193,2025-09,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,65797.96,Fraud model training and inference
+L000194,2025-09,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,83106.71,"Gateway, vector store, evaluation and observability"
+L000195,2025-09,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,322802.19,22 FTE AI platform team
+L000196,2025-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,27400.11,Untagged usage on invoice
+L000197,2025-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,618.99,Untagged usage on invoice
+L000198,2025-09,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,64542.46,Untagged usage on invoice
+L000199,2025-09,Actual,SAAS_AP,V-C,SEATS,,,false,false,17219.74,Untagged usage on invoice
+L000200,2025-09,Actual,SAAS_AP,V-D,SEATS,,,false,false,23453.61,Untagged usage on invoice
+L000201,2025-09,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,21464.57,Untagged usage on invoice
+L000202,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,8621.71,AI subscriptions found by AP and card scan
+L000203,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,1392.02,AI subscriptions found by AP and card scan
+L000204,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1784.16,AI subscriptions found by AP and card scan
+L000205,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1661.99,AI subscriptions found by AP and card scan
+L000206,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2870.68,AI subscriptions found by AP and card scan
+L000207,2025-09,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3040.35,AI subscriptions found by AP and card scan
+L000208,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,13572.87,Frontier model tokens
+L000209,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,255.21,Small model tokens
+L000210,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,2439.49,Frontier model tokens
+L000211,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,118.03,Small model tokens
+L000212,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,3552.71,Frontier model tokens
+L000213,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,31.21,Small model tokens
+L000214,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29257.48,Frontier model tokens
+L000215,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,911.97,Small model tokens
+L000216,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,11720.49,Coding agent tokens (frontier)
+L000217,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,151.05,Coding agent tokens (small)
+L000218,2025-10,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,10798.55,Agent sandboxes and orchestration
+L000219,2025-10,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,18902.24,870 coding assistant seats
+L000220,2025-10,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,34234.28,2000 office copilot seats
+L000221,2025-10,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,69296.22,Fraud model training and inference
+L000222,2025-10,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,87669.05,"Gateway, vector store, evaluation and observability"
+L000223,2025-10,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,437107.52,30 FTE AI platform team
+L000224,2025-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,30471.54,Untagged usage on invoice
+L000225,2025-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,784.49,Untagged usage on invoice
+L000226,2025-10,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,65598.91,Untagged usage on invoice
+L000227,2025-10,Actual,SAAS_AP,V-C,SEATS,,,false,false,15027.76,Untagged usage on invoice
+L000228,2025-10,Actual,SAAS_AP,V-D,SEATS,,,false,false,25765.72,Untagged usage on invoice
+L000229,2025-10,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,19266.90,Untagged usage on invoice
+L000230,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4488.87,AI subscriptions found by AP and card scan
+L000231,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,3354.14,AI subscriptions found by AP and card scan
+L000232,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2233.60,AI subscriptions found by AP and card scan
+L000233,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1024.99,AI subscriptions found by AP and card scan
+L000234,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,3064.56,AI subscriptions found by AP and card scan
+L000235,2025-10,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,5023.46,AI subscriptions found by AP and card scan
+L000236,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,18563.70,Frontier model tokens
+L000237,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,345.98,Small model tokens
+L000238,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,3344.94,Frontier model tokens
+L000239,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,167.70,Small model tokens
+L000240,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,4748.02,Frontier model tokens
+L000241,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,37.34,Small model tokens
+L000242,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,33895.27,Frontier model tokens
+L000243,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,1107.72,Small model tokens
+L000244,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,15969.68,Coding agent tokens (frontier)
+L000245,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,207.65,Coding agent tokens (small)
+L000246,2025-11,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,12256.77,Agent sandboxes and orchestration
+L000247,2025-11,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22468.62,866 coding assistant seats
+L000248,2025-11,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,77179.11,4000 office copilot seats
+L000249,2025-11,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,62247.10,Fraud model training and inference
+L000250,2025-11,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,74549.80,"Gateway, vector store, evaluation and observability"
+L000251,2025-11,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,437074.66,30 FTE AI platform team
+L000252,2025-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,35913.11,Untagged usage on invoice
+L000253,2025-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,862.20,Untagged usage on invoice
+L000254,2025-11,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,73262.54,Untagged usage on invoice
+L000255,2025-11,Actual,SAAS_AP,V-C,SEATS,,,false,false,11305.38,Untagged usage on invoice
+L000256,2025-11,Actual,SAAS_AP,V-D,SEATS,,,false,false,42820.89,Untagged usage on invoice
+L000257,2025-11,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,21836.50,Untagged usage on invoice
+L000258,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,3861.73,AI subscriptions found by AP and card scan
+L000259,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,3850.31,AI subscriptions found by AP and card scan
+L000260,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1179.10,AI subscriptions found by AP and card scan
+L000261,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1566.51,AI subscriptions found by AP and card scan
+L000262,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,3429.44,AI subscriptions found by AP and card scan
+L000263,2025-11,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3237.76,AI subscriptions found by AP and card scan
+L000264,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,23977.14,Frontier model tokens
+L000265,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,456.37,Small model tokens
+L000266,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4237.97,Frontier model tokens
+L000267,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,213.80,Small model tokens
+L000268,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,6456.13,Frontier model tokens
+L000269,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,53.65,Small model tokens
+L000270,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,43006.83,Frontier model tokens
+L000271,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,1401.13,Small model tokens
+L000272,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,20787.42,Coding agent tokens (frontier)
+L000273,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,272.19,Coding agent tokens (small)
+L000274,2025-12,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,13756.12,Agent sandboxes and orchestration
+L000275,2025-12,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,19748.30,862 coding assistant seats
+L000276,2025-12,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,80082.96,4000 office copilot seats
+L000277,2025-12,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,74483.61,Fraud model training and inference
+L000278,2025-12,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,96253.04,"Gateway, vector store, evaluation and observability"
+L000279,2025-12,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,439215.17,30 FTE AI platform team
+L000280,2025-12,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,43099.79,Untagged usage on invoice
+L000281,2025-12,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1026.87,Untagged usage on invoice
+L000282,2025-12,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,56268.97,Untagged usage on invoice
+L000283,2025-12,Actual,SAAS_AP,V-C,SEATS,,,false,false,13869.70,Untagged usage on invoice
+L000284,2025-12,Actual,SAAS_AP,V-D,SEATS,,,false,false,39917.04,Untagged usage on invoice
+L000285,2025-12,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,18615.71,Untagged usage on invoice
+L000286,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,10507.58,AI subscriptions found by AP and card scan
+L000287,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,4923.80,AI subscriptions found by AP and card scan
+L000288,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2317.79,AI subscriptions found by AP and card scan
+L000289,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1589.05,AI subscriptions found by AP and card scan
+L000290,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,4060.30,AI subscriptions found by AP and card scan
+L000291,2025-12,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,5957.19,AI subscriptions found by AP and card scan
+L000292,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,32303.23,Frontier model tokens
+L000293,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,578.00,Small model tokens
+L000294,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5990.33,Frontier model tokens
+L000295,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,289.24,Small model tokens
+L000296,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,8073.00,Frontier model tokens
+L000297,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,59.77,Small model tokens
+L000298,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,45741.53,Frontier model tokens
+L000299,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,1501.00,Small model tokens
+L000300,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,26389.08,Coding agent tokens (frontier)
+L000301,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,355.88,Coding agent tokens (small)
+L000302,2026-01,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,13446.97,Agent sandboxes and orchestration
+L000303,2026-01,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,21218.42,858 coding assistant seats
+L000304,2026-01,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,78203.97,4000 office copilot seats
+L000305,2026-01,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,62579.70,Fraud model training and inference
+L000306,2026-01,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,141108.87,"Gateway, vector store, evaluation and observability"
+L000307,2026-01,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,452392.52,30 FTE AI platform team
+L000308,2026-01,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,47915.49,Untagged usage on invoice
+L000309,2026-01,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1152.65,Untagged usage on invoice
+L000310,2026-01,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,79331.96,Untagged usage on invoice
+L000311,2026-01,Actual,SAAS_AP,V-C,SEATS,,,false,false,12243.58,Untagged usage on invoice
+L000312,2026-01,Actual,SAAS_AP,V-D,SEATS,,,false,false,41796.03,Untagged usage on invoice
+L000313,2026-01,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,13210.79,Untagged usage on invoice
+L000314,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,8488.92,AI subscriptions found by AP and card scan
+L000315,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,5741.74,AI subscriptions found by AP and card scan
+L000316,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,3268.61,AI subscriptions found by AP and card scan
+L000317,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1837.24,AI subscriptions found by AP and card scan
+L000318,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,4213.48,AI subscriptions found by AP and card scan
+L000319,2026-01,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,7034.32,AI subscriptions found by AP and card scan
+L000320,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,46637.26,Frontier model tokens
+L000321,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,858.45,Small model tokens
+L000322,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,7597.75,Frontier model tokens
+L000323,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,362.34,Small model tokens
+L000324,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,9467.14,Frontier model tokens
+L000325,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,83.06,Small model tokens
+L000326,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,50608.92,Frontier model tokens
+L000327,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,1703.32,Small model tokens
+L000328,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,36317.09,Coding agent tokens (frontier)
+L000329,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,496.46,Coding agent tokens (small)
+L000330,2026-02,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,14754.51,Agent sandboxes and orchestration
+L000331,2026-02,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,23831.49,854 coding assistant seats
+L000332,2026-02,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,87939.55,4000 office copilot seats
+L000333,2026-02,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,60354.50,Fraud model training and inference
+L000334,2026-02,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,147987.36,"Gateway, vector store, evaluation and observability"
+L000335,2026-02,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,452221.89,30 FTE AI platform team
+L000336,2026-02,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,54391.50,Untagged usage on invoice
+L000337,2026-02,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1216.65,Untagged usage on invoice
+L000338,2026-02,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,73000.48,Untagged usage on invoice
+L000339,2026-02,Actual,SAAS_AP,V-C,SEATS,,,false,false,9474.51,Untagged usage on invoice
+L000340,2026-02,Actual,SAAS_AP,V-D,SEATS,,,false,false,32060.45,Untagged usage on invoice
+L000341,2026-02,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,19551.15,Untagged usage on invoice
+L000342,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,7698.58,AI subscriptions found by AP and card scan
+L000343,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,6313.67,AI subscriptions found by AP and card scan
+L000344,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2362.42,AI subscriptions found by AP and card scan
+L000345,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1937.78,AI subscriptions found by AP and card scan
+L000346,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,3380.90,AI subscriptions found by AP and card scan
+L000347,2026-02,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,5148.29,AI subscriptions found by AP and card scan
+L000348,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,49694.30,Frontier model tokens
+L000349,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,1467.60,Small model tokens
+L000350,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,6952.67,Frontier model tokens
+L000351,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,460.43,Small model tokens
+L000352,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,11314.78,Frontier model tokens
+L000353,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,183.11,Small model tokens
+L000354,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,59090.29,Frontier model tokens
+L000355,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,2791.53,Small model tokens
+L000356,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,42333.25,Coding agent tokens (frontier)
+L000357,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,608.22,Coding agent tokens (small)
+L000358,2026-03,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,15716.70,Agent sandboxes and orchestration
+L000359,2026-03,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,24654.84,850 coding assistant seats
+L000360,2026-03,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,88525.05,4000 office copilot seats
+L000361,2026-03,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,66311.52,Fraud model training and inference
+L000362,2026-03,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,145103.98,"Gateway, vector store, evaluation and observability"
+L000363,2026-03,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,456538.76,30 FTE AI platform team
+L000364,2026-03,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,63723.09,Untagged usage on invoice
+L000365,2026-03,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1453.04,Untagged usage on invoice
+L000366,2026-03,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,66272.10,Untagged usage on invoice
+L000367,2026-03,Actual,SAAS_AP,V-C,SEATS,,,false,false,8495.16,Untagged usage on invoice
+L000368,2026-03,Actual,SAAS_AP,V-D,SEATS,,,false,false,31474.95,Untagged usage on invoice
+L000369,2026-03,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,17248.93,Untagged usage on invoice
+L000370,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,11819.55,AI subscriptions found by AP and card scan
+L000371,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,6171.48,AI subscriptions found by AP and card scan
+L000372,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2291.48,AI subscriptions found by AP and card scan
+L000373,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1732.51,AI subscriptions found by AP and card scan
+L000374,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,4475.52,AI subscriptions found by AP and card scan
+L000375,2026-03,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,7471.17,AI subscriptions found by AP and card scan
+L000376,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,45653.46,Frontier model tokens
+L000377,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,1645.67,Small model tokens
+L000378,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,6492.11,Frontier model tokens
+L000379,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,471.26,Small model tokens
+L000380,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,9481.90,Frontier model tokens
+L000381,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,212.45,Small model tokens
+L000382,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,43046.49,Frontier model tokens
+L000383,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,2222.11,Small model tokens
+L000384,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,43971.00,Coding agent tokens (frontier)
+L000385,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,517.96,Coding agent tokens (small)
+L000386,2026-04,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,16037.68,Agent sandboxes and orchestration
+L000387,2026-04,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22903.61,777 coding assistant seats
+L000388,2026-04,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,89477.13,4000 office copilot seats
+L000389,2026-04,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,68546.07,Fraud model training and inference
+L000390,2026-04,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,163771.35,"Gateway, vector store, evaluation and observability"
+L000391,2026-04,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,547781.27,36 FTE AI platform team
+L000392,2026-04,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,41535.56,Untagged usage on invoice
+L000393,2026-04,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1447.49,Untagged usage on invoice
+L000394,2026-04,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,55018.37,Untagged usage on invoice
+L000395,2026-04,Actual,SAAS_AP,V-C,SEATS,,,false,false,7399.39,Untagged usage on invoice
+L000396,2026-04,Actual,SAAS_AP,V-D,SEATS,,,false,false,30522.87,Untagged usage on invoice
+L000397,2026-04,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,8504.65,Untagged usage on invoice
+L000398,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,8216.54,AI subscriptions found by AP and card scan
+L000399,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,6227.84,AI subscriptions found by AP and card scan
+L000400,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,2647.11,AI subscriptions found by AP and card scan
+L000401,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1644.37,AI subscriptions found by AP and card scan
+L000402,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,5323.73,AI subscriptions found by AP and card scan
+L000403,2026-04,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,7830.77,AI subscriptions found by AP and card scan
+L000404,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,50953.08,Frontier model tokens
+L000405,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,2476.80,Small model tokens
+L000406,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5700.97,Frontier model tokens
+L000407,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,527.72,Small model tokens
+L000408,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,10170.47,Frontier model tokens
+L000409,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,320.21,Small model tokens
+L000410,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,39549.10,Frontier model tokens
+L000411,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,3016.54,Small model tokens
+L000412,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,53456.40,Coding agent tokens (frontier)
+L000413,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,740.32,Coding agent tokens (small)
+L000414,2026-05,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,17849.88,Agent sandboxes and orchestration
+L000415,2026-05,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22983.22,773 coding assistant seats
+L000416,2026-05,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,138757.92,6000 office copilot seats
+L000417,2026-05,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,71881.76,Fraud model training and inference
+L000418,2026-05,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,153782.77,"Gateway, vector store, evaluation and observability"
+L000419,2026-05,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,541673.56,36 FTE AI platform team
+L000420,2026-05,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,45597.57,Untagged usage on invoice
+L000421,2026-05,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1430.57,Untagged usage on invoice
+L000422,2026-05,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,52897.15,Untagged usage on invoice
+L000423,2026-05,Actual,SAAS_AP,V-C,SEATS,,,false,false,7163.78,Untagged usage on invoice
+L000424,2026-05,Actual,SAAS_AP,V-D,SEATS,,,false,false,41242.08,Untagged usage on invoice
+L000425,2026-05,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,9142.43,Untagged usage on invoice
+L000426,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4509.66,AI subscriptions found by AP and card scan
+L000427,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2817.20,AI subscriptions found by AP and card scan
+L000428,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1603.26,AI subscriptions found by AP and card scan
+L000429,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,640.38,AI subscriptions found by AP and card scan
+L000430,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2563.56,AI subscriptions found by AP and card scan
+L000431,2026-05,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,2709.19,AI subscriptions found by AP and card scan
+L000432,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,51958.06,Frontier model tokens
+L000433,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,3269.13,Small model tokens
+L000434,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5704.38,Frontier model tokens
+L000435,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,688.52,Small model tokens
+L000436,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,11323.78,Frontier model tokens
+L000437,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,514.49,Small model tokens
+L000438,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,36400.87,Frontier model tokens
+L000439,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,3472.31,Small model tokens
+L000440,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,69465.11,Coding agent tokens (frontier)
+L000441,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,909.82,Coding agent tokens (small)
+L000442,2026-06,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,19360.94,Agent sandboxes and orchestration
+L000443,2026-06,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,21131.50,682 coding assistant seats
+L000444,2026-06,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,139930.03,6000 office copilot seats
+L000445,2026-06,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,72211.97,Fraud model training and inference
+L000446,2026-06,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,178920.69,"Gateway, vector store, evaluation and observability"
+L000447,2026-06,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,543411.45,36 FTE AI platform team
+L000448,2026-06,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,38949.60,Untagged usage on invoice
+L000449,2026-06,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1692.61,Untagged usage on invoice
+L000450,2026-06,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,42631.01,Untagged usage on invoice
+L000451,2026-06,Actual,SAAS_AP,V-C,SEATS,,,false,false,5466.50,Untagged usage on invoice
+L000452,2026-06,Actual,SAAS_AP,V-D,SEATS,,,false,false,40069.97,Untagged usage on invoice
+L000453,2026-06,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,13017.24,Untagged usage on invoice
+L000454,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4989.74,AI subscriptions found by AP and card scan
+L000455,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2484.90,AI subscriptions found by AP and card scan
+L000456,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1723.53,AI subscriptions found by AP and card scan
+L000457,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,519.10,AI subscriptions found by AP and card scan
+L000458,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1636.58,AI subscriptions found by AP and card scan
+L000459,2026-06,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,2840.74,AI subscriptions found by AP and card scan
+L000460,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,61560.02,Frontier model tokens
+L000461,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,4985.03,Small model tokens
+L000462,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5269.37,Frontier model tokens
+L000463,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,847.24,Small model tokens
+L000464,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,13362.35,Frontier model tokens
+L000465,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,606.49,Small model tokens
+L000466,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,37906.06,Frontier model tokens
+L000467,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,4520.69,Small model tokens
+L000468,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,84532.72,Coding agent tokens (frontier)
+L000469,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,1044.40,Coding agent tokens (small)
+L000470,2026-07,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,21307.56,Agent sandboxes and orchestration
+L000471,2026-07,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22473.25,678 coding assistant seats
+L000472,2026-07,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,149341.95,6000 office copilot seats
+L000473,2026-07,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,78908.66,Fraud model training and inference
+L000474,2026-07,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,159696.93,"Gateway, vector store, evaluation and observability"
+L000475,2026-07,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,538996.41,36 FTE AI platform team
+L000476,2026-07,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,29515.87,Untagged usage on invoice
+L000477,2026-07,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1583.65,Untagged usage on invoice
+L000478,2026-07,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,48833.24,Untagged usage on invoice
+L000479,2026-07,Actual,SAAS_AP,V-C,SEATS,,,false,false,3968.75,Untagged usage on invoice
+L000480,2026-07,Actual,SAAS_AP,V-D,SEATS,,,false,false,30658.05,Untagged usage on invoice
+L000481,2026-07,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,13253.91,Untagged usage on invoice
+L000482,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,3084.86,AI subscriptions found by AP and card scan
+L000483,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2257.25,AI subscriptions found by AP and card scan
+L000484,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1731.63,AI subscriptions found by AP and card scan
+L000485,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,771.06,AI subscriptions found by AP and card scan
+L000486,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2106.91,AI subscriptions found by AP and card scan
+L000487,2026-07,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3558.31,AI subscriptions found by AP and card scan
+L000488,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,57615.49,Frontier model tokens
+L000489,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,5817.43,Small model tokens
+L000490,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4160.01,Frontier model tokens
+L000491,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,884.29,Small model tokens
+L000492,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,11978.23,Frontier model tokens
+L000493,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,888.39,Small model tokens
+L000494,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,31922.88,Frontier model tokens
+L000495,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5089.73,Small model tokens
+L000496,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,100433.40,Coding agent tokens (frontier)
+L000497,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,1220.73,Coding agent tokens (small)
+L000498,2026-08,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,21739.82,Agent sandboxes and orchestration
+L000499,2026-08,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22393.30,675 coding assistant seats
+L000500,2026-08,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,144378.42,6000 office copilot seats
+L000501,2026-08,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,84073.64,Fraud model training and inference
+L000502,2026-08,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,172774.91,"Gateway, vector store, evaluation and observability"
+L000503,2026-08,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,536862.81,36 FTE AI platform team
+L000504,2026-08,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,20673.31,Untagged usage on invoice
+L000505,2026-08,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1585.58,Untagged usage on invoice
+L000506,2026-08,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,40778.50,Untagged usage on invoice
+L000507,2026-08,Actual,SAAS_AP,V-C,SEATS,,,false,false,3931.70,Untagged usage on invoice
+L000508,2026-08,Actual,SAAS_AP,V-D,SEATS,,,false,false,35621.58,Untagged usage on invoice
+L000509,2026-08,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,3818.65,Untagged usage on invoice
+L000510,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,5870.35,AI subscriptions found by AP and card scan
+L000511,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2733.36,AI subscriptions found by AP and card scan
+L000512,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1379.78,AI subscriptions found by AP and card scan
+L000513,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,850.78,AI subscriptions found by AP and card scan
+L000514,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1682.28,AI subscriptions found by AP and card scan
+L000515,2026-08,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3452.33,AI subscriptions found by AP and card scan
+L000516,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,58371.60,Frontier model tokens
+L000517,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,6264.66,Small model tokens
+L000518,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4518.76,Frontier model tokens
+L000519,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,932.68,Small model tokens
+L000520,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,13333.15,Frontier model tokens
+L000521,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,908.90,Small model tokens
+L000522,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29147.55,Frontier model tokens
+L000523,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5251.20,Small model tokens
+L000524,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,112977.51,Coding agent tokens (frontier)
+L000525,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,1397.00,Coding agent tokens (small)
+L000526,2026-09,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,23269.39,Agent sandboxes and orchestration
+L000527,2026-09,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22503.28,671 coding assistant seats
+L000528,2026-09,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,160963.11,6000 office copilot seats
+L000529,2026-09,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,84926.87,Fraud model training and inference
+L000530,2026-09,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,173031.67,"Gateway, vector store, evaluation and observability"
+L000531,2026-09,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,540177.17,36 FTE AI platform team
+L000532,2026-09,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,28101.89,Untagged usage on invoice
+L000533,2026-09,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1311.91,Untagged usage on invoice
+L000534,2026-09,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,39396.48,Untagged usage on invoice
+L000535,2026-09,Actual,SAAS_AP,V-C,SEATS,,,false,false,3665.72,Untagged usage on invoice
+L000536,2026-09,Actual,SAAS_AP,V-D,SEATS,,,false,false,19036.89,Untagged usage on invoice
+L000537,2026-09,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,5626.12,Untagged usage on invoice
+L000538,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,2511.70,AI subscriptions found by AP and card scan
+L000539,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,3600.53,AI subscriptions found by AP and card scan
+L000540,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1569.73,AI subscriptions found by AP and card scan
+L000541,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,865.64,AI subscriptions found by AP and card scan
+L000542,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2724.26,AI subscriptions found by AP and card scan
+L000543,2026-09,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3224.32,AI subscriptions found by AP and card scan
+L000544,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,68578.74,Frontier model tokens
+L000545,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,6847.04,Small model tokens
+L000546,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4490.08,Frontier model tokens
+L000547,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,940.25,Small model tokens
+L000548,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,12732.63,Frontier model tokens
+L000549,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,900.14,Small model tokens
+L000550,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,32234.42,Frontier model tokens
+L000551,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5231.46,Small model tokens
+L000552,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,135182.66,Coding agent tokens (frontier)
+L000553,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,1558.96,Coding agent tokens (small)
+L000554,2026-10,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,24346.91,Agent sandboxes and orchestration
+L000555,2026-10,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22025.14,650 coding assistant seats
+L000556,2026-10,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,158272.66,6000 office copilot seats
+L000557,2026-10,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,86138.11,Fraud model training and inference
+L000558,2026-10,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,193793.65,"Gateway, vector store, evaluation and observability"
+L000559,2026-10,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,538424.12,36 FTE AI platform team
+L000560,2026-10,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,16935.94,Untagged usage on invoice
+L000561,2026-10,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,1979.02,Untagged usage on invoice
+L000562,2026-10,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,20551.17,Untagged usage on invoice
+L000563,2026-10,Actual,SAAS_AP,V-C,SEATS,,,false,false,3324.86,Untagged usage on invoice
+L000564,2026-10,Actual,SAAS_AP,V-D,SEATS,,,false,false,21727.34,Untagged usage on invoice
+L000565,2026-10,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,6305.35,Untagged usage on invoice
+L000566,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,6192.18,AI subscriptions found by AP and card scan
+L000567,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,5439.16,AI subscriptions found by AP and card scan
+L000568,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1392.96,AI subscriptions found by AP and card scan
+L000569,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1064.80,AI subscriptions found by AP and card scan
+L000570,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,1723.60,AI subscriptions found by AP and card scan
+L000571,2026-10,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,2244.23,AI subscriptions found by AP and card scan
+L000572,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,72744.67,Frontier model tokens
+L000573,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7952.40,Small model tokens
+L000574,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4906.20,Frontier model tokens
+L000575,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,999.26,Small model tokens
+L000576,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14762.84,Frontier model tokens
+L000577,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1034.54,Small model tokens
+L000578,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,32408.74,Frontier model tokens
+L000579,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5502.50,Small model tokens
+L000580,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,147709.87,Coding agent tokens (frontier)
+L000581,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,1855.29,Coding agent tokens (small)
+L000582,2026-11,Actual,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,27185.72,Agent sandboxes and orchestration
+L000583,2026-11,Actual,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22275.18,646 coding assistant seats
+L000584,2026-11,Actual,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,164448.71,6000 office copilot seats
+L000585,2026-11,Actual,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,92341.26,Fraud model training and inference
+L000586,2026-11,Actual,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,196106.37,"Gateway, vector store, evaluation and observability"
+L000587,2026-11,Actual,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,539700.96,36 FTE AI platform team
+L000588,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,,,false,false,12689.12,Untagged usage on invoice
+L000589,2026-11,Actual,VENDOR_INVOICE,V-B,MODEL_API,,,false,false,273.56,Untagged usage on invoice
+L000590,2026-11,Actual,SAAS_AP,V-P,PLATFORM,,,false,false,21606.54,Untagged usage on invoice
+L000591,2026-11,Actual,SAAS_AP,V-C,SEATS,,,false,false,2918.82,Untagged usage on invoice
+L000592,2026-11,Actual,SAAS_AP,V-D,SEATS,,,false,false,15551.29,Untagged usage on invoice
+L000593,2026-11,Actual,CLOUD_BILL,V-GPU,GPU,,,false,false,5874.14,Untagged usage on invoice
+L000594,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,AI subscriptions found by AP and card scan
+L000595,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,AI subscriptions found by AP and card scan
+L000596,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,AI subscriptions found by AP and card scan
+L000597,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,AI subscriptions found by AP and card scan
+L000598,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,AI subscriptions found by AP and card scan
+L000599,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,AI subscriptions found by AP and card scan
+L-PROV-01,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-PLAT,,true,false,1748594.80,Expected commitment shortfall: onerous contract provision (IAS 37.66)
+F000001,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,77739.83,Frontier model tokens
+F000002,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8199.12,Small model tokens
+F000003,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5136.92,Frontier model tokens
+F000004,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,1083.57,Small model tokens
+F000005,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,15842.78,Frontier model tokens
+F000006,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1113.95,Small model tokens
+F000007,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,34198.62,Frontier model tokens
+F000008,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5610.71,Small model tokens
+F000009,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,169379.84,Coding agent tokens (frontier)
+F000010,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2101.69,Coding agent tokens (small)
+F000011,2026-12,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,31344.00,Agent sandboxes and orchestration
+F000012,2026-12,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,25077.00,643 coding assistant seats
+F000013,2026-12,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,180000.00,6000 office copilot seats
+F000014,2026-12,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,96333.00,Fraud model training and inference
+F000015,2026-12,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,210000.00,"Gateway, vector store, evaluation and observability"
+F000016,2026-12,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,540000.00,36 FTE AI platform team
+F000017,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000018,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000019,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000020,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000021,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000022,2026-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000023,2027-01,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,79843.74,Frontier model tokens
+F000024,2027-01,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8421.02,Small model tokens
+F000025,2027-01,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5157.56,Frontier model tokens
+F000026,2027-01,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,1087.92,Small model tokens
+F000027,2027-01,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,16191.84,Frontier model tokens
+F000028,2027-01,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1138.49,Small model tokens
+F000029,2027-01,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,34304.56,Frontier model tokens
+F000030,2027-01,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5628.09,Small model tokens
+F000031,2027-01,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,181108.48,Coding agent tokens (frontier)
+F000032,2027-01,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2247.22,Coding agent tokens (small)
+F000033,2027-01,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,32268.00,Agent sandboxes and orchestration
+F000034,2027-01,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,24921.00,639 coding assistant seats
+F000035,2027-01,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,180000.00,6000 office copilot seats
+F000036,2027-01,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,97777.99,Fraud model training and inference
+F000037,2027-01,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000038,2027-01,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000039,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000040,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000041,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000042,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000043,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000044,2027-01,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000045,2027-02,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,81444.25,Frontier model tokens
+F000046,2027-02,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8589.82,Small model tokens
+F000047,2027-02,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5171.48,Frontier model tokens
+F000048,2027-02,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,1090.86,Small model tokens
+F000049,2027-02,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,16460.45,Frontier model tokens
+F000050,2027-02,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1157.38,Small model tokens
+F000051,2027-02,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,34379.60,Frontier model tokens
+F000052,2027-02,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5640.40,Small model tokens
+F000053,2027-02,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,191770.88,Coding agent tokens (frontier)
+F000054,2027-02,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2379.54,Coding agent tokens (small)
+F000055,2027-02,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,33108.00,Agent sandboxes and orchestration
+F000056,2027-02,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,24804.00,636 coding assistant seats
+F000057,2027-02,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,180000.00,6000 office copilot seats
+F000058,2027-02,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,99244.66,Fraud model training and inference
+F000059,2027-02,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000060,2027-02,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000061,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000062,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000063,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000064,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000065,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000066,2027-02,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000067,2027-03,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,82647.04,Frontier model tokens
+F000068,2027-03,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8716.68,Small model tokens
+F000069,2027-03,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5180.84,Frontier model tokens
+F000070,2027-03,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,1092.83,Small model tokens
+F000071,2027-03,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,16665.31,Frontier model tokens
+F000072,2027-03,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1171.78,Small model tokens
+F000073,2027-03,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,34432.67,Frontier model tokens
+F000074,2027-03,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5649.11,Small model tokens
+F000075,2027-03,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,200833.92,Coding agent tokens (frontier)
+F000076,2027-03,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2491.98,Coding agent tokens (small)
+F000077,2027-03,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,33822.00,Agent sandboxes and orchestration
+F000078,2027-03,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,24687.00,633 coding assistant seats
+F000079,2027-03,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000080,2027-03,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,100733.33,Fraud model training and inference
+F000081,2027-03,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000082,2027-03,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000083,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000084,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000085,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000086,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000087,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000088,2027-03,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000089,2027-04,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,71794.98,Frontier model tokens
+F000090,2027-04,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7832.18,Small model tokens
+F000091,2027-04,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4457.72,Frontier model tokens
+F000092,2027-04,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,972.59,Small model tokens
+F000093,2027-04,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14455.07,Frontier model tokens
+F000094,2027-04,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1051.28,Small model tokens
+F000095,2027-04,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29622.81,Frontier model tokens
+F000096,2027-04,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5026.90,Small model tokens
+F000097,2027-04,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,179136.65,Coding agent tokens (frontier)
+F000098,2027-04,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2299.08,Coding agent tokens (small)
+F000099,2027-04,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,34422.00,Agent sandboxes and orchestration
+F000100,2027-04,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,23361.00,599 coding assistant seats
+F000101,2027-04,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000102,2027-04,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,102244.33,Fraud model training and inference
+F000103,2027-04,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000104,2027-04,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000105,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000106,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000107,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000108,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000109,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000110,2027-04,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000111,2027-05,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,72364.69,Frontier model tokens
+F000112,2027-05,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7894.33,Small model tokens
+F000113,2027-05,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4461.33,Frontier model tokens
+F000114,2027-05,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,973.38,Small model tokens
+F000115,2027-05,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14555.39,Frontier model tokens
+F000116,2027-05,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1058.57,Small model tokens
+F000117,2027-05,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29645.55,Frontier model tokens
+F000118,2027-05,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5030.76,Small model tokens
+F000119,2027-05,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,186859.75,Coding agent tokens (frontier)
+F000120,2027-05,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2398.20,Coding agent tokens (small)
+F000121,2027-05,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,35130.00,Agent sandboxes and orchestration
+F000122,2027-05,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,23244.00,596 coding assistant seats
+F000123,2027-05,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000124,2027-05,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,103778.00,Fraud model training and inference
+F000125,2027-05,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000126,2027-05,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000127,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000128,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000129,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000130,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000131,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000132,2027-05,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000133,2027-06,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,72784.10,Frontier model tokens
+F000134,2027-06,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7940.08,Small model tokens
+F000135,2027-06,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4463.77,Frontier model tokens
+F000136,2027-06,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,973.91,Small model tokens
+F000137,2027-06,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14630.63,Frontier model tokens
+F000138,2027-06,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1064.05,Small model tokens
+F000139,2027-06,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29661.62,Frontier model tokens
+F000140,2027-06,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5033.49,Small model tokens
+F000141,2027-06,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,193601.10,Coding agent tokens (frontier)
+F000142,2027-06,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2484.72,Coding agent tokens (small)
+F000143,2027-06,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,35748.00,Agent sandboxes and orchestration
+F000144,2027-06,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,23088.00,592 coding assistant seats
+F000145,2027-06,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000146,2027-06,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,105334.67,Fraud model training and inference
+F000147,2027-06,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000148,2027-06,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000149,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000150,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000151,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000152,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000153,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000154,2027-06,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000155,2027-07,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73091.57,Frontier model tokens
+F000156,2027-07,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7973.63,Small model tokens
+F000157,2027-07,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4465.42,Frontier model tokens
+F000158,2027-07,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.27,Small model tokens
+F000159,2027-07,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14686.81,Frontier model tokens
+F000160,2027-07,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1068.13,Small model tokens
+F000161,2027-07,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29672.94,Frontier model tokens
+F000162,2027-07,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5035.41,Small model tokens
+F000163,2027-07,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,199164.35,Coding agent tokens (frontier)
+F000164,2027-07,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2556.12,Coding agent tokens (small)
+F000165,2027-07,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,36258.00,Agent sandboxes and orchestration
+F000166,2027-07,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22971.00,589 coding assistant seats
+F000167,2027-07,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000168,2027-07,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,106914.69,Fraud model training and inference
+F000169,2027-07,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000170,2027-07,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000171,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000172,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000173,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000174,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000175,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000176,2027-07,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000177,2027-08,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73316.67,Frontier model tokens
+F000178,2027-08,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,7998.18,Small model tokens
+F000179,2027-08,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4466.52,Frontier model tokens
+F000180,2027-08,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.51,Small model tokens
+F000181,2027-08,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14728.81,Frontier model tokens
+F000182,2027-08,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1071.19,Small model tokens
+F000183,2027-08,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29680.93,Frontier model tokens
+F000184,2027-08,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5036.76,Small model tokens
+F000185,2027-08,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,203942.20,Coding agent tokens (frontier)
+F000186,2027-08,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2617.44,Coding agent tokens (small)
+F000187,2027-08,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,36696.00,Agent sandboxes and orchestration
+F000188,2027-08,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22854.00,586 coding assistant seats
+F000189,2027-08,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000190,2027-08,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,108518.41,Fraud model training and inference
+F000191,2027-08,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000192,2027-08,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000193,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000194,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000195,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000196,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000197,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000198,2027-08,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000199,2027-09,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73480.88,Frontier model tokens
+F000200,2027-09,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8016.10,Small model tokens
+F000201,2027-09,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4467.24,Frontier model tokens
+F000202,2027-09,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.67,Small model tokens
+F000203,2027-09,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14759.99,Frontier model tokens
+F000204,2027-09,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1073.45,Small model tokens
+F000205,2027-09,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29686.57,Frontier model tokens
+F000206,2027-09,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5037.72,Small model tokens
+F000207,2027-09,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,207607.40,Coding agent tokens (frontier)
+F000208,2027-09,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2664.48,Coding agent tokens (small)
+F000209,2027-09,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,37032.00,Agent sandboxes and orchestration
+F000210,2027-09,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22737.00,583 coding assistant seats
+F000211,2027-09,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000212,2027-09,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,110146.18,Fraud model training and inference
+F000213,2027-09,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000214,2027-09,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000215,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000216,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000217,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000218,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000219,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000220,2027-09,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000221,2027-10,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73600.56,Frontier model tokens
+F000222,2027-10,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8029.15,Small model tokens
+F000223,2027-10,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4467.75,Frontier model tokens
+F000224,2027-10,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.78,Small model tokens
+F000225,2027-10,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14783.26,Frontier model tokens
+F000226,2027-10,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1075.15,Small model tokens
+F000227,2027-10,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29690.53,Frontier model tokens
+F000228,2027-10,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5038.39,Small model tokens
+F000229,2027-10,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,211010.80,Coding agent tokens (frontier)
+F000230,2027-10,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2708.16,Coding agent tokens (small)
+F000231,2027-10,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,37344.00,Agent sandboxes and orchestration
+F000232,2027-10,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22620.00,580 coding assistant seats
+F000233,2027-10,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000234,2027-10,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,111798.38,Fraud model training and inference
+F000235,2027-10,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000236,2027-10,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000237,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000238,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000239,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000240,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000241,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000242,2027-10,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000243,2027-11,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73687.86,Frontier model tokens
+F000244,2027-11,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8038.68,Small model tokens
+F000245,2027-11,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4468.06,Frontier model tokens
+F000246,2027-11,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.85,Small model tokens
+F000247,2027-11,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14800.50,Frontier model tokens
+F000248,2027-11,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1076.40,Small model tokens
+F000249,2027-11,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29693.33,Frontier model tokens
+F000250,2027-11,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5038.87,Small model tokens
+F000251,2027-11,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,213432.45,Coding agent tokens (frontier)
+F000252,2027-11,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2739.24,Coding agent tokens (small)
+F000253,2027-11,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,37566.00,Agent sandboxes and orchestration
+F000254,2027-11,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22464.00,576 coding assistant seats
+F000255,2027-11,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000256,2027-11,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,113475.35,Fraud model training and inference
+F000257,2027-11,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000258,2027-11,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000259,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000260,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000261,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000262,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000263,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000264,2027-11,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month
+F000265,2027-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,73751.22,Frontier model tokens
+F000266,2027-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8045.59,Small model tokens
+F000267,2027-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,4468.30,Frontier model tokens
+F000268,2027-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-DOC,,true,false,974.90,Small model tokens
+F000269,2027-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-SALES,,true,false,14813.29,Frontier model tokens
+F000270,2027-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-SALES,,true,false,1077.33,Small model tokens
+F000271,2027-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-KNOW,,true,false,29695.28,Frontier model tokens
+F000272,2027-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-KNOW,,true,false,5039.20,Small model tokens
+F000273,2027-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CODE,,true,false,215592.30,Coding agent tokens (frontier)
+F000274,2027-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CODE,,true,false,2766.96,Coding agent tokens (small)
+F000275,2027-12,Forecast,SAAS_AP,V-P,PLATFORM,UC-CODE,,true,false,37764.00,Agent sandboxes and orchestration
+F000276,2027-12,Forecast,SAAS_AP,V-C,SEATS,UC-CODE,,true,false,22347.00,573 coding assistant seats
+F000277,2027-12,Forecast,SAAS_AP,V-D,SEATS,UC-KNOW,,true,false,210000.00,7000 office copilot seats
+F000278,2027-12,Forecast,CLOUD_BILL,V-GPU,GPU,UC-FRAUD,,true,false,115177.48,Fraud model training and inference
+F000279,2027-12,Forecast,SAAS_AP,V-P,PLATFORM,UC-PLAT,,true,false,240000.00,"Gateway, vector store, evaluation and observability"
+F000280,2027-12,Forecast,PAYROLL,V-PAY,PEOPLE,UC-PLAT,,true,false,620000.00,40 FTE AI platform team
+F000281,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-CUST,false,true,4454.41,Shadow AI held at last actual month
+F000282,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-COMM,false,true,2390.48,Shadow AI held at last actual month
+F000283,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,Shadow AI held at last actual month
+F000284,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,Shadow AI held at last actual month
+F000285,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,Shadow AI held at last actual month
+F000286,2027-12,Forecast,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,Shadow AI held at last actual month

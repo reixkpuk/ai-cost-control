@@ -1,0 +1,9 @@
+vendor,name,category,source
+V-A,Model vendor A (frontier models),MODEL_API,VENDOR_INVOICE
+V-B,Model vendor B (small models),MODEL_API,VENDOR_INVOICE
+V-GPU,Cloud provider (GPU instances),GPU,CLOUD_BILL
+V-C,Seat vendor C (coding assistant),SEATS,SAAS_AP
+V-D,Seat vendor D (office copilot),SEATS,SAAS_AP
+V-P,"Platform tools (gateway, vector store, evals, agent sandboxes)",PLATFORM,SAAS_AP
+V-PAY,Payroll: AI platform team,PEOPLE,PAYROLL
+V-SH,Various AI subscriptions (not approved),SHADOW,EXPENSES

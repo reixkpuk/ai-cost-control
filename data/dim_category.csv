@@ -1,0 +1,7 @@
+category,name,driver,source
+MODEL_API,Model API usage,Tokens x price per million tokens,Vendor invoices (usage based)
+GPU,GPU compute,GPU hours x hourly rate,Cloud bill
+SEATS,AI seat licences,Seats x price per seat,SaaS accounts payable
+PLATFORM,AI platform and tools,Fixed subscriptions plus per-task fees,SaaS accounts payable and cloud bill
+PEOPLE,AI platform team,FTE x loaded monthly cost,Payroll (cost centre mapping)
+SHADOW,Shadow AI,Unapproved subscriptions found by the AP and card scan,Expense claims and corporate cards

@@ -1,0 +1,423 @@
+month,agent,name,use_case,team,autonomy,human_in_loop,tasks,success_rate,token_cost_usd
+2025-04,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,5,0.600,603.40
+2025-04,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,9,0.556,1086.12
+2025-04,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,5,0.600,603.40
+2025-04,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-04,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,0,0.000,0.00
+2025-04,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-04,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,0,0.000,0.00
+2025-04,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,9,0.556,1086.12
+2025-04,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",2477,0.700,391.41
+2025-04,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,1062,,167.75
+2025-04,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,75262,,10897.94
+2025-05,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,7,0.571,844.76
+2025-05,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,11,0.545,1327.48
+2025-05,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,9,0.556,1086.12
+2025-05,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,4,0.500,482.72
+2025-05,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-05,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-05,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,0,0.000,0.00
+2025-05,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,11,0.545,1327.48
+2025-05,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",3373,0.700,532.98
+2025-05,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,1446,,228.42
+2025-05,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,96088,,13913.54
+2025-06,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,11,0.545,1327.48
+2025-06,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,16,0.563,1930.88
+2025-06,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,12,0.583,1448.16
+2025-06,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,5,0.600,603.40
+2025-06,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-06,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,2,0.500,241.36
+2025-06,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,0,0.000,0.00
+2025-06,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,16,0.563,1930.88
+2025-06,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",5254,0.700,830.05
+2025-06,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,2252,,355.74
+2025-06,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,8675,,2363.07
+2025-06,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,142386,,20617.49
+2025-07,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,12,0.583,1157.52
+2025-07,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,21,0.571,2025.66
+2025-07,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,14,0.571,1350.44
+2025-07,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,5,0.600,482.30
+2025-07,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,2,0.500,192.92
+2025-07,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-07,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,2,0.500,192.92
+2025-07,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,21,0.571,2025.66
+2025-07,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",7396,0.700,931.92
+2025-07,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,3170,,399.40
+2025-07,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,11742,,2557.41
+2025-07,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,170001,,19652.11
+2025-08,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,17,0.588,1639.82
+2025-08,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,27,0.593,2604.42
+2025-08,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,19,0.579,1832.74
+2025-08,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,8,0.625,771.68
+2025-08,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,2,0.500,192.92
+2025-08,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-08,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,2,0.500,192.92
+2025-08,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,25,0.600,2411.50
+2025-08,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",11412,0.700,1437.93
+2025-08,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,4891,,616.25
+2025-08,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,15284,,3328.85
+2025-08,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,255197,,29500.77
+2025-09,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,23,0.609,2218.58
+2025-09,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,35,0.600,3376.10
+2025-09,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,27,0.593,2604.42
+2025-09,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,10,0.600,964.60
+2025-09,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-09,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,5,0.600,482.30
+2025-09,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,2,0.500,192.92
+2025-09,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,33,0.606,3183.18
+2025-09,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,30342,0.306,15826.38
+2025-09,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",15154,0.700,1909.36
+2025-09,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,6494,,818.29
+2025-09,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,20270,,4414.81
+2025-09,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,302235,,34938.37
+2025-10,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,31,0.613,2990.26
+2025-10,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,46,0.609,4437.16
+2025-10,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,33,0.606,3183.18
+2025-10,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,15,0.600,1446.90
+2025-10,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-10,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,7,0.571,675.22
+2025-10,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-10,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,44,0.614,4244.24
+2025-10,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,41040,0.313,21406.46
+2025-10,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",21109,0.700,2659.67
+2025-10,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,9047,,1139.86
+2025-10,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,25104,,5467.65
+2025-10,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,389595,,45037.18
+2025-11,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,40,0.625,3858.40
+2025-11,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,59,0.627,5691.14
+2025-11,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,47,0.617,4533.62
+2025-11,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,19,0.632,1832.74
+2025-11,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,5,0.600,482.30
+2025-11,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,10,0.600,964.60
+2025-11,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,3,0.667,289.38
+2025-11,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,56,0.625,5401.76
+2025-11,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,54976,0.319,28675.48
+2025-11,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",28438,0.700,3583.13
+2025-11,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,12188,,1535.62
+2025-11,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,32133,,6998.57
+2025-11,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,443915,,51316.57
+2025-12,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,52,0.635,5015.92
+2025-12,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,76,0.632,7330.96
+2025-12,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,57,0.632,5498.22
+2025-12,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,24,0.625,2315.04
+2025-12,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,6,0.667,578.76
+2025-12,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,13,0.615,1253.98
+2025-12,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,5,0.600,482.30
+2025-12,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,74,0.635,7138.04
+2025-12,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,68490,0.325,35724.38
+2025-12,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",37157,0.700,4681.83
+2025-12,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,15925,,2006.50
+2025-12,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,42350,,9223.83
+2025-12,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,551380,,63739.53
+2026-01,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,65,0.646,6269.90
+2026-01,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,95,0.642,9163.70
+2026-01,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,70,0.643,6752.20
+2026-01,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,31,0.645,2990.26
+2026-01,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,9,0.667,868.14
+2026-01,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,17,0.647,1639.82
+2026-01,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,6,0.667,578.76
+2026-01,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,87,0.644,8392.02
+2026-01,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,89807,0.331,46843.33
+2026-01,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",46489,0.700,5857.63
+2026-01,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,19924,,2510.41
+2026-01,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,49571,,10796.57
+2026-01,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,585523,,67686.46
+2026-02,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,86,0.651,8295.56
+2026-02,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,124,0.653,11961.04
+2026-02,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,90,0.656,8681.40
+2026-02,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,43,0.651,4147.78
+2026-02,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,12,0.667,1157.52
+2026-02,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,20,0.650,1929.20
+2026-02,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,8,0.625,771.68
+2026-02,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,113,0.655,10899.98
+2026-02,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,119624,0.338,62395.88
+2026-02,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",55196,0.700,6954.66
+2026-02,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,23655,,2980.57
+2026-02,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,63296,,13785.87
+2026-02,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,655526,,75778.80
+2026-03,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,113,0.664,10899.98
+2026-03,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,150,0.667,14469.00
+2026-03,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,114,0.667,10996.44
+2026-03,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,54,0.667,5208.84
+2026-03,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,17,0.647,1639.82
+2026-03,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,27,0.667,2604.42
+2026-03,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,11,0.636,1061.06
+2026-03,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,134,0.664,12925.64
+2026-03,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,149423,0.344,72041.80
+2026-03,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",60906,0.700,7016.91
+2026-03,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,26103,,3007.25
+2026-03,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,76110,,15450.33
+2026-03,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,782637,,82750.82
+2026-04,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,132,0.674,10177.86
+2026-04,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,172,0.674,13262.06
+2026-04,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,142,0.676,10948.91
+2026-04,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,73,0.671,5628.67
+2026-04,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,21,0.667,1619.21
+2026-04,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,36,0.667,2775.78
+2026-04,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,13,0.692,1002.37
+2026-04,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,157,0.675,12105.49
+2026-04,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,174561,0.350,61678.22
+2026-04,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",68177,0.700,5668.59
+2026-04,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,29219,,2429.40
+2026-04,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,86267,,12970.24
+2026-04,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,738299,,56430.66
+2026-05,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,168,0.685,12953.64
+2026-05,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,214,0.687,16500.47
+2026-05,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,171,0.684,13184.96
+2026-05,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,88,0.682,6785.24
+2026-05,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,28,0.679,2158.94
+2026-05,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,48,0.688,3701.04
+2026-05,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,18,0.667,1387.89
+2026-05,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,184,0.685,14187.32
+2026-05,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,209757,0.356,67457.85
+2026-05,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",72087,0.700,5368.21
+2026-05,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,30894,,2300.66
+2026-05,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,100502,,13914.50
+2026-05,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,788891,,54039.03
+2026-06,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,200,0.695,15421.00
+2026-06,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,247,0.696,19044.94
+2026-06,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,211,0.697,16269.15
+2026-06,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,111,0.694,8558.66
+2026-06,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,34,0.706,2621.57
+2026-06,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,63,0.698,4857.62
+2026-06,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,26,0.692,2004.73
+2026-06,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,201,0.697,15498.10
+2026-06,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,235330,0.362,68214.32
+2026-06,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",79902,0.700,5256.90
+2026-06,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,34244,,2252.96
+2026-06,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,117647,,14888.23
+2026-06,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,816629,,49460.50
+2026-07,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,244,0.705,18813.62
+2026-07,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,296,0.706,22823.08
+2026-07,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,252,0.706,19430.46
+2026-07,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,140,0.707,10794.70
+2026-07,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,45,0.711,3469.73
+2026-07,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,74,0.703,5705.77
+2026-07,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,31,0.710,2390.26
+2026-07,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,238,0.706,18350.99
+2026-07,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,293278,0.369,75704.83
+2026-07,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",85233,0.700,4868.07
+2026-07,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,36529,,2086.32
+2026-07,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,133480,,15303.48
+2026-07,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,873830,,45992.58
+2026-08,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,289,0.716,22283.35
+2026-08,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,296,0.716,22823.08
+2026-08,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,267,0.715,20587.04
+2026-08,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,179,0.715,13801.80
+2026-08,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,59,0.712,4549.19
+2026-08,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,96,0.719,7402.08
+2026-08,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,40,0.725,3084.20
+2026-08,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,248,0.718,19122.04
+2026-08,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,304958,0.375,69042.49
+2026-08,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",83661,0.700,4052.31
+2026-08,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,35855,,1736.70
+2026-08,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,140044,,14389.52
+2026-08,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,881335,,39395.67
+2026-09,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,320,0.728,24673.60
+2026-09,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,337,0.727,25984.39
+2026-09,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,292,0.726,22514.66
+2026-09,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,194,0.727,14958.37
+2026-09,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,76,0.724,5859.98
+2026-09,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,118,0.729,9098.39
+2026-09,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,51,0.725,3932.36
+2026-09,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,283,0.728,21820.72
+2026-09,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,326521,0.381,73924.35
+2026-09,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",85409,0.700,4137.00
+2026-09,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,36604,,1773.00
+2026-09,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,153045,,15725.37
+2026-09,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,852676,,38114.62
+2026-10,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,354,0.737,27295.17
+2026-10,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,361,0.737,27834.91
+2026-10,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,313,0.738,24133.87
+2026-10,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,236,0.737,18196.78
+2026-10,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,95,0.737,7324.98
+2026-10,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,152,0.737,11719.96
+2026-10,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,68,0.735,5243.14
+2026-10,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,277,0.736,21358.09
+2026-10,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,362547,0.388,82080.65
+2026-10,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",86582,0.700,4193.83
+2026-10,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,37107,,1797.36
+2026-10,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,145548,,14955.06
+2026-10,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,927909,,41477.54
+2026-11,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,392,0.747,30225.16
+2026-11,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,384,0.747,29608.32
+2026-11,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,334,0.749,25753.07
+2026-11,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,261,0.747,20124.40
+2026-11,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,116,0.750,8944.18
+2026-11,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,167,0.749,12876.54
+2026-11,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,84,0.750,6476.82
+2026-11,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,301,0.748,23208.61
+2026-11,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,369197,0.394,83586.21
+2026-11,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",86685,0.700,4198.78
+2026-11,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,37151,,1799.48
+2026-11,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,158665,,16302.83
+2026-11,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,888917,,39734.59
+2026-12,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,410,0.759,31613.05
+2026-12,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,402,0.759,30996.21
+2026-12,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,367,0.757,28297.53
+2026-12,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,289,0.758,22283.35
+2026-12,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,144,0.757,11103.12
+2026-12,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,203,0.759,15652.32
+2026-12,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,104,0.760,8018.92
+2026-12,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,305,0.757,23517.03
+2026-12,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,379589,0.400,85938.95
+2026-12,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",89896,0.700,4354.34
+2026-12,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38527,,1866.15
+2026-12,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,165029,,16956.73
+2026-12,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,890589,,39809.33
+2027-01,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,432,0.769,33309.36
+2027-01,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,414,0.768,31921.47
+2027-01,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,380,0.768,29299.90
+2027-01,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,315,0.768,24288.08
+2027-01,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,170,0.771,13107.85
+2027-01,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,230,0.770,17734.15
+2027-01,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,127,0.772,9792.34
+2027-01,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,310,0.768,23902.55
+2027-01,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,389862,0.406,88264.76
+2027-01,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90257,0.700,4371.84
+2027-01,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38682,,1873.64
+2027-01,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,168665,,17330.33
+2027-01,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,893348,,39932.65
+2027-02,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,448,0.779,34543.04
+2027-02,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,421,0.779,32461.21
+2027-02,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,391,0.780,30148.06
+2027-02,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,338,0.778,26061.49
+2027-02,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,199,0.779,15343.90
+2027-02,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,257,0.778,19815.99
+2027-02,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,151,0.781,11642.86
+2027-02,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,313,0.780,24133.87
+2027-02,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,397677,0.412,90034.07
+2027-02,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90501,0.700,4383.64
+2027-02,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38786,,1878.70
+2027-02,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,171463,,17617.83
+2027-02,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,895302,,40020.00
+2027-03,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,461,0.790,35545.41
+2027-03,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,427,0.789,32923.83
+2027-03,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,398,0.789,30687.79
+2027-03,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,355,0.789,27372.28
+2027-03,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,225,0.791,17348.63
+2027-03,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,280,0.789,21589.40
+2027-03,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,176,0.790,13570.48
+2027-03,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,315,0.790,24288.08
+2027-03,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,403550,0.419,91363.72
+2027-03,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90665,0.700,4391.57
+2027-03,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38856,,1882.10
+2027-03,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,173597,,17837.09
+2027-03,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,896684,,40081.78
+2027-04,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,470,0.800,31156.30
+2027-04,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,429,0.800,28438.41
+2027-04,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,403,0.799,26714.87
+2027-04,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,369,0.799,24461.01
+2027-04,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,251,0.801,16638.79
+2027-04,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,299,0.799,19820.71
+2027-04,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,200,0.800,13258.00
+2027-04,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,316,0.801,20947.64
+2027-04,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,407926,0.425,79627.16
+2027-04,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90775,0.700,3801.22
+2027-04,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38904,,1629.09
+2027-04,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,175213,,15506.35
+2027-04,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,897661,,34649.71
+2027-05,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,481,0.800,31885.49
+2027-05,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,436,0.800,28902.44
+2027-05,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,411,0.800,27245.19
+2027-05,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,385,0.800,25521.65
+2027-05,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,278,0.799,18428.62
+2027-05,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,319,0.799,21146.51
+2027-05,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,225,0.800,14915.25
+2027-05,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,320,0.800,21212.80
+2027-05,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,411163,0.431,80259.02
+2027-05,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90849,0.700,3804.30
+2027-05,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38935,,1630.41
+2027-05,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,176429,,15613.96
+2027-05,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,898350,,34676.31
+2027-06,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,491,0.800,32548.39
+2027-06,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,441,0.800,29233.89
+2027-06,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,418,0.799,27709.22
+2027-06,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,398,0.799,26383.42
+2027-06,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,301,0.801,19953.29
+2027-06,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,336,0.801,22273.44
+2027-06,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,249,0.799,16506.21
+2027-06,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,324,0.799,21477.96
+2027-06,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,413546,0.438,80724.18
+2027-06,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90899,0.700,3806.38
+2027-06,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38957,,1631.30
+2027-06,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,177341,,15694.68
+2027-06,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,898837,,34695.11
+2027-07,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,499,0.800,33078.71
+2027-07,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,446,0.800,29565.34
+2027-07,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,423,0.799,28040.67
+2027-07,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,408,0.799,27046.32
+2027-07,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,321,0.801,21279.09
+2027-07,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,350,0.800,23201.50
+2027-07,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,270,0.800,17898.30
+2027-07,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,326,0.801,21610.54
+2027-07,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,415293,0.444,81065.20
+2027-07,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90932,0.700,3807.78
+2027-07,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38971,,1631.91
+2027-07,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,178022,,15754.94
+2027-07,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899180,,34708.35
+2027-08,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,505,0.800,33476.45
+2027-08,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,450,0.800,29830.50
+2027-08,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,428,0.799,28372.12
+2027-08,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,415,0.800,27510.35
+2027-08,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,339,0.799,22472.31
+2027-08,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,361,0.801,23930.69
+2027-08,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,289,0.799,19157.81
+2027-08,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,329,0.799,21809.41
+2027-08,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,416572,0.450,81314.85
+2027-08,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90955,0.700,3808.72
+2027-08,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38981,,1632.31
+2027-08,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,178531,,15800.00
+2027-08,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899422,,34717.69
+2027-09,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,510,0.800,33807.90
+2027-09,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,453,0.799,30029.37
+2027-09,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,431,0.800,28570.99
+2027-09,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,421,0.800,27908.09
+2027-09,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,353,0.799,23400.37
+2027-09,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,370,0.800,24527.30
+2027-09,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,304,0.799,20152.16
+2027-09,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,330,0.800,21875.70
+2027-09,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,417505,0.450,81496.98
+2027-09,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90969,0.700,3809.34
+2027-09,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38987,,1632.57
+2027-09,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,178909,,15833.44
+2027-09,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899593,,34724.29
+2027-10,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,515,0.800,34139.35
+2027-10,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,456,0.800,30228.24
+2027-10,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,434,0.800,28769.86
+2027-10,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,428,0.799,28372.12
+2027-10,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,364,0.799,24129.56
+2027-10,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,378,0.799,25057.62
+2027-10,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,316,0.801,20947.64
+2027-10,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,333,0.799,22074.57
+2027-10,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,418185,0.450,81629.71
+2027-10,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90980,0.700,3809.77
+2027-10,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38991,,1632.76
+2027-10,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,179191,,15858.41
+2027-10,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899713,,34728.92
+2027-11,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,518,0.799,34338.22
+2027-11,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,459,0.800,30427.11
+2027-11,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,436,0.800,28902.44
+2027-11,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,431,0.800,28570.99
+2027-11,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,373,0.799,24726.17
+2027-11,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,384,0.799,25455.36
+2027-11,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,326,0.801,21610.54
+2027-11,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,334,0.799,22140.86
+2027-11,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,418681,0.450,81726.54
+2027-11,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90986,0.700,3810.04
+2027-11,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38994,,1632.87
+2027-11,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,179400,,15876.90
+2027-11,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899798,,34732.20
+2027-12,AG-CODE-PAY,"Coding agent, Payments",UC-CODE,T-PAY,Acts with approval,Every pull request reviewed by a developer,521,0.800,34537.09
+2027-12,AG-CODE-WEB,"Coding agent, Web and mobile",UC-CODE,T-WEB,Acts with approval,Every pull request reviewed by a developer,460,0.800,30493.40
+2027-12,AG-CODE-DATA,"Coding agent, Data platform",UC-CODE,T-DATA,Acts with approval,Every pull request reviewed by a developer,439,0.800,29101.31
+2027-12,AG-CODE-CRM,"Coding agent, CRM and sales tools",UC-CODE,T-CRM,Acts with approval,Every pull request reviewed by a developer,435,0.800,28836.15
+2027-12,AG-CODE-ERP,"Coding agent, ERP and finance systems",UC-CODE,T-ERP,Acts with approval,Every pull request reviewed by a developer,380,0.800,25190.20
+2027-12,AG-CODE-HR,"Coding agent, HR systems",UC-CODE,T-HR,Acts with approval,Every pull request reviewed by a developer,389,0.799,25786.81
+2027-12,AG-CODE-SEC,"Coding agent, Identity and security",UC-CODE,T-SEC,Acts with approval,Every pull request reviewed by a developer,335,0.800,22207.15
+2027-12,AG-CODE-INT,"Coding agent, Integration and APIs",UC-CODE,T-INT,Acts with approval,Every pull request reviewed by a developer,335,0.800,22207.15
+2027-12,AG-CSA-T1,"Customer service agent, tier 1",UC-CSA,,Acts within guardrails,Hands over to a human on low confidence; 2% sampled,419041,0.450,81796.81
+2027-12,AG-DOC-INV,Invoice extraction agent,UC-DOC,,Acts within guardrails,"Exceptions above 10,000 USD checked",90991,0.700,3810.24
+2027-12,AG-DOC-CON,Contract review agent,UC-DOC,,Suggests,Lawyer approves every output,38996,,1632.96
+2027-12,AG-SALES,Sales email copilot,UC-SALES,,Suggests,Seller sends every email,179555,,15890.62
+2027-12,AG-KNOW,Knowledge assistant,UC-KNOW,,Suggests,Answers cite sources; feedback reviewed weekly,899857,,34734.48

@@ -1,0 +1,12 @@
+initiative,name,use_case,type,status,owner,evidence
+SAV-01,"Contractor release, wave 1 (40 FTE, Oct 2025)",UC-CODE,Hard,Banked,VP Engineering,Contracts ended; FY2026 budget reduced
+SAV-02,"Contractor release, wave 2 (60 FTE, Apr 2026)",UC-CODE,Hard,Banked,VP Engineering,Contracts ended; FY2026 forecast and FY2027 budget reduced
+SAV-03,Developer attrition not backfilled,UC-CODE,Hard,Banked,VP Engineering,Open positions closed and removed from FY2027 budget
+SAV-04,"Contractor release, wave 3 (30 FTE, Apr 2027, planned)",UC-CODE,Hard,Validated,VP Engineering,Approved and in the forecast; contracts not yet ended
+SAV-05,"Voluntary redundancy, 18 manual QA roles",UC-CODE,Hard,Banked,CIO,Leavers from Oct 2026; termination benefits booked Sep 2026
+SAV-06,"Developer hires avoided (more output, no new hires)",UC-CODE,Cost avoidance,Validated,VP Engineering,"Merged PRs above the January 2025 level, measured monthly"
+SAV-07,Customer contacts kept out of the BPO contact centre,UC-CSA,Hard,Banked,Head of Customer Operations,BPO invoice is billed per contact
+SAV-08,Document processing: temporary staff hours,UC-DOC,Hard,Banked,Head of Finance Shared Services,Temporary staff invoices reduced
+SAV-09,"Model routing to small models (FinOps, all use cases)",UC-PLAT,Cost avoidance,Banked,Head of AI Platform,FY2027 budget built on the routed model mix
+SAV-10,Coding assistant seat rightsizing,UC-CODE,Hard,Banked,Head of AI Platform,"Unused seats removed at renewal, June 2026"
+SAV-11,Knowledge assistant: employee time saved,UC-KNOW,Soft,Identified,CIO,Survey estimate; no budget line changed

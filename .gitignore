@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+web/dist/
+# Power BI Desktop local files (created when the project is opened)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

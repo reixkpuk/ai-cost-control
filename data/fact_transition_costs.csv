@@ -1,0 +1,111 @@
+month,use_case,item,kind,amount_usd
+2025-04,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-05,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-06,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-07,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-08,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-09,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
+2025-01,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-02,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-03,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-04,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-05,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-06,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-07,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2025-08,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2025-09,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2025-10,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2025-11,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2025-12,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-01,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-02,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-03,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-04,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-05,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-06,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-07,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-08,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-09,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-10,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-11,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-12,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-01,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-02,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-03,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-04,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-05,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-06,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-07,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-08,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-09,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-10,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-11,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2027-12,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
+2026-09,UC-CODE,"Termination benefits, 18 QA roles (IAS 19.165)",One-off opex,2100000.00
+2025-05,UC-CSA,Customer service agent build,Capex (cash),400000.00
+2025-06,UC-CSA,Customer service agent build,Capex (cash),400000.00
+2025-07,UC-CSA,Customer service agent build,Capex (cash),400000.00
+2025-08,UC-CSA,Customer service agent build,Capex (cash),400000.00
+2025-09,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2025-10,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2025-11,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2025-12,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-01,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-02,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-03,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-04,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-05,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-06,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-07,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-08,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-09,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-10,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-11,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2026-12,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-01,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-02,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-03,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-04,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-05,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-06,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-07,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-08,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-09,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-10,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-11,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2027-12,UC-CSA,Customer service agent build: amortisation,Amortisation,44444.44
+2025-02,UC-DOC,Document processing build,Capex (cash),350000.00
+2025-03,UC-DOC,Document processing build,Capex (cash),350000.00
+2025-04,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-05,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-06,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-07,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-08,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-09,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-10,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-11,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2025-12,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-01,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-02,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-03,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-04,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-05,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-06,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-07,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-08,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-09,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-10,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-11,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2026-12,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-01,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-02,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-03,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-04,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-05,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-06,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-07,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-08,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-09,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-10,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-11,UC-DOC,Document processing build: amortisation,Amortisation,19444.44
+2027-12,UC-DOC,Document processing build: amortisation,Amortisation,19444.44

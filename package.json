@@ -1,0 +1,31 @@
+{
+  "name": "ai-cost-control",
+  "version": "0.1.0",
+  "description": "AI cost control for management: AI spend tracking, unit economics, AI agents vs developers, savings realisation and AI investment cases (portfolio project, imagined company Example Inc).",
+  "private": true,
+  "type": "module",
+  "license": "ISC",
+  "scripts": {
+    "build:data": "tsx scripts/build-data.ts",
+    "build:web": "vite build",
+    "dev:web": "vite",
+    "preview:web": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

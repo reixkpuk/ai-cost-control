@@ -1,0 +1,10 @@
+month,provision,opening_usd,charge_usd,utilised_usd,closing_usd
+2026-09,Termination benefits (IAS 19),0.00,2100000.00,0.00,2100000.00
+2026-10,Termination benefits (IAS 19),2100000.00,0.00,900000.00,1200000.00
+2026-11,Termination benefits (IAS 19),1200000.00,0.00,800000.00,400000.00
+2026-12,Termination benefits (IAS 19),400000.00,0.00,400000.00,0.00
+2026-11,Commitment shortfall (IAS 37),0.00,1748594.80,0.00,1748594.80
+2026-12,Commitment shortfall (IAS 37),1748594.80,0.00,0.00,1748594.80
+2027-01,Commitment shortfall (IAS 37),1748594.80,0.00,0.00,1748594.80
+2027-02,Commitment shortfall (IAS 37),1748594.80,0.00,0.00,1748594.80
+2027-03,Commitment shortfall (IAS 37),1748594.80,0.00,1748594.80,0.00

@@ -1,0 +1,9 @@
+use_case,name,owner,business_unit,unit
+UC-CODE,Coding agents,VP Engineering,BU-TECH,agent attempt
+UC-CSA,Customer service agent,Head of Customer Operations,BU-CUST,conversation
+UC-DOC,Document processing,Head of Finance Shared Services,BU-FIN,document
+UC-SALES,Sales copilot,Chief Commercial Officer,BU-COMM,request
+UC-KNOW,Knowledge assistant,CIO,split by employees / token share,question
+UC-FRAUD,Fraud models,Chief Risk Officer,BU-RISK,GPU hour
+UC-PLAT,Shared AI platform,Head of AI Platform,split by employees / token share,
+SHADOW,Shadow AI,CIO,claimant's unit,

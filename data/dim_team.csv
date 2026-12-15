@@ -1,0 +1,9 @@
+team,name,internal_fte_jan_2025,contractor_fte_jan_2025
+T-PAY,Payments,95,30
+T-WEB,Web and mobile,85,25
+T-DATA,Data platform,80,25
+T-CRM,CRM and sales tools,75,30
+T-ERP,ERP and finance systems,70,25
+T-HR,HR systems,70,25
+T-SEC,Identity and security,65,20
+T-INT,Integration and APIs,60,20
