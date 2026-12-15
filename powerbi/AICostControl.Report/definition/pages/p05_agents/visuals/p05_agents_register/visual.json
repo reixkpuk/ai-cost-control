@@ -3,10 +3,10 @@
   "name": "p05_agents_register",
   "position": {
     "x": 732,
-    "y": 404,
+    "y": 474,
     "z": 38000,
     "width": 532,
-    "height": 272,
+    "height": 202,
     "tabOrder": 38000
   },
   "visual": {
@@ -113,6 +113,45 @@
       }
     },
     "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnFormatting": [
         {
           "properties": {

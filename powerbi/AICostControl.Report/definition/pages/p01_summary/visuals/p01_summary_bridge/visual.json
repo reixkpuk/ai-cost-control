@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p01_summary_bridge",
   "position": {
-    "x": 832,
-    "y": 358,
+    "x": 772,
+    "y": 374,
     "z": 37000,
-    "width": 432,
-    "height": 318,
+    "width": 492,
+    "height": 302,
     "tabOrder": 37000
   },
   "visual": {

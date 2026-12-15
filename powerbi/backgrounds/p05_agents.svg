@@ -13,8 +13,8 @@
 <rect x="738" y="96" width="167.3" height="88" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/><rect x="748" y="96" width="147.3" height="3" rx="1.5" fill="#0B7A70"/>
 <rect x="917.3" y="96" width="167.3" height="88" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/><rect x="927.3" y="96" width="147.3" height="3" rx="1.5" fill="#1D5FD1"/>
 <rect x="1096.7" y="96" width="167.3" height="88" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/><rect x="1106.7" y="96" width="147.3" height="3" rx="1.5" fill="#CBD3DF"/>
-<rect x="200" y="196" width="520" height="196" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
-<rect x="200" y="404" width="520" height="272" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
-<rect x="732" y="196" width="532" height="196" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
-<rect x="732" y="404" width="532" height="272" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
+<rect x="200" y="196" width="520" height="170" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
+<rect x="200" y="378" width="520" height="298" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
+<rect x="732" y="196" width="532" height="266" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
+<rect x="732" y="474" width="532" height="202" rx="10" fill="#FFFFFF" stroke="#DDE2EA" filter="url(#shadow)"/>
 </svg>

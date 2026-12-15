@@ -3,10 +3,10 @@
   "name": "p04_units_price",
   "position": {
     "x": 200,
-    "y": 442,
+    "y": 422,
     "z": 35000,
-    "width": 314,
-    "height": 234,
+    "width": 344,
+    "height": 254,
     "tabOrder": 35000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "DimMonth"
                     }
                   },
-                  "Property": "Month Label"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "DimMonth.Month Label",
-              "nativeQueryRef": "Month Label",
+              "queryRef": "DimMonth.Month Start",
+              "nativeQueryRef": "Month Start",
               "displayName": "Month"
             }
           ]
@@ -62,7 +62,7 @@
                     "Entity": "DimMonth"
                   }
                 },
-                "Property": "Month Label"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"

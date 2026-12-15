@@ -43,7 +43,7 @@
               },
               "queryRef": "_Measures.NPV Business Case USD",
               "nativeQueryRef": "NPV Business Case USD",
-              "displayName": "NPV approved"
+              "displayName": "NPV case"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.IRR Business Case",
               "nativeQueryRef": "IRR Business Case",
-              "displayName": "IRR approved"
+              "displayName": "IRR case"
             },
             {
               "field": {
@@ -118,7 +118,7 @@
               },
               "queryRef": "_Measures.Payback Current View",
               "nativeQueryRef": "Payback Current View",
-              "displayName": "Payback now"
+              "displayName": "Payback"
             }
           ]
         }

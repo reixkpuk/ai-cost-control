@@ -3,10 +3,10 @@
   "name": "p01_summary_trend",
   "position": {
     "x": 200,
-    "y": 358,
+    "y": 374,
     "z": 36000,
-    "width": 620,
-    "height": 318,
+    "width": 560,
+    "height": 302,
     "tabOrder": 36000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "DimMonth"
                     }
                   },
-                  "Property": "Month Label"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "DimMonth.Month Label",
-              "nativeQueryRef": "Month Label",
+              "queryRef": "DimMonth.Month Start",
+              "nativeQueryRef": "Month Start",
               "displayName": "Month"
             }
           ]
@@ -92,7 +92,7 @@
                     "Entity": "DimMonth"
                   }
                 },
-                "Property": "Month Label"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"

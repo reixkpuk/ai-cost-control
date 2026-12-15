@@ -5,8 +5,8 @@
     "x": 200,
     "y": 196,
     "z": 34000,
-    "width": 640,
-    "height": 234,
+    "width": 1064,
+    "height": 214,
     "tabOrder": 34000
   },
   "visual": {
@@ -143,13 +143,39 @@
       }
     },
     "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "118D"
+                  "Value": "190D"
                 }
               }
             }
@@ -163,7 +189,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "98D"
+                  "Value": "150D"
                 }
               }
             }
@@ -177,7 +203,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "59D"
+                  "Value": "100D"
                 }
               }
             }
@@ -191,7 +217,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "65D"
+                  "Value": "120D"
                 }
               }
             }
@@ -205,7 +231,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "110D"
                 }
               }
             }
@@ -219,7 +245,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "110D"
                 }
               }
             }
@@ -233,7 +259,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "128D"
+                  "Value": "230D"
                 }
               }
             }

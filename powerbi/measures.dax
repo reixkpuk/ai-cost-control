@@ -417,8 +417,8 @@ Key Message =
                 & " of spend is tagged to a use case in " & [Reference Month Text] & ".",
             2, "Engineering headcount cuts saved " & FORMAT ( cuts / 1000000, "$#,0.0" ) & "M; agent output explains "
                 & FORMAT ( attr / 1000000, "$#,0.0" ) & "M. Only that part is credited to AI: the rest is delivering less work.",
-            3, "An agent-written pull request costs " & FORMAT ( [Agent PR Cost USD], "$#,0" ) & " fully loaded against "
-                & FORMAT ( [Developer PR Cost USD], "$#,0" ) & " for a developer (" & [Reference Month Text]
+            3, "An agent-written pull request costs " & FORMAT ( [Agent PR Cost Latest USD], "$#,0" ) & " fully loaded against "
+                & FORMAT ( [Developer PR Cost Latest USD], "$#,0" ) & " for a developer (" & [Reference Month Text]
                 & "). Review and rework by developers is most of the agent cost.",
             4, "Net AI benefit " & [Year Text] & " is " & FORMAT ( net / 1000000, "+$#,0.0;-$#,0.0" )
                 & "M after all AI spend and one-off costs; since Jan 2025 it adds up to "

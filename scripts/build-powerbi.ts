@@ -198,7 +198,7 @@ const SELECTION_TABLES: TableDef[] = [
   literalTable("message_line", [["topic", "type text", "sort"], ["sort", "Int64.Type", undefined, true]],
     [["Spend", 1], ["Savings", 2], ["Agents", 3], ["Net benefit", 4], ["Soft savings", 5]]),
   literalTable("benefit_step", [["step", "type text", "sort"], ["sort", "Int64.Type", undefined, true]],
-    [["Engineering headcount cuts", 1], ["Not explained by agents", 2], ["Other hard savings", 3], ["Developer hires avoided", 4], ["AI spend", 5], ["One-off costs", 6]]),
+    [["Headcount cuts", 1], ["Not from agents", 2], ["Other hard savings", 3], ["Hires avoided", 4], ["AI spend", 5], ["One-off costs", 6]]),
   literalTable("pr_kind", [["kind", "type text", "sort"], ["sort", "Int64.Type", undefined, true]], [["Agent-written", 1], ["Developer-written", 2]]),
   literalTable("dim_investment_case", [["case", "type text"], ["name", "type text", "sort"], ["sort", "Int64.Type", undefined, true]],
     INVESTMENT_CASES.map((c, i) => [c.id, c.name, i + 1])),
@@ -759,6 +759,9 @@ const benefitWaterfall = {
   ...noLegend,
 };
 const monthAxis = col("DimMonth", "Month Label", "Month");
+/** Charts over many months use the month date on a continuous axis: a text axis would scroll. */
+const dateAxis = col("DimMonth", "Month Start", "Month");
+const NO_TOTALS = { total: [{ properties: { totals: lit(false) } }] };
 const HALF = (H - 12) / 2;
 
 const PAGES: PageSpec[] = [
@@ -780,7 +783,7 @@ const PAGES: PageSpec[] = [
       ]),
       {
         // The column header ("Key messages") is the title: a tableEx header cannot be hidden.
-        type: "tableEx", id: "messages", box: { x: X0, y: TOP, w: CW, h: 150 },
+        type: "tableEx", id: "messages", box: { x: X0, y: TOP, w: CW, h: 166 },
         roles: { Values: [col("message_line", "topic", "Key messages"), mea("Key Message", " ")] },
         sort: [{ field: col("message_line", "topic"), direction: "Ascending" }],
         widths: { "message_line.topic": 110, "_Measures.Key Message": 900 },
@@ -792,9 +795,9 @@ const PAGES: PageSpec[] = [
         },
       },
       {
-        type: "lineChart", id: "trend", box: { x: X0, y: 358, w: 620, h: BOTTOM - 358 }, title: "Monthly AI spend: actual, forecast and budget, Jan 2025 to Dec 2027",
-        roles: { Category: [monthAxis], Y: [mea("Actual Spend USD", "Actual"), mea("Forecast Line USD", "Forecast"), mea("Budget USD", "Budget")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        type: "lineChart", id: "trend", box: { x: X0, y: 374, w: 560, h: BOTTOM - 374 }, title: "Monthly AI spend: actual, forecast and budget, Jan 2025 to Dec 2027",
+        roles: { Category: [dateAxis], Y: [mea("Actual Spend USD", "Actual"), mea("Forecast Line USD", "Forecast"), mea("Budget USD", "Budget")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_year"],
         objects: {
           ...seriesStyle([[mea("Actual Spend USD"), BLUE], [mea("Forecast Line USD"), LIGHT_BLUE, "dashed"], [mea("Budget USD"), GRAY, "dotted"]]),
@@ -802,7 +805,7 @@ const PAGES: PageSpec[] = [
         },
       },
       {
-        type: "waterfallChart", id: "bridge", box: { x: X0 + 632, y: 358, w: CW - 632, h: BOTTOM - 358 }, title: mea("Title Benefit Bridge"),
+        type: "waterfallChart", id: "bridge", box: { x: X0 + 572, y: 374, w: CW - 572, h: BOTTOM - 374 }, title: mea("Title Benefit Bridge"),
         roles: { Category: [col("benefit_step", "step", "Step")], Y: [mea("Benefit Step USD", "Effect on the benefit")] },
         sort: [{ field: col("benefit_step", "step"), direction: "Ascending" }],
         objects: benefitWaterfall,
@@ -839,8 +842,8 @@ const PAGES: PageSpec[] = [
       },
       {
         type: "lineChart", id: "tagging", box: { x: X0 + 632, y: TOP + HALF + 12, w: CW - 632, h: HALF }, title: "Share of spend tagged to a use case, by month",
-        roles: { Category: [monthAxis], Y: [mea("Tagged Share %", "Tagged")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        roles: { Category: [dateAxis], Y: [mea("Tagged Share %", "Tagged")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_year"],
         filters: [{ table: "DimMonth", column: "is_actual", values: [true] }],
         objects: { ...seriesStyle([[mea("Tagged Share %"), TEAL]]), ...noLegend, valueAxis: [{ properties: { start: lit(0.6), end: lit(1) } }] },
@@ -898,32 +901,33 @@ const PAGES: PageSpec[] = [
         { f: mea("Routing Saving USD"), label: "Model routing saving", note: "in the month, memo" },
       ]),
       {
-        type: "tableEx", id: "units", box: { x: X0, y: TOP, w: 640, h: HALF }, title: mea("Title Unit Costs"),
+        type: "tableEx", id: "units", box: { x: X0, y: TOP, w: CW, h: 214 }, title: mea("Title Unit Costs"),
         roles: { Values: [col("dim_use_case", "name", "Use case"), col("fact_unit_economics", "unit", "Unit of work"), mea("Units", "Units"), mea("Cost per Unit USD", "AI cost per unit"), mea("Alternative per Unit USD", "Without AI"), mea("Saving per Unit USD", "Saving per unit"), col("fact_unit_economics", "alternative", "Alternative")] },
         sort: [{ field: mea("Unit AI Cost USD"), direction: "Descending" }],
         exact: true,
-        widths: { "dim_use_case.name": 120, "fact_unit_economics.unit": 100, "_Measures.Units": 60, "_Measures.Cost per Unit USD": 66, "_Measures.Alternative per Unit USD": 62, "_Measures.Saving per Unit USD": 62, "fact_unit_economics.alternative": 130 },
+        widths: { "dim_use_case.name": 190, "fact_unit_economics.unit": 150, "_Measures.Units": 100, "_Measures.Cost per Unit USD": 120, "_Measures.Alternative per Unit USD": 110, "_Measures.Saving per Unit USD": 110, "fact_unit_economics.alternative": 230 },
+        objects: { ...NO_TOTALS, grid: [{ properties: { rowPadding: lit(3) } }] },
       },
       {
-        type: "lineChart", id: "price", box: { x: X0, y: TOP + HALF + 12, w: 314, h: HALF }, title: "Price per million tokens, USD",
-        roles: { Category: [monthAxis], Y: [mea("Price per 1M Tokens USD", "Price")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        type: "lineChart", id: "price", box: { x: X0, y: TOP + 226, w: 344, h: H - 226 }, title: "Price per million tokens, USD",
+        roles: { Category: [dateAxis], Y: [mea("Price per 1M Tokens USD", "Price")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_month"],
         filters: [{ table: "DimMonth", column: "is_actual", values: [true] }, { table: "DimMonth", column: "month", values: ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05"], exclude: true }],
         objects: { ...seriesStyle([[mea("Price per 1M Tokens USD"), BLUE]]), ...noLegend },
       },
       {
-        type: "columnChart", id: "tokens", box: { x: X0 + 326, y: TOP + HALF + 12, w: 314, h: HALF }, title: "Tokens used, billions a month",
-        roles: { Category: [monthAxis], Y: [mea("Tokens Billions", "Tokens")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        type: "columnChart", id: "tokens", box: { x: X0 + 356, y: TOP + 226, w: 344, h: H - 226 }, title: "Tokens used, billions a month",
+        roles: { Category: [dateAxis], Y: [mea("Tokens Billions", "Tokens")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_month"],
         filters: [{ table: "DimMonth", column: "is_actual", values: [true] }],
         objects: { ...seriesStyle([[mea("Tokens Billions"), LIGHT_BLUE]]), ...noLegend },
       },
       {
-        type: "lineChart", id: "routing", box: { x: X0 + 652, y: TOP, w: CW - 652, h: H }, title: "Token cost with model routing and without it",
-        roles: { Category: [monthAxis], Y: [mea("Token Cost Without Routing USD", "Frontier models only"), mea("Token Cost USD", "With routing")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        type: "lineChart", id: "routing", box: { x: X0 + 712, y: TOP + 226, w: CW - 712, h: H - 226 }, title: "Token cost with model routing and without it",
+        roles: { Category: [dateAxis], Y: [mea("Token Cost Without Routing USD", "Frontier models only"), mea("Token Cost USD", "With routing")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_month"],
         filters: [{ table: "DimMonth", column: "is_actual", values: [true] }],
         objects: { ...seriesStyle([[mea("Token Cost Without Routing USD"), GRAY, "dashed"], [mea("Token Cost USD"), BLUE]]), valueAxis: [{ properties: { labelDisplayUnits: lit(1000), labelPrecision: lit(0) } }] },
@@ -947,7 +951,7 @@ const PAGES: PageSpec[] = [
         { f: mea("Agents Live"), label: "Agents live", note: "in the agent register" },
       ]),
       {
-        type: "barChart", id: "pr_stack", box: { x: X0, y: TOP, w: 520, h: 196 }, title: mea("Title PR Stack"),
+        type: "barChart", id: "pr_stack", box: { x: X0, y: TOP, w: 520, h: 170 }, title: mea("Title PR Stack"),
         roles: { Category: [col("pr_kind", "kind", "Pull request")], Y: [mea("PR Tokens USD", "Tokens"), mea("PR Platform USD", "Agent platform"), mea("PR Review and Rework USD", "Developer review and rework"), mea("PR Developer Time USD", "Developer time")] },
         sort: [{ field: col("pr_kind", "kind"), direction: "Ascending" }],
         objects: {
@@ -958,24 +962,26 @@ const PAGES: PageSpec[] = [
         },
       },
       {
-        type: "lineChart", id: "headcount", box: { x: X0, y: TOP + 208, w: 520, h: H - 208 }, title: "Headcount against the output it delivers, FTE",
-        roles: { Category: [monthAxis], Y: [mea("Output in FTE", "Output in FTE"), mea("Engineering FTE", "Headcount")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        type: "lineChart", id: "headcount", box: { x: X0, y: TOP + 182, w: 520, h: H - 182 }, title: "Headcount against the output it delivers, FTE",
+        roles: { Category: [dateAxis], Y: [mea("Output in FTE", "Output in FTE"), mea("Engineering FTE", "Headcount")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_month"],
         objects: { ...seriesStyle([[mea("Output in FTE"), TEAL], [mea("Engineering FTE"), BLUE]]), valueAxis: [{ properties: { start: lit(600) } }] },
       },
       {
-        type: "tableEx", id: "teams", box: { x: X0 + 532, y: TOP, w: CW - 532, h: 196 }, title: mea("Title Teams"),
+        type: "tableEx", id: "teams", box: { x: X0 + 532, y: TOP, w: CW - 532, h: 266 }, title: mea("Title Teams"),
         roles: { Values: [col("dim_team", "name", "Team"), mea("Engineering FTE", "FTE"), mea("Agent PRs", "Agent PRs"), mea("Developer PRs", "Developer PRs"), mea("Agent Share %", "Agent share"), mea("Agent Net FTE", "Agent net FTE")] },
         sort: [{ field: mea("Agent Net FTE"), direction: "Descending" }],
         widths: { "dim_team.name": 130, "_Measures.Engineering FTE": 60, "_Measures.Agent PRs": 66, "_Measures.Developer PRs": 76, "_Measures.Agent Share %": 70, "_Measures.Agent Net FTE": 76 },
+        objects: { grid: [{ properties: { rowPadding: lit(1) } }], columnHeaders: [{ properties: { wordWrap: lit(false) } }] },
       },
       {
-        type: "tableEx", id: "register", box: { x: X0 + 532, y: TOP + 208, w: CW - 532, h: H - 208 }, title: mea("Title Agents"),
+        type: "tableEx", id: "register", box: { x: X0 + 532, y: TOP + 278, w: CW - 532, h: H - 278 }, title: mea("Title Agents"),
         roles: { Values: [col("fact_agent_register", "name", "Agent"), col("fact_agent_register", "autonomy", "Autonomy"), mea("Agent Tasks", "Tasks"), mea("Agent Success Rate", "Success"), mea("Agent Token Cost USD", "Tokens")] },
         sort: [{ field: mea("Agent Token Cost USD"), direction: "Descending" }],
         thousands: true,
         widths: { "fact_agent_register.name": 170, "fact_agent_register.autonomy": 120, "_Measures.Agent Tasks": 64, "_Measures.Agent Success Rate": 56, "_Measures.Agent Token Cost USD": 56 },
+        objects: { ...NO_TOTALS, grid: [{ properties: { rowPadding: lit(1) } }], values: [{ properties: { wordWrap: lit(false) } }] },
       },
     ],
   },
@@ -999,7 +1005,7 @@ const PAGES: PageSpec[] = [
         roles: { Values: [col("dim_initiative", "name", "Initiative"), col("dim_initiative", "type", "Type"), col("dim_initiative", "status", "Status"), col("dim_initiative", "owner", "Owner"), mea("Savings USD", "Saving"), mea("In Net Benefit Text", "In net benefit")] },
         sort: [{ field: col("dim_initiative", "name"), direction: "Ascending" }],
         widths: { "dim_initiative.name": 210, "dim_initiative.type": 76, "dim_initiative.status": 62, "dim_initiative.owner": 110, "_Measures.Savings USD": 54, "_Measures.In Net Benefit Text": 110 },
-        objects: { values: [{ properties: { wordWrap: lit(true) } }], grid: [{ properties: { rowPadding: lit(5) } }] },
+        objects: { ...NO_TOTALS, values: [{ properties: { wordWrap: lit(true) } }], grid: [{ properties: { rowPadding: lit(4) } }] },
       },
       {
         type: "barChart", id: "by_status", box: { x: X0 + 692, y: TOP, w: CW - 692, h: HALF }, title: "By status and type",
@@ -1044,8 +1050,8 @@ const PAGES: PageSpec[] = [
       },
       {
         type: "lineChart", id: "cumulative", box: { x: X0 + 632, y: TOP + HALF + 12, w: CW - 632, h: HALF }, title: "Cumulative net AI benefit since Jan 2025",
-        roles: { Category: [monthAxis], Y: [mea("Net AI Benefit Cumulative USD", "Cumulative")] },
-        sort: [{ field: monthAxis, direction: "Ascending" }],
+        roles: { Category: [dateAxis], Y: [mea("Net AI Benefit Cumulative USD", "Cumulative")] },
+        sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_year"],
         objects: { ...seriesStyle([[mea("Net AI Benefit Cumulative USD"), NAVY]]), ...noLegend, valueAxis: [{ properties: { labelDisplayUnits: lit(1000000), labelPrecision: lit(0) } }] },
       },
@@ -1078,7 +1084,7 @@ const PAGES: PageSpec[] = [
       },
       {
         type: "tableEx", id: "cases", box: { x: X0 + 532, y: TOP, w: CW - 532, h: H }, title: "All cases: approved against current view",
-        roles: { Values: [col("dim_investment_case", "name", "Case"), mea("NPV Business Case USD", "NPV approved"), mea("NPV Current View USD", "NPV now"), mea("NPV Change USD", "Change"), mea("IRR Business Case", "IRR approved"), mea("IRR Current View", "IRR now"), mea("Payback Current View", "Payback now")] },
+        roles: { Values: [col("dim_investment_case", "name", "Case"), mea("NPV Business Case USD", "NPV case"), mea("NPV Current View USD", "NPV now"), mea("NPV Change USD", "Change"), mea("IRR Business Case", "IRR case"), mea("IRR Current View", "IRR now"), mea("Payback Current View", "Payback")] },
         sort: [{ field: col("dim_investment_case", "name"), direction: "Ascending" }],
         noFilterFrom: ["slicer_case"],
         widths: { "dim_investment_case.name": 128, "_Measures.NPV Business Case USD": 62, "_Measures.NPV Current View USD": 56, "_Measures.NPV Change USD": 56, "_Measures.IRR Business Case": 60, "_Measures.IRR Current View": 52, "_Measures.Payback Current View": 60 },
@@ -1121,7 +1127,7 @@ const PAGES: PageSpec[] = [
         sort: [{ field: col("DimMonth", "Month Name"), direction: "Ascending" }],
         noFilterFrom: ["slicer_year"],
         thousands: true,
-        widths: { "fact_provisions.provision": 170, "DimMonth.Month Name": 64, "_Measures.Provision Opening USD": 56, "_Measures.Provision Charge USD": 52, "_Measures.Provision Utilised USD": 48, "_Measures.Provision Closing USD": 56 },
+        widths: { "fact_provisions.provision": 160, "DimMonth.Month Name": 66, "_Measures.Provision Opening USD": 64, "_Measures.Provision Charge USD": 60, "_Measures.Provision Utilised USD": 52, "_Measures.Provision Closing USD": 60 },
         objects: { total: [{ properties: { totals: lit(false) } }] },
       },
       {
@@ -1130,7 +1136,7 @@ const PAGES: PageSpec[] = [
         sort: [{ field: col("fact_controls", "check"), direction: "Ascending" }],
         noFilterFrom: ["slicer_year"],
         exact: true,
-        widths: { "fact_controls.check": 36, "fact_controls.description": 230, "_Measures.Control Expected USD": 76, "_Measures.Control Actual USD": 76, "_Measures.Control Status": 48 },
+        widths: { "fact_controls.check": 44, "fact_controls.description": 196, "_Measures.Control Expected USD": 96, "_Measures.Control Actual USD": 96, "_Measures.Control Status": 50 },
         objects: { values: [fontColorBy(mea("Control Status"), "Control Color"), { properties: { fontSize: lit(8) } }], total: [{ properties: { totals: lit(false) } }] },
       },
     ],

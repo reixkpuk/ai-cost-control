@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p04_units_routing",
   "position": {
-    "x": 852,
-    "y": 196,
+    "x": 912,
+    "y": 422,
     "z": 37000,
-    "width": 412,
-    "height": 480,
+    "width": 352,
+    "height": 254,
     "tabOrder": 37000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "DimMonth"
                     }
                   },
-                  "Property": "Month Label"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "DimMonth.Month Label",
-              "nativeQueryRef": "Month Label",
+              "queryRef": "DimMonth.Month Start",
+              "nativeQueryRef": "Month Start",
               "displayName": "Month"
             }
           ]
@@ -77,7 +77,7 @@
                     "Entity": "DimMonth"
                   }
                 },
-                "Property": "Month Label"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"

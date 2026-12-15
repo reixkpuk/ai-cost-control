@@ -17,6 +17,6 @@ table benefit_step
 		mode: import
 		source =
 			let
-			    Source = #table(type table [step = text, sort = Int64.Type], {{"Engineering headcount cuts", 1}, {"Not explained by agents", 2}, {"Other hard savings", 3}, {"Developer hires avoided", 4}, {"AI spend", 5}, {"One-off costs", 6}})
+			    Source = #table(type table [step = text, sort = Int64.Type], {{"Headcount cuts", 1}, {"Not from agents", 2}, {"Other hard savings", 3}, {"Hires avoided", 4}, {"AI spend", 5}, {"One-off costs", 6}})
 			in
 			    Source
