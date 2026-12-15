@@ -1,9 +1,9 @@
 check,description,expected_usd,actual_usd,passed
-C1,Spend lines equal generated cost items plus the shortfall provision,44305889.89,44305889.89,true
-C2,"Showback equals spend, every month",44305889.89,44305889.89,true
+C1,Spend lines equal generated cost items plus the shortfall provision,43005889.89,43005889.89,true
+C2,"Showback equals spend, every month",43005889.89,43005889.89,true
 C3,Shared platform fully allocated (nothing left on UC-PLAT),0.00,0.00,true
 C4,Token cost in usage equals Model API cost items,7606237.52,7606237.52,true
 C5,Coding agent tokens: teams add up to the use case,3705775.69,3705775.69,true
 C6,Agent register token cost equals usage token cost (from agent launch),7593142.39,7593142.39,true
 C7,Termination benefits provision charged and fully paid,4200000.00,4200000.00,true
-C8,Commitment: drawdown plus shortfall equals the commitment,4800000.00,4800000.00,true
+C8,Commitment: drawdown plus shortfall equals the commitment,3500000.00,3500000.00,true

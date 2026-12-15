@@ -62,7 +62,7 @@ export const INVESTMENT_CASES: readonly InvestmentCase[] = [
 export const cashFlow = (y: CaseYear) => y.benefits - y.tokenCost - y.otherRunCost - y.oneOff;
 
 /** NPV with year-end discounting, 2025 = year 1. */
-export function npv(flows: readonly number[], rate = ACCOUNTING.waccRate): number {
+export function npv(flows: readonly number[], rate: number = ACCOUNTING.waccRate): number {
   return flows.reduce((a, f, i) => a + f / Math.pow(1 + rate, i + 1), 0);
 }
 

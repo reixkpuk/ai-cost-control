@@ -220,13 +220,13 @@ export const SHADOW = { start: 12_000, growth: 0.07, policy: "2026-05", afterPol
 
 // ---------------------------------------------------------------- commitments
 /** Take-or-pay commitment with Model vendor A for the contract year March 2026 to February 2027. */
-export const COMMITMENT = { vendor: "V-A", from: "2026-03", to: "2027-02", usd: 4_800_000, recognisedAt: "2026-11" } as const;
+export const COMMITMENT = { vendor: "V-A", from: "2026-03", to: "2027-02", usd: 3_500_000, recognisedAt: "2026-11" } as const;
 
 // ---------------------------------------------------------------- budget
 /** Budget = the plan model (no noise) times a factor per category and year: shows where plans were wrong. */
 export const BUDGET_FACTORS: Record<number, Record<CategoryId, number>> = {
   2025: { MODEL_API: 0.8, GPU: 1.05, SEATS: 1.1, PLATFORM: 1.0, PEOPLE: 1.08, SHADOW: 0 },
-  2026: { MODEL_API: 0.78, GPU: 1.0, SEATS: 1.12, PLATFORM: 0.95, PEOPLE: 1.04, SHADOW: 0 },
+  2026: { MODEL_API: 0.85, GPU: 1.0, SEATS: 1.12, PLATFORM: 0.95, PEOPLE: 1.04, SHADOW: 0 },
   2027: { MODEL_API: 0.92, GPU: 1.0, SEATS: 1.0, PLATFORM: 1.0, PEOPLE: 1.0, SHADOW: 0 },
 };
 

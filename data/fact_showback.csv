@@ -780,35 +780,35 @@ month,version,use_case,business_unit,layer,amount_usd
 2026-10,Actual,SHADOW,BU-TECH,Shadow AI,1723.60
 2026-10,Actual,SHADOW,BU-CORP,Shadow AI,2244.23
 2026-11,Actual,UC-CODE,BU-TECH,Tagged,199026.06
-2026-11,Actual,UC-CODE,BU-TECH,"Untagged, allocated by rule",6506.03
-2026-11,Actual,UC-CODE,BU-TECH,Shared platform,857361.50
+2026-11,Actual,UC-CODE,BU-TECH,"Untagged, allocated by rule",8177.81
+2026-11,Actual,UC-CODE,BU-TECH,Shared platform,413027.28
 2026-11,Actual,UC-CSA,BU-CUST,Tagged,80697.07
-2026-11,Actual,UC-CSA,BU-CUST,"Untagged, allocated by rule",582.14
-2026-11,Actual,UC-CSA,BU-CUST,Shared platform,887088.34
+2026-11,Actual,UC-CSA,BU-CUST,"Untagged, allocated by rule",1405.46
+2026-11,Actual,UC-CSA,BU-CUST,Shared platform,427347.95
 2026-11,Actual,UC-DOC,BU-FIN,Tagged,5905.46
-2026-11,Actual,UC-DOC,BU-FIN,"Untagged, allocated by rule",46.56
-2026-11,Actual,UC-DOC,BU-FIN,Shared platform,92982.70
+2026-11,Actual,UC-DOC,BU-FIN,"Untagged, allocated by rule",102.09
+2026-11,Actual,UC-DOC,BU-FIN,Shared platform,44793.69
 2026-11,Actual,UC-SALES,BU-COMM,Tagged,15797.38
-2026-11,Actual,UC-SALES,BU-COMM,"Untagged, allocated by rule",109.00
-2026-11,Actual,UC-SALES,BU-COMM,Shared platform,142962.16
+2026-11,Actual,UC-SALES,BU-COMM,"Untagged, allocated by rule",276.09
+2026-11,Actual,UC-SALES,BU-COMM,Shared platform,68870.92
 2026-11,Actual,UC-KNOW,BU-CUST,Tagged,62731.58
 2026-11,Actual,UC-KNOW,BU-COMM,Tagged,34401.19
 2026-11,Actual,UC-KNOW,BU-FIN,Tagged,19224.20
 2026-11,Actual,UC-KNOW,BU-RISK,Tagged,11129.80
 2026-11,Actual,UC-KNOW,BU-TECH,Tagged,29342.19
 2026-11,Actual,UC-KNOW,BU-CORP,Tagged,45530.99
-2026-11,Actual,UC-KNOW,BU-CUST,"Untagged, allocated by rule",4910.88
-2026-11,Actual,UC-KNOW,BU-COMM,"Untagged, allocated by rule",2693.06
-2026-11,Actual,UC-KNOW,BU-FIN,"Untagged, allocated by rule",1504.95
-2026-11,Actual,UC-KNOW,BU-RISK,"Untagged, allocated by rule",871.29
-2026-11,Actual,UC-KNOW,BU-TECH,"Untagged, allocated by rule",2297.02
-2026-11,Actual,UC-KNOW,BU-CORP,"Untagged, allocated by rule",3564.35
-2026-11,Actual,UC-KNOW,BU-CUST,Shared platform,165528.06
-2026-11,Actual,UC-KNOW,BU-COMM,Shared platform,90773.45
-2026-11,Actual,UC-KNOW,BU-FIN,Shared platform,50726.34
-2026-11,Actual,UC-KNOW,BU-RISK,Shared platform,29367.88
-2026-11,Actual,UC-KNOW,BU-TECH,Shared platform,77424.42
-2026-11,Actual,UC-KNOW,BU-CORP,Shared platform,120141.33
+2026-11,Actual,UC-KNOW,BU-CUST,"Untagged, allocated by rule",5024.59
+2026-11,Actual,UC-KNOW,BU-COMM,"Untagged, allocated by rule",2755.42
+2026-11,Actual,UC-KNOW,BU-FIN,"Untagged, allocated by rule",1539.79
+2026-11,Actual,UC-KNOW,BU-RISK,"Untagged, allocated by rule",891.46
+2026-11,Actual,UC-KNOW,BU-TECH,"Untagged, allocated by rule",2350.21
+2026-11,Actual,UC-KNOW,BU-CORP,"Untagged, allocated by rule",3646.88
+2026-11,Actual,UC-KNOW,BU-CUST,Shared platform,79741.87
+2026-11,Actual,UC-KNOW,BU-COMM,Shared platform,43729.41
+2026-11,Actual,UC-KNOW,BU-FIN,Shared platform,24437.02
+2026-11,Actual,UC-KNOW,BU-RISK,Shared platform,14147.75
+2026-11,Actual,UC-KNOW,BU-TECH,Shared platform,37298.61
+2026-11,Actual,UC-KNOW,BU-CORP,Shared platform,57877.16
 2026-11,Actual,UC-FRAUD,BU-RISK,Tagged,92341.26
 2026-11,Actual,UC-FRAUD,BU-RISK,"Untagged, allocated by rule",5874.14
 2026-11,Actual,SHADOW,BU-CUST,Shadow AI,4454.41

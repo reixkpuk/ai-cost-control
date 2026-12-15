@@ -598,7 +598,7 @@ L000596,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-FIN,false,true,1267.19,AI subscr
 L000597,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-RISK,false,true,1491.81,AI subscriptions found by AP and card scan
 L000598,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-TECH,false,true,2856.47,AI subscriptions found by AP and card scan
 L000599,2026-11,Actual,EXPENSES,V-SH,SHADOW,,BU-CORP,false,true,3870.32,AI subscriptions found by AP and card scan
-L-PROV-01,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-PLAT,,true,false,1748594.80,Expected commitment shortfall: onerous contract provision (IAS 37.66)
+L-PROV-01,2026-11,Actual,VENDOR_INVOICE,V-A,MODEL_API,UC-PLAT,,true,false,448594.80,Expected commitment shortfall: onerous contract provision (IAS 37.66)
 F000001,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-CSA,,true,false,77739.83,Frontier model tokens
 F000002,2026-12,Forecast,VENDOR_INVOICE,V-B,MODEL_API,UC-CSA,,true,false,8199.12,Small model tokens
 F000003,2026-12,Forecast,VENDOR_INVOICE,V-A,MODEL_API,UC-DOC,,true,false,5136.92,Frontier model tokens
