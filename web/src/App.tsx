@@ -25,7 +25,7 @@ const PAGES = [
 type Page = (typeof PAGES)[number]["id"];
 
 const pageFromHash = (current: Page = "summary"): Page => {
-  const id = location.hash.replace(/^#\//, "");
+  const id = location.hash.replace(/^#\/?/, "");
   return (PAGES.find((p) => p.id === id)?.id ?? (location.hash.startsWith("#/") || !location.hash ? "summary" : current)) as Page;
 };
 
@@ -48,7 +48,7 @@ export function App() {
   }, []);
 
   const go = (p: Page) => {
-    location.hash = `#/${p}`;
+    location.hash = `#${p}`;
     setPage(p);
     window.scrollTo(0, 0);
   };
@@ -74,7 +74,7 @@ export function App() {
         </div>
         <nav className="tabs" aria-label="Pages">
           {PAGES.map((p) => (
-            <a key={p.id} href={`#/${p.id}`} className={page === p.id ? "on" : ""} aria-current={page === p.id ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(p.id); }}>
+            <a key={p.id} href={`#${p.id}`} className={page === p.id ? "on" : ""} aria-current={page === p.id ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(p.id); }}>
               {p.label}
             </a>
           ))}
