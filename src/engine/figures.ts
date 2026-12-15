@@ -10,6 +10,9 @@ import { sumC, type Model } from "./model";
 
 export type YearScope = { year: number; ytd?: boolean };
 const inScope = (month: string, s: YearScope) => yearOf(month) === s.year && (!s.ytd || month <= LAST_ACTUAL);
+/** A month predicate: the monthly tables for Power BI use the same functions one month at a time. */
+export type MonthFilter = (month: string) => boolean;
+const toFilter = (s: YearScope | MonthFilter): MonthFilter => (typeof s === "function" ? s : (mo) => inScope(mo, s));
 
 // ---------------------------------------------------------------- spend
 export const spendInMonth = (m: Model, month: string) => sumC(m.lines.filter((l) => l.month === month), (l) => l.amount);
@@ -116,14 +119,18 @@ export function engineeringMonth(m: Model, month: string) {
 }
 
 // ---------------------------------------------------------------- savings
-export function savingsByInitiative(m: Model, s: YearScope) {
-  return INITIATIVES.map((i) => ({ ...i, amount: sumC(m.savings.filter((x) => x.initiative === i.id && inScope(x.month, s)), (x) => x.amount) }));
+export function savingsByInitiative(m: Model, s: YearScope | MonthFilter) {
+  const ok = toFilter(s);
+  return INITIATIVES.map((i) => ({ ...i, amount: sumC(m.savings.filter((x) => x.initiative === i.id && ok(x.month)), (x) => x.amount) }));
 }
 export const savingsTotal = (m: Model, s: YearScope, type: SavingType, status?: SavingStatus) =>
   sumC(savingsByInitiative(m, s).filter((i) => i.type === type && (!status || i.status === status)), (i) => i.amount);
 
 /** Engineering cost avoided for the same output: the only engineering benefit credited to agents. */
-export const agentAttributable = (m: Model, s: YearScope) => sumC(m.capitalisation.filter((c) => inScope(c.month, s)), (c) => c.baselineCost - c.labourCost);
+export const agentAttributable = (m: Model, s: YearScope | MonthFilter) => {
+  const ok = toFilter(s);
+  return sumC(m.capitalisation.filter((c) => ok(c.month)), (c) => c.baselineCost - c.labourCost);
+};
 
 export interface NetBenefit {
   engineeringCuts: Cents;
@@ -141,18 +148,19 @@ export interface NetBenefit {
  * Net AI benefit, cost view (before IAS 38 capitalisation; the EBITDA effect is on the accounting page): hard savings and cost avoidance, with engineering restated to what agent output explains,
  * less all AI spend and one-off costs (opex and amortisation). Soft savings are shown, never added.
  */
-export function netBenefit(m: Model, s: YearScope): NetBenefit {
-  const sav = savingsByInitiative(m, s);
+export function netBenefit(m: Model, s: YearScope | MonthFilter): NetBenefit {
+  const ok = toFilter(s);
+  const sav = savingsByInitiative(m, ok);
   const eng = sav.filter((i) => i.useCase === "UC-CODE");
   const engineeringCuts = sumC(eng.filter((i) => i.type === "Hard"), (i) => i.amount);
   const engAvoid = sumC(eng.filter((i) => i.type === "Cost avoidance" && !i.reducesAiSpend), (i) => i.amount);
-  const attributionAdjustment = agentAttributable(m, s) - engineeringCuts - engAvoid;
+  const attributionAdjustment = agentAttributable(m, ok) - engineeringCuts - engAvoid;
   const otherHard = sumC(sav.filter((i) => i.useCase !== "UC-CODE" && i.type === "Hard" && !i.reducesAiSpend), (i) => i.amount);
   // Model routing and seat rightsizing cut AI spend itself: the lower spend already carries them (memo only).
   const avoidance = sumC(sav.filter((i) => i.type === "Cost avoidance" && !i.reducesAiSpend), (i) => i.amount);
   const inAiSpend = sumC(sav.filter((i) => i.reducesAiSpend), (i) => i.amount);
-  const aiSpend = spend(m, s);
-  const oneOff = sumC(m.transition.filter((t) => inScope(t.month, s) && t.kind !== "Capex (cash)"), (t) => t.amount);
+  const aiSpend = sumC(m.lines.filter((l) => ok(l.month)), (l) => l.amount);
+  const oneOff = sumC(m.transition.filter((t) => ok(t.month) && t.kind !== "Capex (cash)"), (t) => t.amount);
   const soft = sumC(sav.filter((i) => i.type === "Soft"), (i) => i.amount);
   const net = engineeringCuts + attributionAdjustment + otherHard + avoidance - aiSpend - oneOff;
   return { engineeringCuts, attributionAdjustment, otherHard, avoidance, aiSpend, oneOff, net, soft, inAiSpend };

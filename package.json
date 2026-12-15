@@ -11,7 +11,9 @@
     "dev:web": "vite",
     "preview:web": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "build:powerbi": "tsx scripts/build-powerbi.ts",
+    "render:powerbi-backgrounds": "tsx scripts/render-powerbi-backgrounds.ts"
   },
   "dependencies": {
     "echarts": "^6.1.0",

@@ -1,0 +1,43 @@
+table fact_showback
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: version
+
+	column use_case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column business_unit
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: business_unit
+
+	column layer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: layer
+
+	column amount_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: amount_usd
+
+	partition fact_showback = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_showback.csv", {{"month", type text}, {"version", type text}, {"use_case", type text}, {"business_unit", type text}, {"layer", type text}, {"amount_usd", type number}})
+			in
+			    Source

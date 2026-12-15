@@ -1,0 +1,32 @@
+table fact_commitment
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column is_actual
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_actual
+
+	column drawn_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: drawn_usd
+
+	column cumulative_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cumulative_usd
+
+	partition fact_commitment = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_commitment.csv", {{"month", type text}, {"is_actual", type logical}, {"drawn_usd", type number}, {"cumulative_usd", type number}})
+			in
+			    Source

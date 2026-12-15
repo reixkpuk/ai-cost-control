@@ -1,0 +1,29 @@
+table dim_vendor
+
+	column vendor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	partition dim_vendor = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("dim_vendor.csv", {{"vendor", type text}, {"name", type text}, {"category", type text}, {"source", type text}})
+			in
+			    Source

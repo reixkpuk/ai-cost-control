@@ -1,0 +1,22 @@
+table pr_kind
+
+	column kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kind
+		sortByColumn: sort
+
+	column sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	partition pr_kind = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [kind = text, sort = Int64.Type], {{"Agent-written", 1}, {"Developer-written", 2}})
+			in
+			    Source

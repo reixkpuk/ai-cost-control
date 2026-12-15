@@ -1,0 +1,123 @@
+table fact_engineering
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	column internal_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: internal_fte
+
+	column contractor_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: contractor_fte
+
+	column attrition_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: attrition_fte
+
+	column redundancy_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: redundancy_fte
+
+	column released_contractor_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: released_contractor_fte
+
+	column agent_share
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: agent_share
+
+	column agent_prs
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: agent_prs
+
+	column agent_attempts
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: agent_attempts
+
+	column acceptance_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: acceptance_rate
+
+	column human_prs
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: human_prs
+
+	column review_hours
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: review_hours
+
+	column rework_hours
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: rework_hours
+
+	column baseline_fte
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: baseline_fte
+
+	column labour_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: labour_cost_usd
+
+	column tokens_m
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: tokens_m
+
+	column token_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: token_cost_usd
+
+	column agent_platform_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: agent_platform_cost_usd
+
+	partition fact_engineering = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_engineering.csv", {{"month", type text}, {"team", type text}, {"internal_fte", type number}, {"contractor_fte", type number}, {"attrition_fte", type number}, {"redundancy_fte", type number}, {"released_contractor_fte", type number}, {"agent_share", type number}, {"agent_prs", Int64.Type}, {"agent_attempts", Int64.Type}, {"acceptance_rate", type number}, {"human_prs", Int64.Type}, {"review_hours", type number}, {"rework_hours", type number}, {"baseline_fte", type number}, {"labour_cost_usd", type number}, {"tokens_m", type number}, {"token_cost_usd", type number}, {"agent_platform_cost_usd", type number}})
+			in
+			    Source

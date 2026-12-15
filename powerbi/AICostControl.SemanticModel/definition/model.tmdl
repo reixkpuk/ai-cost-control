@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table DimMonth
+ref table dim_business_unit
+ref table dim_use_case
+ref table dim_category
+ref table dim_vendor
+ref table dim_team
+ref table dim_initiative
+ref table fact_spend_lines
+ref table fact_budget
+ref table fact_showback
+ref table fact_usage
+ref table fact_unit_economics
+ref table fact_engineering
+ref table fact_agent_register
+ref table fact_savings
+ref table fact_net_benefit
+ref table fact_transition_costs
+ref table fact_capitalisation
+ref table fact_provisions
+ref table fact_commitment
+ref table fact_investment_cases
+ref table fact_investment_metrics
+ref table fact_controls
+ref table message_line
+ref table benefit_step
+ref table pr_kind
+ref table dim_investment_case
+ref table _Measures

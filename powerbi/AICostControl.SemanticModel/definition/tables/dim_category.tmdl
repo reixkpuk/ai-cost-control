@@ -1,0 +1,38 @@
+table dim_category
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+		sortByColumn: sort
+
+	column driver
+		dataType: string
+		summarizeBy: none
+		sourceColumn: driver
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	partition dim_category = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("dim_category.csv", {{"category", type text}, {"name", type text}, {"driver", type text}, {"source", type text}}),
+			    AddSort = Table.AddColumn(Source, "sort", each List.PositionOf({"MODEL_API", "GPU", "SEATS", "PLATFORM", "PEOPLE", "SHADOW"}, [category]) + 1, Int64.Type)
+			in
+			    AddSort

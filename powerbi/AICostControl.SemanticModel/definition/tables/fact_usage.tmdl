@@ -1,0 +1,57 @@
+table fact_usage
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column use_case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column tasks
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: tasks
+
+	column tokens_m
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: tokens_m
+
+	column frontier_tokens_m
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: frontier_tokens_m
+
+	column small_tokens_m
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: small_tokens_m
+
+	column cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cost_usd
+
+	column cost_without_routing_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cost_without_routing_usd
+
+	partition fact_usage = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_usage.csv", {{"month", type text}, {"use_case", type text}, {"tasks", Int64.Type}, {"tokens_m", type number}, {"frontier_tokens_m", type number}, {"small_tokens_m", type number}, {"cost_usd", type number}, {"cost_without_routing_usd", type number}})
+			in
+			    Source

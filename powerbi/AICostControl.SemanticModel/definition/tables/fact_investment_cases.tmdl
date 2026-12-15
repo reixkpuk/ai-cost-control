@@ -1,0 +1,62 @@
+table fact_investment_cases
+
+	column case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: case
+
+	column view
+		dataType: string
+		summarizeBy: none
+		sourceColumn: view
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	column benefits_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: benefits_usd
+
+	column token_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: token_cost_usd
+
+	column other_run_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: other_run_cost_usd
+
+	column one_off_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: one_off_usd
+
+	column cash_flow_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cash_flow_usd
+
+	column year_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_label
+
+	partition fact_investment_cases = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_investment_cases.csv", {{"case", type text}, {"view", type text}, {"year", Int64.Type}, {"benefits_usd", type number}, {"token_cost_usd", type number}, {"other_run_cost_usd", type number}, {"one_off_usd", type number}, {"cash_flow_usd", type number}}),
+			    AddYear = Table.AddColumn(Source, "year_label", each Text.From([year]), type text)
+			in
+			    AddYear

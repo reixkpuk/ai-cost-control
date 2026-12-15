@@ -1,0 +1,44 @@
+table fact_investment_metrics
+
+	column case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: case
+
+	column view
+		dataType: string
+		summarizeBy: none
+		sourceColumn: view
+
+	column npv_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: npv_usd
+
+	column irr
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: irr
+
+	column payback_years
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: payback_years
+
+	column total_cash_flow_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: total_cash_flow_usd
+
+	partition fact_investment_metrics = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_investment_metrics.csv", {{"case", type text}, {"view", type text}, {"npv_usd", type number}, {"irr", type number}, {"payback_years", type number}, {"total_cash_flow_usd", type number}})
+			in
+			    Source

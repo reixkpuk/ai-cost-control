@@ -1,0 +1,445 @@
+// DAX measures of the AI cost control model. scripts/build-powerbi.ts reads this file into the _Measures table:
+// "Name = expression" starts a measure, indented lines continue it, comment lines above it become its description,
+// "// ===== Folder =====" sets the display folder and "// format: ..." the format string of the next measure.
+// Every amount is in the CSVs as USD; the pages show $M through display units. The engine's figures (README,
+// case study, web app) are the reference: a year in Power BI adds up to them (see powerbi/GUIDE.md, check figures).
+
+// ============================== Months ==============================
+
+// The last closed month of the whole model (Nov 2026): actuals up to it, forecast after.
+Last Actual Month = CALCULATE ( MAX ( DimMonth[month] ), REMOVEFILTERS ( DimMonth ), DimMonth[is_actual] = TRUE () )
+
+// The month a "latest" figure refers to: the last actual month in the selection, or its last month if it has no actuals.
+Reference Month =
+    VAR a = CALCULATE ( MAX ( DimMonth[month] ), DimMonth[is_actual] = TRUE () )
+    RETURN IF ( ISBLANK ( a ), MAX ( DimMonth[month] ), a )
+
+// "Nov 2026": the reference month in words.
+Reference Month Text =
+    VAR mo = [Reference Month]
+    RETURN FORMAT ( DATE ( VALUE ( LEFT ( mo, 4 ) ), VALUE ( RIGHT ( mo, 2 ) ), 1 ), "mmm yyyy" )
+
+// "FY2026": the selected year.
+Year Text = "FY" & FORMAT ( MAX ( DimMonth[year] ), "0" )
+
+// "FY2026: 11 actual months to Nov 2026 and 1 forecast month": what the year's figures are made of.
+Scope Year Text =
+    VAR y = MAX ( DimMonth[year] )
+    VAR act = CALCULATE ( COUNTROWS ( DimMonth ), DimMonth[is_actual] = TRUE () )
+    VAR fc = CALCULATE ( COUNTROWS ( DimMonth ), DimMonth[is_actual] = FALSE () )
+    RETURN
+        "FY" & y & ": "
+            & IF ( act > 0, act & " actual month" & IF ( act > 1, "s", "" ) & " to " & [Reference Month Text], "" )
+            & IF ( act > 0 && fc > 0, " and ", "" )
+            & IF ( fc > 0, fc & " forecast month" & IF ( fc > 1, "s", "" ), "" )
+            & ".  Actuals close monthly; the forecast runs to Dec 2027."
+
+// ============================== Spend ==============================
+
+// All AI spend: model APIs, GPU, seats, platform tools, the AI platform team and shadow AI.
+AI Spend USD = SUM ( fact_spend_lines[amount_usd] )
+
+Actual Spend USD = CALCULATE ( [AI Spend USD], fact_spend_lines[version] = "Actual" )
+
+Forecast Spend USD = CALCULATE ( [AI Spend USD], fact_spend_lines[version] = "Forecast" )
+
+// The forecast line starts at the last actual month, so the two lines join.
+Forecast Line USD =
+    VAR mo = SELECTEDVALUE ( DimMonth[month] )
+    RETURN IF ( mo = [Last Actual Month], [Actual Spend USD], [Forecast Spend USD] )
+
+Budget USD = SUM ( fact_budget[amount_usd] )
+
+// Spend less budget: + means over budget.
+Spend vs Budget USD = [AI Spend USD] - [Budget USD]
+
+Spend vs Budget % = DIVIDE ( [Spend vs Budget USD], [Budget USD] )
+
+// Red when spend is over budget, green when under.
+Variance Color = IF ( [Spend vs Budget USD] > 0, "#B93A4C", "#1F7A55" )
+
+Prior Year Spend USD =
+    VAR y = MAX ( DimMonth[year] )
+    RETURN CALCULATE ( [AI Spend USD], REMOVEFILTERS ( DimMonth ), DimMonth[year] = y - 1 )
+
+Spend Growth % = DIVIDE ( [AI Spend USD] - [Prior Year Spend USD], [Prior Year Spend USD] )
+
+// Share of spend (shadow AI and the shortfall provision left out) that carries a use-case tag.
+Tagged Share % =
+    VAR base = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[line_id] <> "L-PROV-01" )
+    VAR tagged = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[line_id] <> "L-PROV-01", fact_spend_lines[tagged] = TRUE () )
+    RETURN DIVIDE ( tagged, base )
+
+// Tagging coverage in the reference month.
+Tagged Share Latest % =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Tagged Share %], DimMonth[month] = mo )
+
+Untagged Spend USD = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[tagged] = FALSE () )
+
+// Unapproved AI subscriptions found by the accounts payable and corporate card scan.
+Shadow AI USD = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = TRUE () )
+
+// Take-or-pay commitment with Model vendor A (Mar 2026 to Feb 2027).
+Commitment USD = IF ( NOT ISBLANK ( SUM ( fact_commitment[cumulative_usd] ) ), 3500000 )
+
+Commitment Drawn USD = SUM ( fact_commitment[cumulative_usd] )
+
+Commitment Drawn Actual USD = CALCULATE ( SUM ( fact_commitment[cumulative_usd] ), fact_commitment[is_actual] = TRUE () )
+
+Commitment Drawn Forecast USD =
+    VAR mo = SELECTEDVALUE ( DimMonth[month] )
+    RETURN IF ( mo >= [Last Actual Month], CALCULATE ( SUM ( fact_commitment[cumulative_usd] ) ) )
+
+Commitment Shortfall USD = CALCULATE ( SUM ( fact_provisions[charge_usd] ), REMOVEFILTERS ( DimMonth ), fact_provisions[provision] = "Commitment shortfall (IAS 37)" )
+
+// ============================== Showback ==============================
+
+// Fully allocated AI cost: tagged, untagged spend allocated by rule, the shared platform by token share and shadow AI.
+Showback USD = SUM ( fact_showback[amount_usd] )
+
+// format: \$#,0
+Showback per Employee USD = DIVIDE ( [Showback USD], SUM ( dim_business_unit[employees] ) )
+
+Platform Share % = DIVIDE ( CALCULATE ( [Showback USD], fact_showback[layer] = "Shared platform" ), [Showback USD] )
+
+// ============================== Unit economics ==============================
+
+// format: #,0
+Units = SUM ( fact_unit_economics[units] )
+
+Unit AI Cost USD = SUM ( fact_unit_economics[ai_cost_usd] )
+
+// Fully allocated AI cost per unit of work (coding: per merged pull request, with developer review and rework).
+// format: \$#,0.00
+Cost per Unit USD = DIVIDE ( [Unit AI Cost USD], [Units] )
+
+// What the same unit costs without AI (outsourced contact centre, manual processing, a developer).
+// format: \$#,0.00
+Alternative per Unit USD = DIVIDE ( SUM ( fact_unit_economics[alternative_cost_usd] ), [Units] )
+
+// format: \$#,0.00
+Saving per Unit USD = IF ( NOT ISBLANK ( [Alternative per Unit USD] ), [Alternative per Unit USD] - [Cost per Unit USD] )
+
+Unit Saving %  = DIVIDE ( [Saving per Unit USD], [Alternative per Unit USD] )
+
+// Blended price per million tokens (fraud models run on GPU and are left out).
+// format: \$#,0.00
+Price per 1M Tokens USD =
+    DIVIDE (
+        CALCULATE ( SUM ( fact_usage[cost_usd] ), fact_usage[use_case] <> "UC-FRAUD" ),
+        CALCULATE ( SUM ( fact_usage[tokens_m] ), fact_usage[use_case] <> "UC-FRAUD" )
+    )
+
+// format: #,0.0
+Tokens Billions = CALCULATE ( SUM ( fact_usage[tokens_m] ), fact_usage[use_case] <> "UC-FRAUD" ) / 1000
+
+Token Cost USD = SUM ( fact_usage[cost_usd] )
+
+// What the tokens would have cost on frontier models only: the difference is the model routing saving.
+Token Cost Without Routing USD = SUM ( fact_usage[cost_without_routing_usd] )
+
+Routing Saving USD = [Token Cost Without Routing USD] - [Token Cost USD]
+
+// Token price in the reference month.
+// format: \$#,0.00
+Price per 1M Tokens Latest USD =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Price per 1M Tokens USD], DimMonth[month] = mo )
+
+// format: \$#,0.00
+Service Conversation Cost USD = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-CSA" )
+
+// format: \$#,0.00
+Document Cost USD = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-DOC" )
+
+// ============================== Agents and developers ==============================
+
+// format: \$#,0
+Agent PR Cost USD = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-CODE" )
+
+// format: \$#,0
+Developer PR Cost USD = CALCULATE ( [Alternative per Unit USD], fact_unit_economics[use_case] = "UC-CODE" )
+
+Agent PR Saving % = DIVIDE ( [Developer PR Cost USD] - [Agent PR Cost USD], [Developer PR Cost USD] )
+
+// The cost stack of one merged pull request, by kind (agent-written or developer-written): tokens.
+// format: \$#,0
+PR Tokens USD =
+    VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[token_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+
+// format: \$#,0
+PR Platform USD =
+    VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[platform_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+
+// Developer time spent reviewing and fixing agent work, at the loaded developer rate.
+// format: \$#,0
+PR Review and Rework USD =
+    VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[review_rework_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+
+// format: \$#,0
+PR Developer Time USD = IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Developer-written", [Developer PR Cost USD] )
+
+// Engineering headcount, internal and contractor (a month figure: use with a month on the axis or the reference month).
+// format: #,0
+Engineering FTE = SUM ( fact_engineering[internal_fte] ) + SUM ( fact_engineering[contractor_fte] )
+
+// format: #,0
+Internal FTE = SUM ( fact_engineering[internal_fte] )
+
+// format: #,0
+Contractor FTE = SUM ( fact_engineering[contractor_fte] )
+
+// Merged pull requests at the January 2025 productivity of 10 a developer a month.
+// format: #,0
+Output in FTE = SUM ( fact_engineering[baseline_fte] )
+
+// What agents deliver, net of the developer time they take: output less headcount.
+// format: #,0
+Agent Net FTE = [Output in FTE] - [Engineering FTE]
+
+// format: #,0
+Agent PRs = SUM ( fact_engineering[agent_prs] )
+
+// format: #,0
+Developer PRs = SUM ( fact_engineering[human_prs] )
+
+Agent Share % = DIVIDE ( [Agent PRs], [Agent PRs] + [Developer PRs] )
+
+// format: #,0
+Engineering FTE Latest =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Engineering FTE], DimMonth[month] = mo )
+
+// format: #,0
+Agent Net FTE Latest =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Agent Net FTE], DimMonth[month] = mo )
+
+Agent Share Latest % =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Agent Share %], DimMonth[month] = mo )
+
+// format: #,0
+Agent Tasks = SUM ( fact_agent_register[tasks] )
+
+Agent Token Cost USD = SUM ( fact_agent_register[token_cost_usd] )
+
+// format: 0.0%
+Agent Success Rate = AVERAGE ( fact_agent_register[success_rate] )
+
+// format: #,0
+Agents Live = CALCULATE ( DISTINCTCOUNT ( fact_agent_register[agent] ), fact_agent_register[tasks] > 0 )
+
+// ============================== Savings ==============================
+
+// Savings claimed by the initiatives, of every type and status.
+Savings USD = SUM ( fact_savings[amount_usd] )
+
+Hard Savings USD = CALCULATE ( [Savings USD], dim_initiative[type] = "Hard" )
+
+Cost Avoidance USD = CALCULATE ( [Savings USD], dim_initiative[type] = "Cost avoidance" )
+
+// Reported, never added to a total: no budget line changed.
+Soft Savings USD = CALCULATE ( [Savings USD], dim_initiative[type] = "Soft" )
+
+Banked Savings USD = CALCULATE ( [Savings USD], dim_initiative[status] = "Banked", dim_initiative[type] <> "Soft" )
+
+// How an initiative enters the net AI benefit.
+In Net Benefit Text =
+    VAR t = SELECTEDVALUE ( dim_initiative[type] )
+    VAR memo = SELECTEDVALUE ( dim_initiative[in_ai_spend] )
+    VAR code = SELECTEDVALUE ( dim_initiative[use_case] ) = "UC-CODE"
+    RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( t ), BLANK (),
+            t = "Soft", "No: soft saving",
+            memo, "Memo: already in lower AI spend",
+            code, "Restated to agent output",
+            "Yes"
+        )
+
+// ============================== Net AI benefit ==============================
+
+// Engineering headcount cuts (hard savings of the coding agents programme).
+Engineering Cuts USD = SUM ( fact_net_benefit[engineering_cuts_usd] )
+
+// Restates engineering savings to what agent output explains: cuts beyond it are delivering less work, not AI.
+Attribution Adjustment USD = SUM ( fact_net_benefit[attribution_adjustment_usd] )
+
+Other Hard Savings USD = SUM ( fact_net_benefit[other_hard_usd] )
+
+Avoidance in Benefit USD = SUM ( fact_net_benefit[avoidance_usd] )
+
+Benefit AI Spend USD = SUM ( fact_net_benefit[ai_spend_usd] )
+
+// One-off opex and amortisation of the AI builds.
+One-off Costs USD = SUM ( fact_net_benefit[one_off_usd] )
+
+// Hard savings and cost avoidance (engineering restated to agent output) less all AI spend and one-off costs; cost view, before IAS 38 capitalisation.
+Net AI Benefit USD = SUM ( fact_net_benefit[net_benefit_usd] )
+
+// Engineering cost avoided for the same output: the engineering benefit credited to agents (cuts, restatement and
+// hires avoided; all cost avoidance counted in the benefit is engineering in this model).
+Agent Attributable USD = [Engineering Cuts USD] + [Attribution Adjustment USD] + [Avoidance in Benefit USD]
+
+// Model routing and seat rightsizing: savings inside the lower AI spend, shown as a memo, never added.
+Savings in AI Spend USD = SUM ( fact_net_benefit[in_ai_spend_usd] )
+
+Net Benefit Soft USD = SUM ( fact_net_benefit[soft_usd] )
+
+// Cumulative net benefit since the programme started (Jan 2025).
+Net AI Benefit Cumulative USD =
+    VAR mo = MAX ( DimMonth[month] )
+    RETURN CALCULATE ( [Net AI Benefit USD], REMOVEFILTERS ( DimMonth ), DimMonth[month] <= mo )
+
+// Green for a positive net benefit, red for a negative one.
+Benefit Color = IF ( [Net AI Benefit USD] >= 0, "#1F7A55", "#B93A4C" )
+
+// One step of the bridge from claimed savings to net benefit.
+Benefit Step USD =
+    SWITCH (
+        SELECTEDVALUE ( benefit_step[sort] ),
+        1, [Engineering Cuts USD],
+        2, [Attribution Adjustment USD],
+        3, [Other Hard Savings USD],
+        4, [Avoidance in Benefit USD],
+        5, - [Benefit AI Spend USD],
+        6, - [One-off Costs USD]
+    )
+
+// ============================== Investment cases ==============================
+
+NPV Business Case USD = CALCULATE ( SUM ( fact_investment_metrics[npv_usd] ), fact_investment_metrics[view] = "Business case" )
+
+NPV Current View USD = CALCULATE ( SUM ( fact_investment_metrics[npv_usd] ), fact_investment_metrics[view] = "Current view" )
+
+NPV Change USD = [NPV Current View USD] - [NPV Business Case USD]
+
+// format: 0%
+IRR Business Case = CALCULATE ( SUM ( fact_investment_metrics[irr] ), fact_investment_metrics[view] = "Business case" )
+
+// format: 0%
+IRR Current View = CALCULATE ( SUM ( fact_investment_metrics[irr] ), fact_investment_metrics[view] = "Current view" )
+
+// format: 0.0 "yrs"
+Payback Business Case = CALCULATE ( SUM ( fact_investment_metrics[payback_years] ), fact_investment_metrics[view] = "Business case" )
+
+// format: 0.0 "yrs"
+Payback Current View = CALCULATE ( SUM ( fact_investment_metrics[payback_years] ), fact_investment_metrics[view] = "Current view" )
+
+Case Cash Flow USD = SUM ( fact_investment_cases[cash_flow_usd] )
+
+Case Benefits USD = SUM ( fact_investment_cases[benefits_usd] )
+
+Case Token Cost USD = SUM ( fact_investment_cases[token_cost_usd] )
+
+Case Cash Flow Business Case USD = CALCULATE ( [Case Cash Flow USD], fact_investment_cases[view] = "Business case" )
+
+Case Cash Flow Current View USD = CALCULATE ( [Case Cash Flow USD], fact_investment_cases[view] = "Current view" )
+
+// Red when the current view is below the approved case, green when above.
+NPV Color = IF ( [NPV Change USD] < 0, "#B93A4C", "#1F7A55" )
+
+// ============================== IFRS and controls ==============================
+
+// Engineering saving in cash: same-output cost without agents less actual labour and agent cost.
+Cash Saving USD = SUM ( fact_capitalisation[cash_saving_usd] )
+
+// The same saving in EBITDA: smaller, because part of the labour agents replace would have been capitalised (IAS 38).
+EBITDA Saving USD = SUM ( fact_capitalisation[ebitda_saving_usd] )
+
+Capitalised Labour USD = SUM ( fact_capitalisation[capitalised_labour_usd] )
+
+Capitalised Agent Cost USD = SUM ( fact_capitalisation[capitalised_agent_usd] )
+
+Provision Charge USD = SUM ( fact_provisions[charge_usd] )
+
+Provision Utilised USD = SUM ( fact_provisions[utilised_usd] )
+
+Provision Closing USD = SUM ( fact_provisions[closing_usd] )
+
+Provision Opening USD = SUM ( fact_provisions[opening_usd] )
+
+Termination Provision USD = CALCULATE ( [Provision Charge USD], REMOVEFILTERS ( DimMonth ), fact_provisions[provision] = "Termination benefits (IAS 19)" )
+
+// format: 0
+Controls Passed = CALCULATE ( COUNTROWS ( fact_controls ), fact_controls[passed] = TRUE () )
+
+// format: 0
+Controls Total = COUNTROWS ( fact_controls )
+
+Controls Text = [Controls Passed] & " of " & [Controls Total] & " passed"
+
+// format: \$#,0.00
+Control Expected USD = SUM ( fact_controls[expected_usd] )
+
+// format: \$#,0.00
+Control Actual USD = SUM ( fact_controls[actual_usd] )
+
+Control Status = IF ( SELECTEDVALUE ( fact_controls[passed] ), "Passed", "FAILED" )
+
+Control Color = IF ( SELECTEDVALUE ( fact_controls[passed] ), "#1F7A55", "#B93A4C" )
+
+// ============================== Titles and messages ==============================
+
+Title Spend Trend = "Monthly AI spend: actual, forecast and budget (" & [Year Text] & " selected)"
+
+Title Benefit Bridge = "From claimed savings to net AI benefit, " & [Year Text]
+
+Title Category = "Spend against budget by category, " & [Year Text]
+
+Title Unit Costs = "Cost per unit of work against the alternative, " & [Reference Month Text]
+
+Title PR Stack = "What a merged pull request costs, " & [Reference Month Text]
+
+Title Teams = "Engineering teams, " & [Reference Month Text]
+
+Title Agents = "Agent register, " & [Reference Month Text]
+
+// Key message lines for the executive summary, built from the measures (no figure is typed in).
+Key Message =
+    VAR t = SELECTEDVALUE ( message_line[sort] )
+    VAR v = [Spend vs Budget USD]
+    VAR cuts = [Engineering Cuts USD]
+    VAR attr = [Agent Attributable USD]
+    VAR net = [Net AI Benefit USD]
+    RETURN
+        SWITCH (
+            t,
+            1, "AI spend " & [Year Text] & " is " & FORMAT ( [AI Spend USD] / 1000000, "$#,0.0" ) & "M, "
+                & FORMAT ( ABS ( v ) / 1000000, "$#,0.0" ) & "M " & IF ( v > 0, "over", "under" ) & " budget ("
+                & FORMAT ( [Spend vs Budget %], "+0.0%;-0.0%" ) & "). " & FORMAT ( [Tagged Share Latest %], "0%" )
+                & " of spend is tagged to a use case in " & [Reference Month Text] & ".",
+            2, "Engineering headcount cuts saved " & FORMAT ( cuts / 1000000, "$#,0.0" ) & "M; agent output explains "
+                & FORMAT ( attr / 1000000, "$#,0.0" ) & "M. Only that part is credited to AI: the rest is delivering less work.",
+            3, "An agent-written pull request costs " & FORMAT ( [Agent PR Cost USD], "$#,0" ) & " fully loaded against "
+                & FORMAT ( [Developer PR Cost USD], "$#,0" ) & " for a developer (" & [Reference Month Text]
+                & "). Review and rework by developers is most of the agent cost.",
+            4, "Net AI benefit " & [Year Text] & " is " & FORMAT ( net / 1000000, "+$#,0.0;-$#,0.0" )
+                & "M after all AI spend and one-off costs; since Jan 2025 it adds up to "
+                & FORMAT ( [Net AI Benefit Cumulative USD] / 1000000, "+$#,0.0;-$#,0.0" ) & "M.",
+            5, "Soft savings of " & FORMAT ( [Soft Savings USD] / 1000000, "$#,0.0" )
+                & "M (employee time saved) are reported and never counted: no budget line changed."
+        )
+
+// ============================== Latest month and scope ==============================
+
+// format: \$#,0
+Agent PR Cost Latest USD =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Agent PR Cost USD], DimMonth[month] = mo )
+
+// format: \$#,0
+Developer PR Cost Latest USD =
+    VAR mo = [Reference Month]
+    RETURN CALCULATE ( [Developer PR Cost USD], DimMonth[month] = mo )
+
+// The strip under the title on the month pages.
+Scope Month Text = [Reference Month Text] & " (Month slicer).  Costs are fully allocated: tagged spend, untagged spend allocated by rule and the shared platform.  Trend charts show every actual month."
+
+Allocated by Rule USD = CALCULATE ( [Showback USD], fact_showback[layer] = "Untagged, allocated by rule" )

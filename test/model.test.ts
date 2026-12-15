@@ -96,3 +96,17 @@ describe("investment maths", () => {
     expect(metrics(s).npv).toBeLessThan(metrics(base).npv);
   });
 });
+
+describe("monthly tables for Power BI", () => {
+  it("net benefit by month adds up to the year figures", async () => {
+    const { buildModel } = await import("../src/engine/model");
+    const { netBenefit } = await import("../src/engine/figures");
+    const { MONTHS, yearOf } = await import("../src/engine/period");
+    const m = buildModel();
+    for (const year of [2025, 2026, 2027]) {
+      const y = netBenefit(m, { year });
+      const months = MONTHS.filter((mo) => yearOf(mo) === year).map((mo) => netBenefit(m, (x) => x === mo));
+      for (const k of Object.keys(y) as (keyof typeof y)[]) expect(months.reduce((a, n) => a + n[k], 0), `${year} ${k}`).toBe(y[k]);
+    }
+  });
+});

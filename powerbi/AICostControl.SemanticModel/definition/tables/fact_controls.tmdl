@@ -1,0 +1,36 @@
+table fact_controls
+
+	column check
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check
+
+	column description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: description
+
+	column expected_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: expected_usd
+
+	column actual_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: actual_usd
+
+	column passed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: passed
+
+	partition fact_controls = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_controls.csv", {{"check", type text}, {"description", type text}, {"expected_usd", type number}, {"actual_usd", type number}, {"passed", type logical}})
+			in
+			    Source

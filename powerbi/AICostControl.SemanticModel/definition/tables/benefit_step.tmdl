@@ -1,0 +1,22 @@
+table benefit_step
+
+	column step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: sort
+
+	column sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	partition benefit_step = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [step = text, sort = Int64.Type], {{"Engineering headcount cuts", 1}, {"Not explained by agents", 2}, {"Other hard savings", 3}, {"Developer hires avoided", 4}, {"AI spend", 5}, {"One-off costs", 6}})
+			in
+			    Source

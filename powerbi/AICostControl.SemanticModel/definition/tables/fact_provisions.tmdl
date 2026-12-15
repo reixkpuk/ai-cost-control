@@ -1,0 +1,44 @@
+table fact_provisions
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column provision
+		dataType: string
+		summarizeBy: none
+		sourceColumn: provision
+
+	column opening_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: opening_usd
+
+	column charge_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: charge_usd
+
+	column utilised_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: utilised_usd
+
+	column closing_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: closing_usd
+
+	partition fact_provisions = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_provisions.csv", {{"month", type text}, {"provision", type text}, {"opening_usd", type number}, {"charge_usd", type number}, {"utilised_usd", type number}, {"closing_usd", type number}})
+			in
+			    Source

@@ -1,0 +1,63 @@
+table DimMonth
+
+	column month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column is_actual
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_actual
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	column 'Month Label'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month Label
+		sortByColumn: month
+
+	column 'Month Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: month
+
+	column 'Actual or forecast'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Actual or forecast
+
+	column FY
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FY
+
+	partition DimMonth = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("dim_period.csv", {{"month", type text}, {"year", Int64.Type}, {"quarter", type text}, {"is_actual", type logical}}),
+			    AddStart = Table.AddColumn(Source, "Month Start", each #date(Number.From(Text.Start([month], 4)), Number.From(Text.End([month], 2)), 1), type date),
+			    AddLabel = Table.AddColumn(AddStart, "Month Label", each Date.ToText([Month Start], "MMM yy", "en-US"), type text),
+			    AddName = Table.AddColumn(AddLabel, "Month Name", each Date.ToText([Month Start], "MMM yyyy", "en-US"), type text),
+			    AddKind = Table.AddColumn(AddName, "Actual or forecast", each if [is_actual] then "Actual" else "Forecast", type text),
+			    AddFy = Table.AddColumn(AddKind, "FY", each "FY" & Text.From([year]), type text)
+			in
+			    AddFy

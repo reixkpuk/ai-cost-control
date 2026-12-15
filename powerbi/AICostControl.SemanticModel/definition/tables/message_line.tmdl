@@ -1,0 +1,22 @@
+table message_line
+
+	column topic
+		dataType: string
+		summarizeBy: none
+		sourceColumn: topic
+		sortByColumn: sort
+
+	column sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	partition message_line = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [topic = text, sort = Int64.Type], {{"Spend", 1}, {"Savings", 2}, {"Agents", 3}, {"Net benefit", 4}, {"Soft savings", 5}})
+			in
+			    Source

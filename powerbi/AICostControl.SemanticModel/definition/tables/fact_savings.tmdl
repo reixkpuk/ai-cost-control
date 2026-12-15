@@ -1,0 +1,27 @@
+table fact_savings
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column initiative
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: initiative
+
+	column amount_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: amount_usd
+
+	partition fact_savings = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_savings.csv", {{"month", type text}, {"initiative", type text}, {"amount_usd", type number}})
+			in
+			    Source

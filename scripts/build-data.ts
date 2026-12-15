@@ -9,6 +9,7 @@ import { BUSINESS_UNITS, CATEGORIES, TEAMS, USE_CASES, VENDORS } from "../src/en
 import { INITIATIVES } from "../src/engine/benefits";
 import { INVESTMENT_CASES, cashFlow, metrics } from "../src/engine/investments";
 import { buildModel } from "../src/engine/model";
+import { engineeringMonth, netBenefit, unitCosts } from "../src/engine/figures";
 
 const m = buildModel();
 const failed = m.controls.filter((c) => !c.passed);
@@ -26,7 +27,7 @@ writeCsv(d("dim_use_case"), ["use_case", "name", "owner", "business_unit", "unit
 writeCsv(d("dim_category"), ["category", "name", "driver", "source"], CATEGORIES.map((c) => [c.id, c.name, c.driver, c.source]));
 writeCsv(d("dim_vendor"), ["vendor", "name", "category", "source"], VENDORS.map((v) => [v.id, v.name, v.category, v.source]));
 writeCsv(d("dim_team"), ["team", "name", "internal_fte_jan_2025", "contractor_fte_jan_2025"], TEAMS.map((t) => [t.id, t.name, t.internal, t.contractors]));
-writeCsv(d("dim_initiative"), ["initiative", "name", "use_case", "type", "status", "owner", "evidence"], INITIATIVES.map((i) => [i.id, i.name, i.useCase, i.type, i.status, i.owner, i.evidence]));
+writeCsv(d("dim_initiative"), ["initiative", "name", "use_case", "type", "status", "owner", "evidence", "in_ai_spend"], INITIATIVES.map((i) => [i.id, i.name, i.useCase, i.type, i.status, i.owner, i.evidence, i.reducesAiSpend === true]));
 
 writeCsv(d("fact_spend_lines"), ["line_id", "month", "version", "source", "vendor", "category", "use_case", "business_unit", "tagged", "shadow", "amount_usd", "note"],
   m.lines.map((l) => [l.lineId, l.month, isActual(l.month) ? "Actual" : "Forecast", l.source, l.vendor, l.category, l.useCase ?? "", l.businessUnit ?? "", l.tagged, l.shadow, usd(l.amount), l.note]));
@@ -56,6 +57,23 @@ for (const c of INVESTMENT_CASES) {
 }
 writeCsv(d("fact_investment_cases"), ["case", "view", "year", "benefits_usd", "token_cost_usd", "other_run_cost_usd", "one_off_usd", "cash_flow_usd"], caseRows);
 writeCsv(d("fact_investment_metrics"), ["case", "view", "npv_usd", "irr", "payback_years", "total_cash_flow_usd"], metricRows);
+// Monthly tables for Power BI: the same engine functions one month at a time, so a year in Power BI adds up to
+// the figures the web app and the write-ups quote.
+writeCsv(d("fact_net_benefit"), ["month", "engineering_cuts_usd", "attribution_adjustment_usd", "other_hard_usd", "avoidance_usd", "ai_spend_usd", "one_off_usd", "net_benefit_usd", "soft_usd", "in_ai_spend_usd"],
+  MONTHS.map((mo) => {
+    const n = netBenefit(m, (x) => x === mo);
+    return [mo, usd(n.engineeringCuts), usd(n.attributionAdjustment), usd(n.otherHard), usd(n.avoidance), usd(n.aiSpend), usd(n.oneOff), usd(n.net), usd(n.soft), usd(n.inAiSpend)];
+  }));
+writeCsv(d("fact_unit_economics"), ["month", "use_case", "unit", "units", "ai_cost_usd", "token_cost_usd", "platform_cost_usd", "review_rework_cost_usd", "alternative_cost_usd", "alternative"],
+  MONTHS.filter(isActual).flatMap((mo) => {
+    const e = engineeringMonth(m, mo);
+    return unitCosts(m, mo).map((u) => {
+      const code = u.useCase === "UC-CODE";
+      const n = u.tasks;
+      return [mo, u.useCase, u.unit, n, usdN(u.costPerTask * n), code ? usdN(e.agentPrCost.tokens * n) : "", code ? usdN(e.agentPrCost.platform * n) : "",
+        code ? usdN((e.agentPrCost.review + e.agentPrCost.rework) * n) : "", u.alternative === null ? "" : usdN(u.alternative * n), u.alternativeLabel];
+    });
+  }));
 writeCsv(d("fact_controls"), ["check", "description", "expected_usd", "actual_usd", "passed"], m.controls.map((c) => [c.id, c.description, usd(c.expected), usd(c.actual), c.passed]));
 
 console.log(`Wrote data/ (${m.lines.length} spend lines, ${m.showback.length} showback rows); ${m.controls.length} control checks passed.`);

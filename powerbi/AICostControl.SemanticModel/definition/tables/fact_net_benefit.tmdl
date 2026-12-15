@@ -1,0 +1,69 @@
+table fact_net_benefit
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column engineering_cuts_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: engineering_cuts_usd
+
+	column attribution_adjustment_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: attribution_adjustment_usd
+
+	column other_hard_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: other_hard_usd
+
+	column avoidance_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: avoidance_usd
+
+	column ai_spend_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: ai_spend_usd
+
+	column one_off_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: one_off_usd
+
+	column net_benefit_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: net_benefit_usd
+
+	column soft_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: soft_usd
+
+	column in_ai_spend_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: in_ai_spend_usd
+
+	partition fact_net_benefit = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_net_benefit.csv", {{"month", type text}, {"engineering_cuts_usd", type number}, {"attribution_adjustment_usd", type number}, {"other_hard_usd", type number}, {"avoidance_usd", type number}, {"ai_spend_usd", type number}, {"one_off_usd", type number}, {"net_benefit_usd", type number}, {"soft_usd", type number}, {"in_ai_spend_usd", type number}})
+			in
+			    Source

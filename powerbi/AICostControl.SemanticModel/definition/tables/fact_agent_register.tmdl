@@ -1,0 +1,65 @@
+table fact_agent_register
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column agent
+		dataType: string
+		summarizeBy: none
+		sourceColumn: agent
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+
+	column use_case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	column autonomy
+		dataType: string
+		summarizeBy: none
+		sourceColumn: autonomy
+
+	column human_in_loop
+		dataType: string
+		summarizeBy: none
+		sourceColumn: human_in_loop
+
+	column tasks
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: tasks
+
+	column success_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: success_rate
+
+	column token_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: token_cost_usd
+
+	partition fact_agent_register = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_agent_register.csv", {{"month", type text}, {"agent", type text}, {"name", type text}, {"use_case", type text}, {"team", type text}, {"autonomy", type text}, {"human_in_loop", type text}, {"tasks", Int64.Type}, {"success_rate", type number}, {"token_cost_usd", type number}})
+			in
+			    Source

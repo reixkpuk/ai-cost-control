@@ -1,0 +1,73 @@
+table fact_spend_lines
+
+	column line_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: version
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column vendor
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: vendor
+
+	column category
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: category
+
+	column use_case
+		dataType: string
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column business_unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: business_unit
+
+	column tagged
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: tagged
+
+	column shadow
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: shadow
+
+	column amount_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: amount_usd
+
+	column note
+		dataType: string
+		summarizeBy: none
+		sourceColumn: note
+
+	partition fact_spend_lines = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_spend_lines.csv", {{"line_id", type text}, {"month", type text}, {"version", type text}, {"source", type text}, {"vendor", type text}, {"category", type text}, {"use_case", type text}, {"business_unit", type text}, {"tagged", type logical}, {"shadow", type logical}, {"amount_usd", type number}, {"note", type text}})
+			in
+			    Source

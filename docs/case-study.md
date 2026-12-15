@@ -9,7 +9,7 @@
 | **Company (imagined)** | Example Inc: about 20,000 employees, reporting in USD under IFRS |
 | **Scope** | AI spend of $16.0M in FY2026: model APIs, GPU, seats, platform tools, the AI platform team and shadow AI; 7 use cases, 6 business units, 8 engineering teams |
 | **Audience** | CFO, CIO, VP Engineering, finance business partners |
-| **Delivered** | Calculation engine (TypeScript) with 8 control checks, web app with 7 pages, 21 documented CSV tables ready for Power BI |
+| **Delivered** | Calculation engine (TypeScript) with 8 control checks, web app with 7 pages, 23 documented CSV tables and a 9-page Power BI report |
 | **Code** | [github.com/reixkpuk/ai-cost-control](https://github.com/reixkpuk/ai-cost-control) |
 
 ## Key figures

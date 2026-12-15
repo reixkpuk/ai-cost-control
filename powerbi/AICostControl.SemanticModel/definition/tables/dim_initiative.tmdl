@@ -1,0 +1,51 @@
+table dim_initiative
+
+	column initiative
+		dataType: string
+		summarizeBy: none
+		sourceColumn: initiative
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+		sortByColumn: initiative
+
+	column use_case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column owner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: owner
+
+	column evidence
+		dataType: string
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column in_ai_spend
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: in_ai_spend
+
+	partition dim_initiative = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("dim_initiative.csv", {{"initiative", type text}, {"name", type text}, {"use_case", type text}, {"type", type text}, {"status", type text}, {"owner", type text}, {"evidence", type text}, {"in_ai_spend", type logical}})
+			in
+			    Source

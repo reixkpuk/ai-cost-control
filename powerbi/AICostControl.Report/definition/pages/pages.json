@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p01_summary",
+    "p02_spend",
+    "p03_showback",
+    "p04_units",
+    "p05_agents",
+    "p06_savings",
+    "p07_benefit",
+    "p08_investments",
+    "p09_ifrs"
+  ],
+  "activePageName": "p01_summary"
+}

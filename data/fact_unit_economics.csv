@@ -1,0 +1,139 @@
+month,use_case,unit,units,ai_cost_usd,token_cost_usd,platform_cost_usd,review_rework_cost_usd,alternative_cost_usd,alternative
+2025-01,UC-CODE,merged pull request,0,0.00,0.00,0.00,0.00,0.00,Developer-written pull request
+2025-01,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-01,UC-DOC,document,0,0.00,,,,0.00,"Manual processing, per document"
+2025-01,UC-SALES,request,0,0.00,,,,,No measured alternative
+2025-01,UC-KNOW,question,0,0.00,,,,,No measured alternative
+2025-01,UC-FRAUD,GPU hour,18727,78654.05,,,,,No measured alternative
+2025-02,UC-CODE,merged pull request,0,0.00,0.00,0.00,0.00,0.00,Developer-written pull request
+2025-02,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-02,UC-DOC,document,0,0.00,,,,0.00,"Manual processing, per document"
+2025-02,UC-SALES,request,0,0.00,,,,,No measured alternative
+2025-02,UC-KNOW,question,37352,282526.02,,,,,No measured alternative
+2025-02,UC-FRAUD,GPU hour,17480,73415.00,,,,,No measured alternative
+2025-03,UC-CODE,merged pull request,0,0.00,0.00,0.00,0.00,0.00,Developer-written pull request
+2025-03,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-03,UC-DOC,document,0,0.00,,,,0.00,"Manual processing, per document"
+2025-03,UC-SALES,request,0,0.00,,,,,No measured alternative
+2025-03,UC-KNOW,question,53084,287941.74,,,,,No measured alternative
+2025-03,UC-FRAUD,GPU hour,17855,74992.13,,,,,No measured alternative
+2025-04,UC-CODE,merged pull request,18,28213.76,3861.76,18192.00,6160.00,24255.00,Developer-written pull request
+2025-04,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-04,UC-DOC,document,3539,11959.27,,,,9909.20,"Manual processing, per document"
+2025-04,UC-SALES,request,0,0.00,,,,,No measured alternative
+2025-04,UC-KNOW,question,75262,221635.49,,,,,No measured alternative
+2025-04,UC-FRAUD,GPU hour,19722,82832.37,,,,,No measured alternative
+2025-05,UC-CODE,merged pull request,25,31719.78,5551.28,18276.00,7892.50,33687.50,Developer-written pull request
+2025-05,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-05,UC-DOC,document,4819,17708.36,,,,13493.20,"Manual processing, per document"
+2025-05,UC-SALES,request,0,0.00,,,,,No measured alternative
+2025-05,UC-KNOW,question,96088,343404.17,,,,,No measured alternative
+2025-05,UC-FRAUD,GPU hour,19511,81945.02,,,,,No measured alternative
+2025-06,UC-CODE,merged pull request,36,37272.52,7723.52,18384.00,11165.00,48510.00,Developer-written pull request
+2025-06,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-06,UC-DOC,document,7505,18345.01,,,,21014.00,"Manual processing, per document"
+2025-06,UC-SALES,request,8675,26010.13,,,,,No measured alternative
+2025-06,UC-KNOW,question,142386,341449.26,,,,,No measured alternative
+2025-06,UC-FRAUD,GPU hour,20539,86262.46,,,,,No measured alternative
+2025-07,UC-CODE,merged pull request,46,40153.05,7716.80,18480.00,13956.25,61985.00,Developer-written pull request
+2025-07,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-07,UC-DOC,document,10566,25017.89,,,,29584.80,"Manual processing, per document"
+2025-07,UC-SALES,request,11742,34030.92,,,,,No measured alternative
+2025-07,UC-KNOW,question,170001,382888.92,,,,,No measured alternative
+2025-07,UC-FRAUD,GPU hour,20092,84387.96,,,,,No measured alternative
+2025-08,UC-CODE,merged pull request,61,46744.63,9935.38,18618.00,18191.25,82197.50,Developer-written pull request
+2025-08,UC-CSA,conversation,0,0.00,,,,0.00,"BPO contact centre, per contact"
+2025-08,UC-DOC,document,16303,27155.38,,,,45648.40,"Manual processing, per document"
+2025-08,UC-SALES,request,15284,31260.35,,,,,No measured alternative
+2025-08,UC-KNOW,question,255197,403813.63,,,,,No measured alternative
+2025-08,UC-FRAUD,GPU hour,19611,82367.00,,,,,No measured alternative
+2025-09,UC-CODE,merged pull request,83,56394.48,13311.48,18828.00,24255.00,111842.50,Developer-written pull request
+2025-09,UC-CSA,conversation,30342,113441.03,,,,97094.40,"BPO contact centre, per contact"
+2025-09,UC-DOC,document,21648,24731.32,,,,60614.40,"Manual processing, per document"
+2025-09,UC-SALES,request,20270,29108.32,,,,,No measured alternative
+2025-09,UC-KNOW,question,302235,336682.55,,,,,No measured alternative
+2025-09,UC-FRAUD,GPU hour,20777,87262.53,,,,,No measured alternative
+2025-10,UC-CODE,merged pull request,111,68069.87,17555.72,19092.00,31422.15,148419.50,Developer-written pull request
+2025-10,UC-CSA,conversation,41040,147345.00,,,,131328.00,"BPO contact centre, per contact"
+2025-10,UC-DOC,document,30155,32906.13,,,,84434.00,"Manual processing, per document"
+2025-10,UC-SALES,request,25104,34417.30,,,,,No measured alternative
+2025-10,UC-KNOW,question,389595,405717.05,,,,,No measured alternative
+2025-10,UC-FRAUD,GPU hour,21086,88563.12,,,,,No measured alternative
+2025-11,UC-CODE,merged pull request,149,83847.01,23053.94,19434.00,41359.07,199249.48,Developer-written pull request
+2025-11,UC-CSA,conversation,54976,163621.25,,,,175923.20,"BPO contact centre, per contact"
+2025-11,UC-DOC,document,40625,36528.63,,,,113750.00,"Manual processing, per document"
+2025-11,UC-SALES,request,32133,36804.82,,,,,No measured alternative
+2025-11,UC-KNOW,question,443915,445638.26,,,,,No measured alternative
+2025-11,UC-FRAUD,GPU hour,20020,84083.60,,,,,No measured alternative
+2025-12,UC-CODE,merged pull request,194,102297.21,29613.22,19842.00,52841.99,259527.77,Developer-written pull request
+2025-12,UC-CSA,conversation,68490,172020.40,,,,219168.00,"BPO contact centre, per contact"
+2025-12,UC-DOC,document,53082,39554.33,,,,148629.60,"Manual processing, per document"
+2025-12,UC-SALES,request,42350,41101.78,,,,,No measured alternative
+2025-12,UC-KNOW,question,551380,459354.32,,,,,No measured alternative
+2025-12,UC-FRAUD,GPU hour,22167,93099.32,,,,,No measured alternative
+2026-01,UC-CODE,merged pull request,245,124695.32,36654.80,20280.00,67760.52,339793.24,Developer-written pull request
+2026-01,UC-CSA,conversation,89807,221036.09,,,,287382.40,"BPO contact centre, per contact"
+2026-01,UC-DOC,document,66413,49229.55,,,,185956.40,"Manual processing, per document"
+2026-01,UC-SALES,request,49571,47614.78,,,,,No measured alternative
+2026-01,UC-KNOW,question,585523,471362.05,,,,,No measured alternative
+2026-01,UC-FRAUD,GPU hour,19945,75790.49,,,,,No measured alternative
+2026-02,UC-CODE,merged pull request,324,156210.85,47844.16,20976.00,87390.69,449437.84,Developer-written pull request
+2026-02,UC-CSA,conversation,119624,255089.80,,,,382796.80,"BPO contact centre, per contact"
+2026-02,UC-DOC,document,78851,50060.69,,,,220782.80,"Manual processing, per document"
+2026-02,UC-SALES,request,63296,50788.10,,,,,No measured alternative
+2026-02,UC-KNOW,question,655526,452097.00,,,,,No measured alternative
+2026-02,UC-FRAUD,GPU hour,21028,79905.65,,,,,No measured alternative
+2026-03,UC-CODE,merged pull request,412,190141.67,59805.20,21720.00,108616.47,571623.92,Developer-written pull request
+2026-03,UC-CSA,conversation,149423,264297.36,,,,478153.60,"BPO contact centre, per contact"
+2026-03,UC-DOC,document,87009,45461.76,,,,243625.20,"Manual processing, per document"
+2026-03,UC-SALES,request,76110,52868.90,,,,,No measured alternative
+2026-03,UC-KNOW,question,782637,458947.47,,,,,No measured alternative
+2026-03,UC-FRAUD,GPU hour,21990,83560.45,,,,,No measured alternative
+2026-04,UC-CODE,merged pull request,503,207834.42,57520.35,22476.00,127838.07,688780.20,Developer-written pull request
+2026-04,UC-CSA,conversation,174561,301183.91,,,,558595.20,"BPO contact centre, per contact"
+2026-04,UC-DOC,document,97395,50872.43,,,,272706.00,"Manual processing, per document"
+2026-04,UC-SALES,request,86267,57003.93,,,,,No measured alternative
+2026-04,UC-KNOW,question,738299,432394.94,,,,,No measured alternative
+2026-04,UC-FRAUD,GPU hour,20277,77050.72,,,,,No measured alternative
+2026-05,UC-CODE,merged pull request,629,250708.74,70859.50,23514.00,156335.24,861506.95,Developer-written pull request
+2026-05,UC-CSA,conversation,209757,312820.69,,,,671222.40,"BPO contact centre, per contact"
+2026-05,UC-DOC,document,102981,45451.29,,,,288346.80,"Manual processing, per document"
+2026-05,UC-SALES,request,100502,57361.40,,,,,No measured alternative
+2026-05,UC-KNOW,question,788891,464210.43,,,,,No measured alternative
+2026-05,UC-FRAUD,GPU hour,21322,81024.19,,,,,No measured alternative
+2026-06,UC-CODE,merged pull request,761,293167.80,84275.77,24558.00,184334.03,1042407.01,Developer-written pull request
+2026-06,UC-CSA,conversation,235330,319398.66,,,,753056.00,"BPO contact centre, per contact"
+2026-06,UC-DOC,document,114146,45988.46,,,,319608.80,"Manual processing, per document"
+2026-06,UC-SALES,request,117647,61696.69,,,,,No measured alternative
+2026-06,UC-KNOW,question,816629,447240.73,,,,,No measured alternative
+2026-06,UC-FRAUD,GPU hour,22429,85229.21,,,,,No measured alternative
+2026-07,UC-CODE,merged pull request,932,348067.89,101778.61,25920.00,220369.28,1276810.97,Developer-written pull request
+2026-07,UC-CSA,conversation,293278,338009.44,,,,938489.60,"BPO contact centre, per contact"
+2026-07,UC-DOC,document,121762,40967.67,,,,340933.60,"Manual processing, per document"
+2026-07,UC-SALES,request,133480,60684.55,,,,,No measured alternative
+2026-07,UC-KNOW,question,873830,423584.35,,,,,No measured alternative
+2026-07,UC-FRAUD,GPU hour,24253,92162.57,,,,,No measured alternative
+2026-08,UC-CODE,merged pull request,1056,383865.33,113652.78,26844.00,243368.55,1446707.13,Developer-written pull request
+2026-08,UC-CSA,conversation,304958,330388.36,,,,975865.60,"BPO contact centre, per contact"
+2026-08,UC-DOC,document,119515,37467.64,,,,334642.00,"Manual processing, per document"
+2026-08,UC-SALES,request,140044,59032.06,,,,,No measured alternative
+2026-08,UC-KNOW,question,881335,409017.05,,,,,No measured alternative
+2026-08,UC-FRAUD,GPU hour,23130,87892.29,,,,,No measured alternative
+2026-09,UC-CODE,merged pull request,1215,429647.33,128842.47,28026.00,272778.86,1664861.29,Developer-written pull request
+2026-09,UC-CSA,conversation,326521,335973.53,,,,1044867.20,"BPO contact centre, per contact"
+2026-09,UC-DOC,document,122013,36858.68,,,,341636.40,"Manual processing, per document"
+2026-09,UC-SALES,request,153045,62312.84,,,,,No measured alternative
+2026-09,UC-KNOW,question,852676,390491.15,,,,,No measured alternative
+2026-09,UC-FRAUD,GPU hour,23830,90552.99,,,,,No measured alternative
+2026-10,UC-CODE,merged pull request,1368,471425.78,143106.90,29136.00,299182.88,1876211.72,Developer-written pull request
+2026-10,UC-CSA,conversation,362547,349596.19,,,,1160150.40,"BPO contact centre, per contact"
+2026-10,UC-DOC,document,123689,34499.08,,,,346329.20,"Manual processing, per document"
+2026-10,UC-SALES,request,145548,55052.78,,,,,No measured alternative
+2026-10,UC-KNOW,question,927909,392224.81,,,,,No measured alternative
+2026-10,UC-FRAUD,GPU hour,24327,92443.46,,,,,No measured alternative
+2026-11,UC-CODE,merged pull request,1525,511702.70,157217.10,30234.00,324251.60,2092103.88,Developer-written pull request
+2026-11,UC-CSA,conversation,369197,509450.48,,,,1181430.40,"BPO contact centre, per contact"
+2026-11,UC-DOC,document,123835,50801.24,,,,346738.00,"Manual processing, per document"
+2026-11,UC-SALES,request,158665,84944.39,,,,,No measured alternative
+2026-11,UC-KNOW,question,888917,475800.12,,,,,No measured alternative
+2026-11,UC-FRAUD,GPU hour,25846,98215.40,,,,,No measured alternative

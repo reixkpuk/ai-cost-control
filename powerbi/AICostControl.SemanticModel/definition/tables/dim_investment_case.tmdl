@@ -1,0 +1,27 @@
+table dim_investment_case
+
+	column case
+		dataType: string
+		summarizeBy: none
+		sourceColumn: case
+
+	column name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: name
+		sortByColumn: sort
+
+	column sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sort
+
+	partition dim_investment_case = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [case = text, name = text, sort = Int64.Type], {{"INV-CODE", "Coding agents programme", 1}, {"INV-CSA", "Customer service agent", 2}, {"INV-DOC", "Document processing", 3}})
+			in
+			    Source

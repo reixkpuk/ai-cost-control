@@ -1,0 +1,111 @@
+relationship fact_spend_lines_month_DimMonth
+	fromColumn: fact_spend_lines.month
+	toColumn: DimMonth.month
+
+relationship fact_budget_month_DimMonth
+	fromColumn: fact_budget.month
+	toColumn: DimMonth.month
+
+relationship fact_showback_month_DimMonth
+	fromColumn: fact_showback.month
+	toColumn: DimMonth.month
+
+relationship fact_usage_month_DimMonth
+	fromColumn: fact_usage.month
+	toColumn: DimMonth.month
+
+relationship fact_unit_economics_month_DimMonth
+	fromColumn: fact_unit_economics.month
+	toColumn: DimMonth.month
+
+relationship fact_engineering_month_DimMonth
+	fromColumn: fact_engineering.month
+	toColumn: DimMonth.month
+
+relationship fact_agent_register_month_DimMonth
+	fromColumn: fact_agent_register.month
+	toColumn: DimMonth.month
+
+relationship fact_savings_month_DimMonth
+	fromColumn: fact_savings.month
+	toColumn: DimMonth.month
+
+relationship fact_net_benefit_month_DimMonth
+	fromColumn: fact_net_benefit.month
+	toColumn: DimMonth.month
+
+relationship fact_transition_costs_month_DimMonth
+	fromColumn: fact_transition_costs.month
+	toColumn: DimMonth.month
+
+relationship fact_capitalisation_month_DimMonth
+	fromColumn: fact_capitalisation.month
+	toColumn: DimMonth.month
+
+relationship fact_provisions_month_DimMonth
+	fromColumn: fact_provisions.month
+	toColumn: DimMonth.month
+
+relationship fact_commitment_month_DimMonth
+	fromColumn: fact_commitment.month
+	toColumn: DimMonth.month
+
+relationship fact_spend_lines_category_dim_category
+	fromColumn: fact_spend_lines.category
+	toColumn: dim_category.category
+
+relationship fact_budget_category_dim_category
+	fromColumn: fact_budget.category
+	toColumn: dim_category.category
+
+relationship fact_spend_lines_vendor_dim_vendor
+	fromColumn: fact_spend_lines.vendor
+	toColumn: dim_vendor.vendor
+
+relationship fact_showback_use_case_dim_use_case
+	fromColumn: fact_showback.use_case
+	toColumn: dim_use_case.use_case
+
+relationship fact_usage_use_case_dim_use_case
+	fromColumn: fact_usage.use_case
+	toColumn: dim_use_case.use_case
+
+relationship fact_unit_economics_use_case_dim_use_case
+	fromColumn: fact_unit_economics.use_case
+	toColumn: dim_use_case.use_case
+
+relationship fact_agent_register_use_case_dim_use_case
+	fromColumn: fact_agent_register.use_case
+	toColumn: dim_use_case.use_case
+
+relationship fact_transition_costs_use_case_dim_use_case
+	fromColumn: fact_transition_costs.use_case
+	toColumn: dim_use_case.use_case
+
+relationship dim_initiative_use_case_dim_use_case
+	fromColumn: dim_initiative.use_case
+	toColumn: dim_use_case.use_case
+
+relationship fact_showback_business_unit_dim_business_unit
+	fromColumn: fact_showback.business_unit
+	toColumn: dim_business_unit.business_unit
+
+relationship fact_engineering_team_dim_team
+	fromColumn: fact_engineering.team
+	toColumn: dim_team.team
+
+relationship fact_agent_register_team_dim_team
+	fromColumn: fact_agent_register.team
+	toColumn: dim_team.team
+
+relationship fact_savings_initiative_dim_initiative
+	fromColumn: fact_savings.initiative
+	toColumn: dim_initiative.initiative
+
+relationship fact_investment_cases_case_dim_investment_case
+	fromColumn: fact_investment_cases.case
+	toColumn: dim_investment_case.case
+
+relationship fact_investment_metrics_case_dim_investment_case
+	fromColumn: fact_investment_metrics.case
+	toColumn: dim_investment_case.case

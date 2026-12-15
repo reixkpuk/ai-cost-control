@@ -1,0 +1,625 @@
+table _Measures
+
+	/// The last closed month of the whole model (Nov 2026): actuals up to it, forecast after.
+	measure 'Last Actual Month' = CALCULATE ( MAX ( DimMonth[month] ), REMOVEFILTERS ( DimMonth ), DimMonth[is_actual] = TRUE () )
+		displayFolder: Months
+
+	/// The month a "latest" figure refers to: the last actual month in the selection, or its last month if it has no
+	/// actuals.
+	measure 'Reference Month' =
+			VAR a = CALCULATE ( MAX ( DimMonth[month] ), DimMonth[is_actual] = TRUE () )
+			    RETURN IF ( ISBLANK ( a ), MAX ( DimMonth[month] ), a )
+		displayFolder: Months
+
+	/// "Nov 2026": the reference month in words.
+	measure 'Reference Month Text' =
+			VAR mo = [Reference Month]
+			    RETURN FORMAT ( DATE ( VALUE ( LEFT ( mo, 4 ) ), VALUE ( RIGHT ( mo, 2 ) ), 1 ), "mmm yyyy" )
+		displayFolder: Months
+
+	/// "FY2026": the selected year.
+	measure 'Year Text' = "FY" & FORMAT ( MAX ( DimMonth[year] ), "0" )
+		displayFolder: Months
+
+	/// "FY2026: 11 actual months to Nov 2026 and 1 forecast month": what the year's figures are made of.
+	measure 'Scope Year Text' =
+			VAR y = MAX ( DimMonth[year] )
+			    VAR act = CALCULATE ( COUNTROWS ( DimMonth ), DimMonth[is_actual] = TRUE () )
+			    VAR fc = CALCULATE ( COUNTROWS ( DimMonth ), DimMonth[is_actual] = FALSE () )
+			    RETURN
+			        "FY" & y & ": "
+			            & IF ( act > 0, act & " actual month" & IF ( act > 1, "s", "" ) & " to " & [Reference Month Text], "" )
+			            & IF ( act > 0 && fc > 0, " and ", "" )
+			            & IF ( fc > 0, fc & " forecast month" & IF ( fc > 1, "s", "" ), "" )
+			            & ".  Actuals close monthly; the forecast runs to Dec 2027."
+		displayFolder: Months
+
+	/// All AI spend: model APIs, GPU, seats, platform tools, the AI platform team and shadow AI.
+	measure 'AI Spend USD' = SUM ( fact_spend_lines[amount_usd] )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Actual Spend USD' = CALCULATE ( [AI Spend USD], fact_spend_lines[version] = "Actual" )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Forecast Spend USD' = CALCULATE ( [AI Spend USD], fact_spend_lines[version] = "Forecast" )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	/// The forecast line starts at the last actual month, so the two lines join.
+	measure 'Forecast Line USD' =
+			VAR mo = SELECTEDVALUE ( DimMonth[month] )
+			    RETURN IF ( mo = [Last Actual Month], [Actual Spend USD], [Forecast Spend USD] )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Budget USD' = SUM ( fact_budget[amount_usd] )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	/// Spend less budget: + means over budget.
+	measure 'Spend vs Budget USD' = [AI Spend USD] - [Budget USD]
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Spend
+
+	measure 'Spend vs Budget %' = DIVIDE ( [Spend vs Budget USD], [Budget USD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Spend
+
+	/// Red when spend is over budget, green when under.
+	measure 'Variance Color' = IF ( [Spend vs Budget USD] > 0, "#B93A4C", "#1F7A55" )
+		displayFolder: Spend
+
+	measure 'Prior Year Spend USD' =
+			VAR y = MAX ( DimMonth[year] )
+			    RETURN CALCULATE ( [AI Spend USD], REMOVEFILTERS ( DimMonth ), DimMonth[year] = y - 1 )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Spend Growth %' = DIVIDE ( [AI Spend USD] - [Prior Year Spend USD], [Prior Year Spend USD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Spend
+
+	/// Share of spend (shadow AI and the shortfall provision left out) that carries a use-case tag.
+	measure 'Tagged Share %' =
+			VAR base = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[line_id] <> "L-PROV-01" )
+			    VAR tagged = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[line_id] <> "L-PROV-01", fact_spend_lines[tagged] = TRUE () )
+			    RETURN DIVIDE ( tagged, base )
+		formatString: 0.0%
+		displayFolder: Spend
+
+	/// Tagging coverage in the reference month.
+	measure 'Tagged Share Latest %' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Tagged Share %], DimMonth[month] = mo )
+		formatString: 0.0%
+		displayFolder: Spend
+
+	measure 'Untagged Spend USD' = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = FALSE (), fact_spend_lines[tagged] = FALSE () )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	/// Unapproved AI subscriptions found by the accounts payable and corporate card scan.
+	measure 'Shadow AI USD' = CALCULATE ( [AI Spend USD], fact_spend_lines[shadow] = TRUE () )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	/// Take-or-pay commitment with Model vendor A (Mar 2026 to Feb 2027).
+	measure 'Commitment USD' = IF ( NOT ISBLANK ( SUM ( fact_commitment[cumulative_usd] ) ), 3500000 )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Commitment Drawn USD' = SUM ( fact_commitment[cumulative_usd] )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Commitment Drawn Actual USD' = CALCULATE ( SUM ( fact_commitment[cumulative_usd] ), fact_commitment[is_actual] = TRUE () )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Commitment Drawn Forecast USD' =
+			VAR mo = SELECTEDVALUE ( DimMonth[month] )
+			    RETURN IF ( mo >= [Last Actual Month], CALCULATE ( SUM ( fact_commitment[cumulative_usd] ) ) )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	measure 'Commitment Shortfall USD' = CALCULATE ( SUM ( fact_provisions[charge_usd] ), REMOVEFILTERS ( DimMonth ), fact_provisions[provision] = "Commitment shortfall (IAS 37)" )
+		formatString: \$#,0
+		displayFolder: Spend
+
+	/// Fully allocated AI cost: tagged, untagged spend allocated by rule, the shared platform by token share and
+	/// shadow AI.
+	measure 'Showback USD' = SUM ( fact_showback[amount_usd] )
+		formatString: \$#,0
+		displayFolder: Showback
+
+	measure 'Showback per Employee USD' = DIVIDE ( [Showback USD], SUM ( dim_business_unit[employees] ) )
+		formatString: \$#,0
+		displayFolder: Showback
+
+	measure 'Platform Share %' = DIVIDE ( CALCULATE ( [Showback USD], fact_showback[layer] = "Shared platform" ), [Showback USD] )
+		formatString: 0.0%
+		displayFolder: Showback
+
+	measure Units = SUM ( fact_unit_economics[units] )
+		formatString: #,0
+		displayFolder: Unit economics
+
+	measure 'Unit AI Cost USD' = SUM ( fact_unit_economics[ai_cost_usd] )
+		formatString: \$#,0
+		displayFolder: Unit economics
+
+	/// Fully allocated AI cost per unit of work (coding: per merged pull request, with developer review and rework).
+	measure 'Cost per Unit USD' = DIVIDE ( [Unit AI Cost USD], [Units] )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	/// What the same unit costs without AI (outsourced contact centre, manual processing, a developer).
+	measure 'Alternative per Unit USD' = DIVIDE ( SUM ( fact_unit_economics[alternative_cost_usd] ), [Units] )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Saving per Unit USD' = IF ( NOT ISBLANK ( [Alternative per Unit USD] ), [Alternative per Unit USD] - [Cost per Unit USD] )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Unit Saving %' = DIVIDE ( [Saving per Unit USD], [Alternative per Unit USD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Unit economics
+
+	/// Blended price per million tokens (fraud models run on GPU and are left out).
+	measure 'Price per 1M Tokens USD' =
+			DIVIDE (
+			        CALCULATE ( SUM ( fact_usage[cost_usd] ), fact_usage[use_case] <> "UC-FRAUD" ),
+			        CALCULATE ( SUM ( fact_usage[tokens_m] ), fact_usage[use_case] <> "UC-FRAUD" )
+			    )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Tokens Billions' = CALCULATE ( SUM ( fact_usage[tokens_m] ), fact_usage[use_case] <> "UC-FRAUD" ) / 1000
+		formatString: #,0.0
+		displayFolder: Unit economics
+
+	measure 'Token Cost USD' = SUM ( fact_usage[cost_usd] )
+		formatString: \$#,0
+		displayFolder: Unit economics
+
+	/// What the tokens would have cost on frontier models only: the difference is the model routing saving.
+	measure 'Token Cost Without Routing USD' = SUM ( fact_usage[cost_without_routing_usd] )
+		formatString: \$#,0
+		displayFolder: Unit economics
+
+	measure 'Routing Saving USD' = [Token Cost Without Routing USD] - [Token Cost USD]
+		formatString: \$#,0
+		displayFolder: Unit economics
+
+	/// Token price in the reference month.
+	measure 'Price per 1M Tokens Latest USD' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Price per 1M Tokens USD], DimMonth[month] = mo )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Service Conversation Cost USD' = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-CSA" )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Document Cost USD' = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-DOC" )
+		formatString: \$#,0.00
+		displayFolder: Unit economics
+
+	measure 'Agent PR Cost USD' = CALCULATE ( [Cost per Unit USD], fact_unit_economics[use_case] = "UC-CODE" )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	measure 'Developer PR Cost USD' = CALCULATE ( [Alternative per Unit USD], fact_unit_economics[use_case] = "UC-CODE" )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	measure 'Agent PR Saving %' = DIVIDE ( [Developer PR Cost USD] - [Agent PR Cost USD], [Developer PR Cost USD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Agents and developers
+
+	/// The cost stack of one merged pull request, by kind (agent-written or developer-written): tokens.
+	measure 'PR Tokens USD' =
+			VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+			    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[token_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	measure 'PR Platform USD' =
+			VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+			    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[platform_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	/// Developer time spent reviewing and fixing agent work, at the loaded developer rate.
+	measure 'PR Review and Rework USD' =
+			VAR n = CALCULATE ( [Units], fact_unit_economics[use_case] = "UC-CODE" )
+			    RETURN IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Agent-written", DIVIDE ( CALCULATE ( SUM ( fact_unit_economics[review_rework_cost_usd] ), fact_unit_economics[use_case] = "UC-CODE" ), n ) )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	measure 'PR Developer Time USD' = IF ( SELECTEDVALUE ( pr_kind[kind] ) = "Developer-written", [Developer PR Cost USD] )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	/// Engineering headcount, internal and contractor (a month figure: use with a month on the axis or the reference
+	/// month).
+	measure 'Engineering FTE' = SUM ( fact_engineering[internal_fte] ) + SUM ( fact_engineering[contractor_fte] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Internal FTE' = SUM ( fact_engineering[internal_fte] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Contractor FTE' = SUM ( fact_engineering[contractor_fte] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	/// Merged pull requests at the January 2025 productivity of 10 a developer a month.
+	measure 'Output in FTE' = SUM ( fact_engineering[baseline_fte] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	/// What agents deliver, net of the developer time they take: output less headcount.
+	measure 'Agent Net FTE' = [Output in FTE] - [Engineering FTE]
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Agent PRs' = SUM ( fact_engineering[agent_prs] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Developer PRs' = SUM ( fact_engineering[human_prs] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Agent Share %' = DIVIDE ( [Agent PRs], [Agent PRs] + [Developer PRs] )
+		formatString: 0.0%
+		displayFolder: Agents and developers
+
+	measure 'Engineering FTE Latest' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Engineering FTE], DimMonth[month] = mo )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Agent Net FTE Latest' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Agent Net FTE], DimMonth[month] = mo )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Agent Share Latest %' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Agent Share %], DimMonth[month] = mo )
+		formatString: 0.0%
+		displayFolder: Agents and developers
+
+	measure 'Agent Tasks' = SUM ( fact_agent_register[tasks] )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	measure 'Agent Token Cost USD' = SUM ( fact_agent_register[token_cost_usd] )
+		formatString: \$#,0
+		displayFolder: Agents and developers
+
+	measure 'Agent Success Rate' = AVERAGE ( fact_agent_register[success_rate] )
+		formatString: 0.0%
+		displayFolder: Agents and developers
+
+	measure 'Agents Live' = CALCULATE ( DISTINCTCOUNT ( fact_agent_register[agent] ), fact_agent_register[tasks] > 0 )
+		formatString: #,0
+		displayFolder: Agents and developers
+
+	/// Savings claimed by the initiatives, of every type and status.
+	measure 'Savings USD' = SUM ( fact_savings[amount_usd] )
+		formatString: \$#,0
+		displayFolder: Savings
+
+	measure 'Hard Savings USD' = CALCULATE ( [Savings USD], dim_initiative[type] = "Hard" )
+		formatString: \$#,0
+		displayFolder: Savings
+
+	measure 'Cost Avoidance USD' = CALCULATE ( [Savings USD], dim_initiative[type] = "Cost avoidance" )
+		formatString: \$#,0
+		displayFolder: Savings
+
+	/// Reported, never added to a total: no budget line changed.
+	measure 'Soft Savings USD' = CALCULATE ( [Savings USD], dim_initiative[type] = "Soft" )
+		formatString: \$#,0
+		displayFolder: Savings
+
+	measure 'Banked Savings USD' = CALCULATE ( [Savings USD], dim_initiative[status] = "Banked", dim_initiative[type] <> "Soft" )
+		formatString: \$#,0
+		displayFolder: Savings
+
+	/// How an initiative enters the net AI benefit.
+	measure 'In Net Benefit Text' =
+			VAR t = SELECTEDVALUE ( dim_initiative[type] )
+			    VAR memo = SELECTEDVALUE ( dim_initiative[in_ai_spend] )
+			    VAR code = SELECTEDVALUE ( dim_initiative[use_case] ) = "UC-CODE"
+			    RETURN
+			        SWITCH (
+			            TRUE (),
+			            ISBLANK ( t ), BLANK (),
+			            t = "Soft", "No: soft saving",
+			            memo, "Memo: already in lower AI spend",
+			            code, "Restated to agent output",
+			            "Yes"
+			        )
+		displayFolder: Savings
+
+	/// Engineering headcount cuts (hard savings of the coding agents programme).
+	measure 'Engineering Cuts USD' = SUM ( fact_net_benefit[engineering_cuts_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	/// Restates engineering savings to what agent output explains: cuts beyond it are delivering less work, not AI.
+	measure 'Attribution Adjustment USD' = SUM ( fact_net_benefit[attribution_adjustment_usd] )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Net AI benefit
+
+	measure 'Other Hard Savings USD' = SUM ( fact_net_benefit[other_hard_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	measure 'Avoidance in Benefit USD' = SUM ( fact_net_benefit[avoidance_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	measure 'Benefit AI Spend USD' = SUM ( fact_net_benefit[ai_spend_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	/// One-off opex and amortisation of the AI builds.
+	measure 'One-off Costs USD' = SUM ( fact_net_benefit[one_off_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	/// Hard savings and cost avoidance (engineering restated to agent output) less all AI spend and one-off costs;
+	/// cost view, before IAS 38 capitalisation.
+	measure 'Net AI Benefit USD' = SUM ( fact_net_benefit[net_benefit_usd] )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Net AI benefit
+
+	/// Engineering cost avoided for the same output: the engineering benefit credited to agents (cuts, restatement
+	/// and hires avoided; all cost avoidance counted in the benefit is engineering in this model).
+	measure 'Agent Attributable USD' = [Engineering Cuts USD] + [Attribution Adjustment USD] + [Avoidance in Benefit USD]
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	/// Model routing and seat rightsizing: savings inside the lower AI spend, shown as a memo, never added.
+	measure 'Savings in AI Spend USD' = SUM ( fact_net_benefit[in_ai_spend_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	measure 'Net Benefit Soft USD' = SUM ( fact_net_benefit[soft_usd] )
+		formatString: \$#,0
+		displayFolder: Net AI benefit
+
+	/// Cumulative net benefit since the programme started (Jan 2025).
+	measure 'Net AI Benefit Cumulative USD' =
+			VAR mo = MAX ( DimMonth[month] )
+			    RETURN CALCULATE ( [Net AI Benefit USD], REMOVEFILTERS ( DimMonth ), DimMonth[month] <= mo )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Net AI benefit
+
+	/// Green for a positive net benefit, red for a negative one.
+	measure 'Benefit Color' = IF ( [Net AI Benefit USD] >= 0, "#1F7A55", "#B93A4C" )
+		displayFolder: Net AI benefit
+
+	/// One step of the bridge from claimed savings to net benefit.
+	measure 'Benefit Step USD' =
+			SWITCH (
+			        SELECTEDVALUE ( benefit_step[sort] ),
+			        1, [Engineering Cuts USD],
+			        2, [Attribution Adjustment USD],
+			        3, [Other Hard Savings USD],
+			        4, [Avoidance in Benefit USD],
+			        5, - [Benefit AI Spend USD],
+			        6, - [One-off Costs USD]
+			    )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Net AI benefit
+
+	measure 'NPV Business Case USD' = CALCULATE ( SUM ( fact_investment_metrics[npv_usd] ), fact_investment_metrics[view] = "Business case" )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'NPV Current View USD' = CALCULATE ( SUM ( fact_investment_metrics[npv_usd] ), fact_investment_metrics[view] = "Current view" )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'NPV Change USD' = [NPV Current View USD] - [NPV Business Case USD]
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Investment cases
+
+	measure 'IRR Business Case' = CALCULATE ( SUM ( fact_investment_metrics[irr] ), fact_investment_metrics[view] = "Business case" )
+		formatString: 0%
+		displayFolder: Investment cases
+
+	measure 'IRR Current View' = CALCULATE ( SUM ( fact_investment_metrics[irr] ), fact_investment_metrics[view] = "Current view" )
+		formatString: 0%
+		displayFolder: Investment cases
+
+	measure 'Payback Business Case' = CALCULATE ( SUM ( fact_investment_metrics[payback_years] ), fact_investment_metrics[view] = "Business case" )
+		formatString: 0.0 "yrs"
+		displayFolder: Investment cases
+
+	measure 'Payback Current View' = CALCULATE ( SUM ( fact_investment_metrics[payback_years] ), fact_investment_metrics[view] = "Current view" )
+		formatString: 0.0 "yrs"
+		displayFolder: Investment cases
+
+	measure 'Case Cash Flow USD' = SUM ( fact_investment_cases[cash_flow_usd] )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'Case Benefits USD' = SUM ( fact_investment_cases[benefits_usd] )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'Case Token Cost USD' = SUM ( fact_investment_cases[token_cost_usd] )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'Case Cash Flow Business Case USD' = CALCULATE ( [Case Cash Flow USD], fact_investment_cases[view] = "Business case" )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	measure 'Case Cash Flow Current View USD' = CALCULATE ( [Case Cash Flow USD], fact_investment_cases[view] = "Current view" )
+		formatString: \$#,0
+		displayFolder: Investment cases
+
+	/// Red when the current view is below the approved case, green when above.
+	measure 'NPV Color' = IF ( [NPV Change USD] < 0, "#B93A4C", "#1F7A55" )
+		displayFolder: Investment cases
+
+	/// Engineering saving in cash: same-output cost without agents less actual labour and agent cost.
+	measure 'Cash Saving USD' = SUM ( fact_capitalisation[cash_saving_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	/// The same saving in EBITDA: smaller, because part of the labour agents replace would have been capitalised (IAS
+	/// 38).
+	measure 'EBITDA Saving USD' = SUM ( fact_capitalisation[ebitda_saving_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Capitalised Labour USD' = SUM ( fact_capitalisation[capitalised_labour_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Capitalised Agent Cost USD' = SUM ( fact_capitalisation[capitalised_agent_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Provision Charge USD' = SUM ( fact_provisions[charge_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Provision Utilised USD' = SUM ( fact_provisions[utilised_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Provision Closing USD' = SUM ( fact_provisions[closing_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Provision Opening USD' = SUM ( fact_provisions[opening_usd] )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Termination Provision USD' = CALCULATE ( [Provision Charge USD], REMOVEFILTERS ( DimMonth ), fact_provisions[provision] = "Termination benefits (IAS 19)" )
+		formatString: \$#,0
+		displayFolder: IFRS and controls
+
+	measure 'Controls Passed' = CALCULATE ( COUNTROWS ( fact_controls ), fact_controls[passed] = TRUE () )
+		formatString: 0
+		displayFolder: IFRS and controls
+
+	measure 'Controls Total' = COUNTROWS ( fact_controls )
+		formatString: 0
+		displayFolder: IFRS and controls
+
+	measure 'Controls Text' = [Controls Passed] & " of " & [Controls Total] & " passed"
+		displayFolder: IFRS and controls
+
+	measure 'Control Expected USD' = SUM ( fact_controls[expected_usd] )
+		formatString: \$#,0.00
+		displayFolder: IFRS and controls
+
+	measure 'Control Actual USD' = SUM ( fact_controls[actual_usd] )
+		formatString: \$#,0.00
+		displayFolder: IFRS and controls
+
+	measure 'Control Status' = IF ( SELECTEDVALUE ( fact_controls[passed] ), "Passed", "FAILED" )
+		displayFolder: IFRS and controls
+
+	measure 'Control Color' = IF ( SELECTEDVALUE ( fact_controls[passed] ), "#1F7A55", "#B93A4C" )
+		displayFolder: IFRS and controls
+
+	measure 'Title Spend Trend' = "Monthly AI spend: actual, forecast and budget (" & [Year Text] & " selected)"
+		displayFolder: Titles and messages
+
+	measure 'Title Benefit Bridge' = "From claimed savings to net AI benefit, " & [Year Text]
+		displayFolder: Titles and messages
+
+	measure 'Title Category' = "Spend against budget by category, " & [Year Text]
+		displayFolder: Titles and messages
+
+	measure 'Title Unit Costs' = "Cost per unit of work against the alternative, " & [Reference Month Text]
+		displayFolder: Titles and messages
+
+	measure 'Title PR Stack' = "What a merged pull request costs, " & [Reference Month Text]
+		displayFolder: Titles and messages
+
+	measure 'Title Teams' = "Engineering teams, " & [Reference Month Text]
+		displayFolder: Titles and messages
+
+	measure 'Title Agents' = "Agent register, " & [Reference Month Text]
+		displayFolder: Titles and messages
+
+	/// Key message lines for the executive summary, built from the measures (no figure is typed in).
+	measure 'Key Message' =
+			VAR t = SELECTEDVALUE ( message_line[sort] )
+			    VAR v = [Spend vs Budget USD]
+			    VAR cuts = [Engineering Cuts USD]
+			    VAR attr = [Agent Attributable USD]
+			    VAR net = [Net AI Benefit USD]
+			    RETURN
+			        SWITCH (
+			            t,
+			            1, "AI spend " & [Year Text] & " is " & FORMAT ( [AI Spend USD] / 1000000, "$#,0.0" ) & "M, "
+			                & FORMAT ( ABS ( v ) / 1000000, "$#,0.0" ) & "M " & IF ( v > 0, "over", "under" ) & " budget ("
+			                & FORMAT ( [Spend vs Budget %], "+0.0%;-0.0%" ) & "). " & FORMAT ( [Tagged Share Latest %], "0%" )
+			                & " of spend is tagged to a use case in " & [Reference Month Text] & ".",
+			            2, "Engineering headcount cuts saved " & FORMAT ( cuts / 1000000, "$#,0.0" ) & "M; agent output explains "
+			                & FORMAT ( attr / 1000000, "$#,0.0" ) & "M. Only that part is credited to AI: the rest is delivering less work.",
+			            3, "An agent-written pull request costs " & FORMAT ( [Agent PR Cost USD], "$#,0" ) & " fully loaded against "
+			                & FORMAT ( [Developer PR Cost USD], "$#,0" ) & " for a developer (" & [Reference Month Text]
+			                & "). Review and rework by developers is most of the agent cost.",
+			            4, "Net AI benefit " & [Year Text] & " is " & FORMAT ( net / 1000000, "+$#,0.0;-$#,0.0" )
+			                & "M after all AI spend and one-off costs; since Jan 2025 it adds up to "
+			                & FORMAT ( [Net AI Benefit Cumulative USD] / 1000000, "+$#,0.0;-$#,0.0" ) & "M.",
+			            5, "Soft savings of " & FORMAT ( [Soft Savings USD] / 1000000, "$#,0.0" )
+			                & "M (employee time saved) are reported and never counted: no budget line changed."
+			        )
+		displayFolder: Titles and messages
+
+	measure 'Agent PR Cost Latest USD' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Agent PR Cost USD], DimMonth[month] = mo )
+		formatString: \$#,0
+		displayFolder: Latest month and scope
+
+	measure 'Developer PR Cost Latest USD' =
+			VAR mo = [Reference Month]
+			    RETURN CALCULATE ( [Developer PR Cost USD], DimMonth[month] = mo )
+		formatString: \$#,0
+		displayFolder: Latest month and scope
+
+	/// The strip under the title on the month pages.
+	measure 'Scope Month Text' = [Reference Month Text] & " (Month slicer).  Costs are fully allocated: tagged spend, untagged spend allocated by rule and the shared platform.  Trend charts show every actual month."
+		displayFolder: Latest month and scope
+
+	measure 'Allocated by Rule USD' = CALCULATE ( [Showback USD], fact_showback[layer] = "Untagged, allocated by rule" )
+		formatString: \$#,0
+		displayFolder: Latest month and scope
+
+	column Measures
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Measures
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [Measures = text], {})
+			in
+			    Source

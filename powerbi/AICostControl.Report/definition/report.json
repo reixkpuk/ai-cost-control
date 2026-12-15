@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "ExampleIncTheme.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ExampleIncTheme.json",
+          "path": "ExampleIncTheme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_p01_summary.png",
+          "path": "bg_p01_summary.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p02_spend.png",
+          "path": "bg_p02_spend.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p03_showback.png",
+          "path": "bg_p03_showback.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p04_units.png",
+          "path": "bg_p04_units.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p05_agents.png",
+          "path": "bg_p05_agents.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p06_savings.png",
+          "path": "bg_p06_savings.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p07_benefit.png",
+          "path": "bg_p07_benefit.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p08_investments.png",
+          "path": "bg_p08_investments.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p09_ifrs.png",
+          "path": "bg_p09_ifrs.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ]
+}

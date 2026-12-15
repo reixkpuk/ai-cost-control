@@ -1,0 +1,63 @@
+table fact_capitalisation
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column baseline_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: baseline_cost_usd
+
+	column labour_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: labour_cost_usd
+
+	column agent_cost_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: agent_cost_usd
+
+	column capitalised_labour_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: capitalised_labour_usd
+
+	column capitalised_agent_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: capitalised_agent_usd
+
+	column baseline_capitalised_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: baseline_capitalised_usd
+
+	column cash_saving_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cash_saving_usd
+
+	column ebitda_saving_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: ebitda_saving_usd
+
+	partition fact_capitalisation = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_capitalisation.csv", {{"month", type text}, {"baseline_cost_usd", type number}, {"labour_cost_usd", type number}, {"agent_cost_usd", type number}, {"capitalised_labour_usd", type number}, {"capitalised_agent_usd", type number}, {"baseline_capitalised_usd", type number}, {"cash_saving_usd", type number}, {"ebitda_saving_usd", type number}})
+			in
+			    Source

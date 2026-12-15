@@ -1,0 +1,37 @@
+table fact_transition_costs
+
+	column month
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column use_case
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: use_case
+
+	column item
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item
+
+	column kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kind
+
+	column amount_usd
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: amount_usd
+
+	partition fact_transition_costs = m
+		mode: import
+		source =
+			let
+			    Source = fnLoadCsv("fact_transition_costs.csv", {{"month", type text}, {"use_case", type text}, {"item", type text}, {"kind", type text}, {"amount_usd", type number}})
+			in
+			    Source
