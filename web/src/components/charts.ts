@@ -152,7 +152,7 @@ export function bridgeOption(t: ChartTheme, bars: BridgeBar[], fmt: Fmt, signed:
         return `<div style="max-width:280px;white-space:normal"><b>${escapeHtml(r.label)}</b><br/>${r.total ? fmt(r.value) : signed(r.value)}${r.total ? "" : `<br/><span style="color:${t.textSecondary}">Running total ${fmt(r.end)}</span>`}</div>`;
       },
     },
-    xAxis: { ...valueAxis(t, fmt), min: lo < 0 ? lo - pad : 0, max: hi + pad },
+    xAxis: { ...valueAxis(t, fmt), min: lo < 0 ? Math.floor((lo - pad) / 5) * 5 : 0, max: Math.ceil((hi + pad) / 5) * 5 },
     yAxis: { type: "category", inverse: true, data: rows.map((r) => r.label), axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false }, axisLabel: { ...axisLabel(t), color: t.text, width: narrow ? 110 : 230, overflow: "break", lineHeight: 14 } },
     series: [{
       type: "custom",
@@ -173,7 +173,7 @@ export function bridgeOption(t: ChartTheme, bars: BridgeBar[], fmt: Fmt, signed:
         const label = r.total ? fmt(r.value) : signed(r.value);
         const inside = !goesRight && width > 64;
         // A short bar pointing left near the axis puts its label to the right instead, clear of the category labels.
-        const [axisX] = api.coord([lo < 0 ? lo - pad : 0, i]);
+        const [axisX] = api.coord([lo < 0 ? Math.floor((lo - pad) / 5) * 5 : 0, i]);
         const flip = !goesRight && !inside && left - 6 - label.length * 7 < axisX!;
         return {
           type: "group",
