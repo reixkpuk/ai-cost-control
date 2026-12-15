@@ -292,3 +292,5 @@ dl.facts dt { color: var(--text-2); }
 dl.facts dd { margin: 0; }
 @media (max-width: 800px) { .rules { grid-template-columns: 1fr; } }
 .table-wrap table.wide { min-width: 560px; }
+.back { font-weight: 600; text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.back:hover { background: var(--surface-2); }

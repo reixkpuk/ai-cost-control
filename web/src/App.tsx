@@ -66,6 +66,7 @@ export function App() {
           <span className="badge imagined" title="Every number on this site is generated. Example Inc and its vendors are not real.">Imagined data</span>
         </div>
         <div className="controls">
+          <a className="back" href="https://reixkpuk.github.io/">← Back to portfolio</a>
           <select aria-label="Theme" value={choice} onChange={(e) => setChoice(e.target.value as ThemeChoice)}>
             <option value="system">System theme</option>
             <option value="light">Light</option>
