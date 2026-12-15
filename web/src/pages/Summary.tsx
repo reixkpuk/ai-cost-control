@@ -49,7 +49,7 @@ export function Summary({ theme, go }: { theme: ChartTheme; go: (page: string) =
 
       <div className="tiles">
         <StatTile label="AI spend FY2026 (11 actual + 1 forecast month)" value={usdM(f.fy26)} delta={`${signedUsdM(over26)} vs budget (${pct(over26 / f.bud26)})`} direction={over26 > 0 ? "up" : "down"} tone={over26 > 0 ? "bad" : "good"} />
-        <StatTile label="Net AI benefit FY2026, P&L view" value={signedUsdM(f.nb26.net)} delta={`FY2027 forecast ${signedUsdM(f.nb27.net)}`} tone={f.nb27.net > 0 ? "good" : "bad"} note="Hard savings and cost avoidance, less all AI spend and one-off costs" />
+        <StatTile label="Net AI benefit FY2026, cost view" value={signedUsdM(f.nb26.net)} delta={`FY2027 forecast ${signedUsdM(f.nb27.net)}`} tone={f.nb27.net > 0 ? "good" : "bad"} note="Hard savings and cost avoidance, less all AI spend and one-off costs" />
         <StatTile label={`AI spend tagged to a use case, ${monthLabel(LAST_ACTUAL)}`} value={share(f.cov)} delta={`from ${share(f.cov0)} in Jan 2025`} direction="up" tone="good" />
         <StatTile label={`Coding agents' net output, ${monthLabel(LAST_ACTUAL)}`} value={`${Math.round(f.eng.agentNetFte)} FTE`} delta={`${share(f.eng.agentShare)} of merged pull requests`} note="After the developer time spent reviewing and fixing agent work" />
       </div>

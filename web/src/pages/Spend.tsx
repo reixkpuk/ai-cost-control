@@ -9,12 +9,13 @@ import { ChartCard, DataTable } from "../components/ChartCard";
 import { StatTile } from "../components/StatTile";
 import { barOption, lineOption } from "../components/charts";
 import { monthLabel, pct, share, signedUsdM, usdM } from "../format";
-import type { ChartTheme } from "../theme";
+import { useNarrow, type ChartTheme } from "../theme";
 
 const YEARS = [2025, 2026, 2027];
 
 export function Spend({ theme }: { theme: ChartTheme }) {
   const m = getModel();
+  const narrow = useNarrow();
   const [year, setYear] = useState(2026);
   const scope = { year };
   const yearLabel = year === 2026 ? "FY2026 (11 actual + 1 forecast month)" : year === 2027 ? "FY2027 forecast" : "FY2025 actual";
@@ -54,7 +55,7 @@ export function Spend({ theme }: { theme: ChartTheme }) {
           csvName: "ai-spend-by-category.csv",
         }}
       >
-        <EChart height={320} label="Stacked monthly bars of AI spend by category, 2025 to 2027." option={barOption(theme, MONTHS.map(monthLabel), stacked, fmtM, { stacked: true, markAt: monthLabel(LAST_ACTUAL), markLabel: "Last actual" })} />
+        <EChart height={320} label="Stacked monthly bars of AI spend by category, 2025 to 2027." option={barOption(theme, MONTHS.map(monthLabel), stacked, fmtM, { stacked: true, markAt: monthLabel(LAST_ACTUAL), markLabel: "Last actual", narrow })} />
       </ChartCard>
 
       <div className="grid-2">

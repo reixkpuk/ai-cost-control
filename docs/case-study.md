@@ -20,7 +20,7 @@
 | Tagged to a use case | **96%** in November 2026, from 74% in January 2025 |
 | Agent-written pull request, fully loaded | **$336** against $1,372 for a developer; tokens are 31% of it |
 | Engineering headcount savings | $22.3M, of which **$13.7M** explained by agent output |
-| Net AI benefit | **+$1.2M**; FY2027 forecast +$28.0M |
+| Net AI benefit | **+$0.3M**; FY2027 forecast +$26.5M |
 | Soft savings claimed | $5.3M, reported and never counted |
 | Commitment shortfall | $0.45M on a $3.5M take-or-pay contract, provided for under IAS 37 |
 
@@ -50,7 +50,7 @@ Headcount fell from 800 to 633 FTE through contractor releases, attrition that w
 
 ### A savings register with rules
 
-Every claimed saving is typed (hard, cost avoidance, soft) and staged (identified, validated, banked). Hard savings count once the budget or forecast is reduced. Soft savings, such as the knowledge assistant's $5.3M of "time saved", are reported to show adoption and never added: no budget line changed.
+Every claimed saving is typed (hard, cost avoidance, soft) and staged (identified, validated, banked). Hard savings count once the budget or forecast is reduced. Savings in AI spend itself, such as model routing, are already inside the lower AI bill and are not added a second time. Soft savings, such as the knowledge assistant's $5.3M of "time saved", are reported to show adoption and never added: no budget line changed.
 
 ### Business cases checked against actuals
 
@@ -60,7 +60,7 @@ Each AI investment is compared with its approved case on a cash basis: NPV at 9%
 
 - Developer time on development-phase projects is capitalised under IAS 38, and so are agent tokens consumed on them (IAS 38.66(a)). Replacing developers with agents lowers capitalised cost, so the FY2026 EBITDA saving ($8.7M) is smaller than the cash saving ($12.4M).
 - Seat licences are expensed (not directly attributable to one asset); SaaS configuration follows the April 2021 IFRIC agenda decision.
-- The voluntary redundancy is provided for when the offer can no longer be withdrawn (IAS 19.165(a)).
+- The voluntary redundancy is provided for when the offer can no longer be withdrawn (IAS 19.165(a) and 19.166).
 - Model routing saved money but moved traffic away from the committed vendor; the unavoidable shortfall is an onerous contract provision (IAS 37.66).
 
 ## 3. Controls

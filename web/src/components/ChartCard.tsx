@@ -45,7 +45,7 @@ export function ChartCard({ title, subtitle, controls, table, children }: {
 export function DataTable({ header, rows, numeric = [], caption, emphasize }: TableView & { caption?: string; emphasize?: (row: (string | number)[]) => boolean }) {
   return (
     <div className="table-wrap">
-      <table>
+      <table className={header.length >= 4 ? "wide" : undefined}>
         {caption && <caption>{caption}</caption>}
         <thead>
           <tr>{header.map((h, i) => <th key={i} className={numeric.includes(i) ? "num" : undefined} scope="col">{h}</th>)}</tr>

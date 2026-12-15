@@ -5,8 +5,8 @@ month,use_case,item,kind,amount_usd
 2025-07,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
 2025-08,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
 2025-09,UC-CODE,Coding agent enablement and training,One-off opex,100000.00
-2025-01,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
-2025-02,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
+2025-01,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.34
+2025-02,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.34
 2025-03,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
 2025-04,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
 2025-05,UC-CODE,Agent platform integration and guardrails build,Capex (cash),333333.33
@@ -41,7 +41,7 @@ month,use_case,item,kind,amount_usd
 2027-10,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
 2027-11,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
 2027-12,UC-CODE,Agent platform integration and guardrails build: amortisation,Amortisation,55555.56
-2026-09,UC-CODE,"Termination benefits, 18 QA roles (IAS 19.165)",One-off opex,2100000.00
+2026-09,UC-CODE,"Termination benefits, 18 QA roles (IAS 19.165-166)",One-off opex,2100000.00
 2025-05,UC-CSA,Customer service agent build,Capex (cash),400000.00
 2025-06,UC-CSA,Customer service agent build,Capex (cash),400000.00
 2025-07,UC-CSA,Customer service agent build,Capex (cash),400000.00

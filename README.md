@@ -11,7 +11,7 @@ A portfolio project: how a finance team gives management control over AI cost. I
 | Where is our AI money going? | Spend tracking | $16.0M of AI spend, $0.7M (4.9%) over budget. 96% of it is tagged to a use case, up from 74% in January 2025. 58% is shared platform and the AI platform team. |
 | What does a unit of AI work cost? | Unit economics | Price per million tokens fell from $7.61 to $3.62 since June 2025, but token volume grew 20x, so the bill rose. A service conversation costs $1.38 against $3.20 at the outsourced contact centre. |
 | If agents take over developer work, how do we track it? | Agents vs developers | Every agent has an identity, an owner, an autonomy level and a cost. An agent-written pull request costs $336 fully loaded against $1,372 for a developer; tokens are only 31% of it, review and rework the rest. |
-| Are the savings real? | Savings | Engineering headcount cuts saved $22.3M, but agent output explains only $13.7M; the rest came from delivering less work and is not credited to AI. Net AI benefit is +$1.2M in FY2026 and +$28.0M forecast for FY2027. $5.3M of soft savings is reported and never counted. |
+| Are the savings real? | Savings | Engineering headcount cuts saved $22.3M, but agent output explains only $13.7M; the rest came from delivering less work and is not credited to AI. Net AI benefit is +$0.3M in FY2026 and +$26.5M forecast for FY2027. $5.3M of soft savings is reported and never counted. |
 | Do the AI investments pay back? | Investment cases | Coding agents: NPV $66.3M against $69.6M approved; benefits arrived slower and tokens cost 85% more than planned. Customer service agent slightly ahead of its case, document processing behind. |
 | What does IFRS change? | Accounting and method | Agents replace capitalised developer time, so the EBITDA saving ($8.7M) is smaller than the cash saving ($12.4M). Termination benefits (IAS 19) and a take-or-pay shortfall (IAS 37) are provided for. |
 
@@ -67,18 +67,18 @@ Each initiative in the register has a **type** (hard, cost avoidance, soft) and 
 ```
   engineering headcount savings (hard)
 + adjustment to what agent output explains   (cuts beyond agent output are not AI savings)
-+ other hard savings                          (BPO contacts, document processing, seats)
-+ cost avoidance                              (hires avoided, model routing)
++ other hard savings                          (BPO contacts, document processing)
++ cost avoidance                              (developer hires avoided)
 - all AI spend
 - one-off costs and amortisation              (training, termination benefits, amortisation of builds)
 = net AI benefit
 ```
 
-Soft savings (knowledge assistant time saved) are shown and never added. The engineering benefit credited to agents is the cost of the same output without agents (output in FTE at the January 2025 mix) less actual labour.
+Model routing and seat rightsizing are savings in AI spend itself: the lower AI spend already carries them, so they are shown as a memo and not added again. Soft savings (knowledge assistant time saved) are shown and never added. The net benefit is a cost view before IAS 38 capitalisation; the EBITDA effect is shown separately. The engineering benefit credited to agents is the cost of the same output without agents (output in FTE at the January 2025 mix) less actual labour.
 
 ### Investment cases
 
-Three approved business cases (coding agents, customer service agent, document processing) against a current view: actuals for 2025 and 2026, forecast for 2027, 2027 held flat for 2028 and 2029. Cash basis (builds count when paid). NPV at a 9% cost of capital with year-end discounting, IRR by bisection, payback interpolated within the year. Scenarios change token price and adoption for 2027 onwards only.
+Three approved business cases (coding agents, customer service agent, document processing) against a current view: actuals for 2025 and 2026, forecast for 2027, 2027 held flat for 2028 and 2029. Cash basis (builds count when paid). Run cost comes from showback, so the commitment shortfall sits in 2026 when it is provided for, although the cash goes out in March 2027 (a small timing difference, disclosed). NPV at a 9% cost of capital with year-end discounting, IRR by bisection, payback interpolated within the year. Scenarios change token price and adoption for 2027 onwards only.
 
 ### Budget and forecast
 
@@ -94,7 +94,8 @@ Actual months come from the generator with seeded noise. Forecast months (Decemb
 | AI seat licences | Expensed: general tools, not directly attributable to one asset (IAS 38.67) |
 | Configuring SaaS AI the company does not control | Expensed (IFRIC agenda decision, April 2021) |
 | Service agent and document processing builds | Capitalised, amortised over 36 months from go-live (IAS 38.97) |
-| Voluntary redundancy | Provision when the offer can no longer be withdrawn, September 2026 (IAS 19.165(a)) |
+| Agent platform integration and guardrails build | Capitalised: code the company controls (IAS 38.57; unlike SaaS configuration), amortised over 36 months |
+| Voluntary redundancy | Provision when the offer can no longer be withdrawn, September 2026 (IAS 19.165(a), 19.166) |
 | Take-or-pay shortfall | Onerous contract provision for the unavoidable cost, November 2026 (IAS 37.66-68) |
 
 ## Control checks

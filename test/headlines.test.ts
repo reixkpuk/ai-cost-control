@@ -34,8 +34,8 @@ describe("headline figures quoted in the write-ups", () => {
     const nb = netBenefit(m, { year: 2026 });
     expect(M(nb.engineeringCuts)).toBe(22.3);
     expect(M(agentAttributable(m, { year: 2026 }))).toBe(13.7);
-    expect(M(nb.net)).toBe(1.2);
-    expect(M(netBenefit(m, { year: 2027 }).net)).toBe(28.0);
+    expect(M(nb.net)).toBe(0.3);
+    expect(M(netBenefit(m, { year: 2027 }).net)).toBe(26.5);
     expect(M(nb.soft)).toBe(5.3);
   });
   it("commitment and investment cases", () => {

@@ -23,8 +23,8 @@ export function Savings({ theme }: { theme: ChartTheme }) {
   const bars = [
     { label: narrow ? "Headcount savings" : "Engineering headcount savings (hard)", value: nb.engineeringCuts / 100 / 1e6 },
     { label: narrow ? "Not from agents" : "Less: cuts not covered by agent output", value: nb.attributionAdjustment / 100 / 1e6 },
-    { label: narrow ? "Other hard" : "Other hard savings (BPO, documents, seats)", value: nb.otherHard / 100 / 1e6 },
-    { label: narrow ? "Avoidance" : "Cost avoidance (hires avoided, model routing)", value: nb.avoidance / 100 / 1e6 },
+    { label: narrow ? "Other hard" : "Other hard savings (BPO contacts, documents)", value: nb.otherHard / 100 / 1e6 },
+    { label: narrow ? "Avoidance" : "Cost avoidance (developer hires avoided)", value: nb.avoidance / 100 / 1e6 },
     { label: "Gross AI benefit", value: (nb.engineeringCuts + nb.attributionAdjustment + nb.otherHard + nb.avoidance) / 100 / 1e6, total: true },
     { label: narrow ? "AI spend" : "Less: all AI spend", value: -nb.aiSpend / 100 / 1e6 },
     { label: narrow ? "One-off costs" : "Less: one-off costs and amortisation", value: -nb.oneOff / 100 / 1e6 },
@@ -46,7 +46,7 @@ export function Savings({ theme }: { theme: ChartTheme }) {
 
       <div className="card-controls">
         <label className="role"><span className="small muted">Year</span>
-          <select value={year} onChange={(e) => setYear(Number(e.target.value))}>{YEARS.map((y) => <option key={y} value={y}>FY{y}</option>)}</select>
+          <select aria-label="Year" value={year} onChange={(e) => setYear(Number(e.target.value))}>{YEARS.map((y) => <option key={y} value={y}>FY{y}</option>)}</select>
         </label>
       </div>
 
@@ -59,7 +59,7 @@ export function Savings({ theme }: { theme: ChartTheme }) {
 
       <ChartCard
         title={`From claimed savings to net AI benefit, ${label}`}
-        subtitle="USD millions, P&L view. Blue raises the benefit, red lowers it, gray bars are totals."
+        subtitle={`USD millions, cost view before IAS 38 capitalisation. Blue raises the benefit, red lowers it, gray bars are totals. Memo: model routing and seat rightsizing saved ${usdM(nb.inAiSpend)}, already inside the lower AI spend, so not added again.`}
         table={{ header: ["Step", "USD millions"], rows: bars.map((b) => [b.label, b.value.toFixed(2)]), numeric: [1], csvName: `net-benefit-${year}.csv` }}
       >
         <EChart height={360} label="Bridge from engineering headcount savings to net AI benefit." option={bridgeOption(theme, bars, fmtM, sgnM, narrow)} />
@@ -79,7 +79,7 @@ export function Savings({ theme }: { theme: ChartTheme }) {
         <h3>The rules</h3>
         <div className="rules">
           <div><h4>Hard</h4><p>A cost that existed and is gone: a contract ended, a position closed, an invoice reduced. It counts once the budget or forecast is reduced.</p></div>
-          <div><h4>Cost avoidance</h4><p>A cost that would have come and did not: hires not made for more output, tokens not bought thanks to routing. Counts, shown separately.</p></div>
+          <div><h4>Cost avoidance</h4><p>A cost that would have come and did not: hires not made for more output. Counts, shown separately. Cuts in AI spend itself (model routing) are already in the lower AI bill and never added twice.</p></div>
           <div><h4>Soft</h4><p>Time saved that no budget line reflects. Reported to show adoption, never added to savings or to an investment case.</p></div>
           <div><h4>Identified</h4><p>An owner has an estimate. Not yet checked.</p></div>
           <div><h4>Validated</h4><p>Finance agreed the baseline and evidence; the action is approved.</p></div>

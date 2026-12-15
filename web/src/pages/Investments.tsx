@@ -31,7 +31,7 @@ export function Investments({ theme }: { theme: ChartTheme }) {
         <h2>Investment cases: approved against current view</h2>
         <p className="muted">
           Each AI investment was approved on a business case. The current view replaces the plan with actuals to November 2026 and the forecast for 2027, holding 2027 flat for
-          2028 and 2029. Cash basis: builds count when paid, not when amortised. NPV at a {share(ACCOUNTING.waccRate)} cost of capital, year-end discounting.
+          2028 and 2029. Cash basis: builds count when paid, not when amortised; the commitment shortfall sits in 2026 when provided for (paid March 2027). NPV at a {share(ACCOUNTING.waccRate)} cost of capital, year-end discounting.
         </p>
       </section>
 

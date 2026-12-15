@@ -2,7 +2,7 @@
  * Savings register, one-off transition costs, IAS 38 capitalisation effect of agents and provisions.
  * Engineering savings are computed from the engineering model so they tie to headcount.
  */
-import { toCents, type Cents } from "./money";
+import { allocateCents, toCents, type Cents } from "./money";
 import { MONTHS, yearOf } from "./period";
 import { ACCOUNTING, BENEFITS, COMMITMENT, ENGINEERING, TEAMS, type UseCaseId } from "./masterdata";
 import { containmentAt, type EngineeringRow, type UsageRow } from "./generate";
@@ -17,6 +17,8 @@ export interface Initiative {
   status: SavingStatus;
   owner: string;
   evidence: string;
+  /** A cut in AI spend itself: already inside the lower AI spend, so never added again in the net benefit. */
+  reducesAiSpend?: boolean;
 }
 export const INITIATIVES: readonly Initiative[] = [
   { id: "SAV-01", name: "Contractor release, wave 1 (40 FTE, Oct 2025)", useCase: "UC-CODE", type: "Hard", status: "Banked", owner: "VP Engineering", evidence: "Contracts ended; FY2026 budget reduced" },
@@ -27,8 +29,8 @@ export const INITIATIVES: readonly Initiative[] = [
   { id: "SAV-06", name: "Developer hires avoided (more output, no new hires)", useCase: "UC-CODE", type: "Cost avoidance", status: "Validated", owner: "VP Engineering", evidence: "Merged PRs above the January 2025 level, measured monthly" },
   { id: "SAV-07", name: "Customer contacts kept out of the BPO contact centre", useCase: "UC-CSA", type: "Hard", status: "Banked", owner: "Head of Customer Operations", evidence: "BPO invoice is billed per contact" },
   { id: "SAV-08", name: "Document processing: temporary staff hours", useCase: "UC-DOC", type: "Hard", status: "Banked", owner: "Head of Finance Shared Services", evidence: "Temporary staff invoices reduced" },
-  { id: "SAV-09", name: "Model routing to small models (FinOps, all use cases)", useCase: "UC-PLAT", type: "Cost avoidance", status: "Banked", owner: "Head of AI Platform", evidence: "FY2027 budget built on the routed model mix" },
-  { id: "SAV-10", name: "Coding assistant seat rightsizing", useCase: "UC-CODE", type: "Hard", status: "Banked", owner: "Head of AI Platform", evidence: "Unused seats removed at renewal, June 2026" },
+  { id: "SAV-09", name: "Model routing to small models (FinOps, all use cases)", useCase: "UC-PLAT", type: "Cost avoidance", status: "Banked", owner: "Head of AI Platform", evidence: "FY2027 budget built on the routed model mix", reducesAiSpend: true },
+  { id: "SAV-10", name: "Coding assistant seat rightsizing", useCase: "UC-CODE", type: "Hard", status: "Banked", owner: "Head of AI Platform", evidence: "Unused seats removed at renewal, June 2026", reducesAiSpend: true },
   { id: "SAV-11", name: "Knowledge assistant: employee time saved", useCase: "UC-KNOW", type: "Soft", status: "Identified", owner: "CIO", evidence: "Survey estimate; no budget line changed" },
 ];
 
@@ -88,13 +90,14 @@ export function transitionCosts(): TransitionRow[] {
   const out: TransitionRow[] = [];
   for (const m of ["2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09"])
     out.push({ month: m, useCase: "UC-CODE", item: "Coding agent enablement and training", kind: "One-off opex", amount: toCents(100_000) });
-  for (const m of ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06"])
-    out.push({ month: m, useCase: "UC-CODE", item: "Agent platform integration and guardrails build", kind: "Capex (cash)", amount: toCents(2_000_000 / 6) });
+  const buildMonths = ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06"];
+  allocateCents(toCents(2_000_000), buildMonths.map(() => 1)).forEach((amount, i) =>
+    out.push({ month: buildMonths[i]!, useCase: "UC-CODE", item: "Agent platform integration and guardrails build", kind: "Capex (cash)", amount }));
   for (const m of MONTHS.filter((x) => x >= "2025-07")) out.push({ month: m, useCase: "UC-CODE", item: "Agent platform integration and guardrails build: amortisation", kind: "Amortisation", amount: toCents(2_000_000 / 36) });
   const red = ENGINEERING.redundancy;
-  out.push({ month: red.offerMonth, useCase: "UC-CODE", item: "Termination benefits, 18 QA roles (IAS 19.165)", kind: "One-off opex", amount: toCents(red.terminationBenefits) });
+  out.push({ month: red.offerMonth, useCase: "UC-CODE", item: "Termination benefits, 18 QA roles (IAS 19.165-166)", kind: "One-off opex", amount: toCents(red.terminationBenefits) });
   for (const b of BUILDS) {
-    for (const m of b.months) out.push({ month: m, useCase: b.useCase, item: b.item, kind: "Capex (cash)", amount: toCents(b.usd / b.months.length) });
+    allocateCents(toCents(b.usd), b.months.map(() => 1)).forEach((amount, i) => out.push({ month: b.months[i]!, useCase: b.useCase, item: b.item, kind: "Capex (cash)", amount }));
     const monthly = toCents(b.usd / 36);
     for (const m of MONTHS.filter((x) => x >= b.goLive)) out.push({ month: m, useCase: b.useCase, item: `${b.item}: amortisation`, kind: "Amortisation", amount: monthly });
   }

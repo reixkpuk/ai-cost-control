@@ -134,24 +134,28 @@ export interface NetBenefit {
   oneOff: Cents;
   net: Cents;
   soft: Cents;
+  /** Savings that are cuts in AI spend itself (model routing, seat rightsizing): memo, already in aiSpend. */
+  inAiSpend: Cents;
 }
 /**
- * Net AI benefit, P&L view: hard savings and cost avoidance, with engineering restated to what agent output explains,
+ * Net AI benefit, cost view (before IAS 38 capitalisation; the EBITDA effect is on the accounting page): hard savings and cost avoidance, with engineering restated to what agent output explains,
  * less all AI spend and one-off costs (opex and amortisation). Soft savings are shown, never added.
  */
 export function netBenefit(m: Model, s: YearScope): NetBenefit {
   const sav = savingsByInitiative(m, s);
   const eng = sav.filter((i) => i.useCase === "UC-CODE");
   const engineeringCuts = sumC(eng.filter((i) => i.type === "Hard"), (i) => i.amount);
-  const engAvoid = sumC(eng.filter((i) => i.type === "Cost avoidance"), (i) => i.amount);
+  const engAvoid = sumC(eng.filter((i) => i.type === "Cost avoidance" && !i.reducesAiSpend), (i) => i.amount);
   const attributionAdjustment = agentAttributable(m, s) - engineeringCuts - engAvoid;
-  const otherHard = sumC(sav.filter((i) => i.useCase !== "UC-CODE" && i.type === "Hard"), (i) => i.amount);
-  const avoidance = sumC(sav.filter((i) => i.type === "Cost avoidance"), (i) => i.amount);
+  const otherHard = sumC(sav.filter((i) => i.useCase !== "UC-CODE" && i.type === "Hard" && !i.reducesAiSpend), (i) => i.amount);
+  // Model routing and seat rightsizing cut AI spend itself: the lower spend already carries them (memo only).
+  const avoidance = sumC(sav.filter((i) => i.type === "Cost avoidance" && !i.reducesAiSpend), (i) => i.amount);
+  const inAiSpend = sumC(sav.filter((i) => i.reducesAiSpend), (i) => i.amount);
   const aiSpend = spend(m, s);
   const oneOff = sumC(m.transition.filter((t) => inScope(t.month, s) && t.kind !== "Capex (cash)"), (t) => t.amount);
   const soft = sumC(sav.filter((i) => i.type === "Soft"), (i) => i.amount);
   const net = engineeringCuts + attributionAdjustment + otherHard + avoidance - aiSpend - oneOff;
-  return { engineeringCuts, attributionAdjustment, otherHard, avoidance, aiSpend, oneOff, net, soft };
+  return { engineeringCuts, attributionAdjustment, otherHard, avoidance, aiSpend, oneOff, net, soft, inAiSpend };
 }
 
 // ---------------------------------------------------------------- commitment and headline

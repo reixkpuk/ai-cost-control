@@ -72,12 +72,13 @@ export interface BarSeries {
  * Vertical bars by category (months or years). Stacked: segments with a 2px surface gap and the top segment rounded.
  * Grouped: bars side by side. A dashed marker can split actual and forecast months.
  */
-export function barOption(t: ChartTheme, labels: string[], series: BarSeries[], fmt: Fmt, opts: { stacked?: boolean; markAt?: string; markLabel?: string } = {}): ChartOption {
+export function barOption(t: ChartTheme, labels: string[], series: BarSeries[], fmt: Fmt, opts: { stacked?: boolean; markAt?: string; markLabel?: string; narrow?: boolean } = {}): ChartOption {
   const showLegend = series.length > 1;
   const n = labels.length;
   return {
     ...base(t),
-    grid: { left: 8, right: 16, top: showLegend ? 40 : 16, bottom: 8, containLabel: true },
+    // Six legend items wrap to three rows on a phone: leave room for them.
+    grid: { left: 8, right: 16, top: showLegend ? (opts.narrow && series.length > 3 ? 84 : 40) : 16, bottom: 8, containLabel: true },
     legend: showLegend ? legend(t, "roundRect") : undefined,
     tooltip: { ...base(t).tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: t.mode === "dark" ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)" } }, valueFormatter: (v: number) => fmt(v) },
     xAxis: { type: "category", data: labels, axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false }, axisLabel: { ...axisLabel(t), hideOverlap: true } },
@@ -106,13 +107,13 @@ export function hStackOption(t: ChartTheme, rows: string[], series: BarSeries[],
     ...base(t),
     grid: { left: 8, right: 56, top: 40, bottom: 8, containLabel: true },
     legend: legend(t, "roundRect"),
-    tooltip: { ...base(t).tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(0,0,0,0.04)" } }, valueFormatter: (v: number) => fmt(v) },
-    xAxis: valueAxis(t, fmt),
+    tooltip: { ...base(t).tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: t.mode === "dark" ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.04)" } }, valueFormatter: (v: number) => fmt(v) },
+    xAxis: { ...valueAxis(t, fmt), splitNumber: 3, axisLabel: { ...axisLabel(t), formatter: fmt, hideOverlap: true } },
     yAxis: { type: "category", inverse: true, data: rows, axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false }, axisLabel: { ...axisLabel(t), color: t.text, width: 140, overflow: "break" } },
     series: series.map((s, i) => ({
       name: s.name, type: "bar", stack: "total", barMaxWidth: 24,
       data: s.values.map((v, j) => {
-        const isEnd = series.slice(i + 1).every((x) => (x.values[j] ?? 0) === 0);
+        const isEnd = v !== 0 && series.slice(i + 1).every((x) => (x.values[j] ?? 0) === 0);
         const total = series.reduce((a, x) => a + (x.values[j] ?? 0), 0);
         return { value: v, itemStyle: { borderRadius: isEnd ? [0, 4, 4, 0] : 0 }, label: isEnd ? { show: true, position: "right", color: t.text, fontSize: 12, formatter: () => fmt(total) } : undefined };
       }),

@@ -55,7 +55,8 @@ export function Method({ theme }: { theme: ChartTheme }) {
             ["AI seat licences (coding assistant, office copilot)", "Expensed: general tools, not directly attributable to one asset", "IAS 38.67, company policy"],
             ["Configuring a SaaS AI tool the company does not control", "Expensed as incurred", "IFRIC agenda decision, April 2021"],
             ["Customer service agent and document processing builds", "Capitalised, amortised over 36 months from go-live", "IAS 38.57, 38.97"],
-            ["Voluntary redundancy, 18 QA roles", "Provision when the offer can no longer be withdrawn (September 2026)", "IAS 19.165(a)"],
+            ["Agent platform integration and guardrails build", "Capitalised: code the company controls, amortised over 36 months", "IAS 38.57; unlike SaaS configuration"],
+            ["Voluntary redundancy, 18 QA roles", "Provision when the offer can no longer be withdrawn (September 2026)", "IAS 19.165(a), 19.166"],
             ["Take-or-pay shortfall, Model vendor A", "Onerous contract provision for the unavoidable cost, November 2026", "IAS 37.66-68"],
           ]}
           csvName="accounting-policies.csv"
