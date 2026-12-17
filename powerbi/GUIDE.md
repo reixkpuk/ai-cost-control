@@ -30,4 +30,5 @@ Year and Month slicers are synced across pages. Trend charts that show every mon
 AI spend $16.0M, $0.7M over budget; tagged 96% (Nov 2026); net AI benefit +$0.3M (FY2027 +$26.5M); engineering cuts
 $22.3M of which $13.7M explained by agents; soft savings $5.3M; agent pull request $336 against $1,372 (Nov 2026);
 service conversation $1.38, document $0.41; coding agents NPV $66.3M against $69.6M approved. All tie to the engine
-(`test/headlines.test.ts`).
+(`test/headlines.test.ts`). `test/powerbi-figures.test.ts` recomputes them from the `data/` CSVs the report loads,
+the way `measures.dax` computes them, for FY2025 to FY2027, and fails if a measure's logic and the engine drift apart.

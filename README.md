@@ -147,7 +147,7 @@ All money is in USD with two decimals, computed from integer cents. Months are `
 
 - `src/engine/`: the calculation engine (generator, spend and showback, benefits and accounting, investment maths, figures for the pages).
 - `scripts/build-data.ts`: builds the model and writes `data/`.
-- `test/`: engine tests.
+- `test/`: engine tests, the figures quoted in the write-ups (`headlines.test.ts`), the Power BI drift test (`powerbi.test.ts`) and a tie-out of the Power BI check figures, recomputed from `data/` the way the measures compute them (`powerbi-figures.test.ts`).
 - `web/`: the web app (React, ECharts), seven pages.
 - `docs/case-study.md`: the write-up for the portfolio site.
 
