@@ -95,6 +95,7 @@ export function Method({ theme }: { theme: ChartTheme }) {
           <dt>Showback</dt><dd>Tagged cost to its use case; untagged cost by the tagged split of the same vendor and month; the shared platform by token share; use cases to business units; shared tools by employees.</dd>
           <dt>Savings</dt><dd>Engineering credited only with the cost of the same output without agents, less actual labour. Hard and avoidance count; soft never does.</dd>
           <dt>Budget</dt><dd>The plan model times a factor per category and year, so variances show where plans were wrong (token usage above plan, seats below).</dd>
+          <dt>Explain this result</dt><dd>The Summary explanation only puts the engine's figures into words. Each point cites its facts, and an explanation with a number that is not a cited fact is rejected, whether it was prepared or written by Claude. The wording itself is not tested, so the sources are listed under each point.</dd>
           <dt>Money</dt><dd>Integer cents throughout; splits use largest-remainder allocation so parts add up to the cent.</dd>
         </dl>
       </section>

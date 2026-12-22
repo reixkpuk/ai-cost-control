@@ -294,3 +294,17 @@ dl.facts dd { margin: 0; }
 .table-wrap table.wide { min-width: 560px; }
 .back { font-weight: 600; text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
 .back:hover { background: var(--surface-2); }
+
+/* Explain this result */
+.explain-out:focus { outline: none; }
+.explain-headline { font-weight: 600; margin: 0 0 8px; max-width: 980px; }
+.explain-points { margin: 0 0 8px; padding-left: 20px; }
+.explain-points li { margin: 6px 0; max-width: 980px; }
+.explain-src { display: block; margin-top: 2px; }
+.explain .card-actions { flex: none; }
+.explain-key { margin-top: 10px; }
+.explain-key summary { cursor: pointer; color: var(--accent-ink); }
+.explain-key form { margin-top: 8px; max-width: 520px; }
+.explain-key-row { display: flex; gap: 8px; margin-top: 4px; }
+.explain-key-row input { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .explain .card-head { flex-direction: column; } .explain .card-actions { justify-content: flex-start; } }

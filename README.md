@@ -98,6 +98,14 @@ Actual months come from the generator with seeded noise. Forecast months (Decemb
 | Voluntary redundancy | Provision when the offer can no longer be withdrawn, September 2026 (IAS 19.165(a), 19.166) |
 | Take-or-pay shortfall | Onerous contract provision for the unavoidable cost, November 2026 (IAS 37.66-68) |
 
+## Explain this result
+
+The card on the Summary page explains the year in plain English: why spend differs from budget, whether AI pays back, and what next year's forecast rests on.
+
+- **Facts:** `src/engine/explain.ts` turns the engine's figures into facts, each with an id and the exact text of its value.
+- **Who writes it:** by default the explanation is prepared from the facts, without AI. With your own API key, Claude writes it (`src/ai/explain.ts`, structured output). The key stays in the browser tab and is sent only to the Claude API.
+- **Control:** `checkExplanation` rejects an explanation that cites an unknown fact, or whose text holds a number, or a written sign, that is not in one of its cited facts. So no number on screen comes from the model. The control tests numbers written in digits, not the wording: a wrong "over" or "under" is for the reader to catch, which is why every point lists its sources.
+
 ## Control checks
 
 `npm run build:data` stops if any check fails. They are written to `data/fact_controls.csv` and shown in the app.
@@ -145,9 +153,10 @@ All money is in USD with two decimals, computed from integer cents. Months are `
 
 ## Repository
 
-- `src/engine/`: the calculation engine (generator, spend and showback, benefits and accounting, investment maths, figures for the pages).
+- `src/engine/`: the calculation engine (generator, spend and showback, benefits and accounting, investment maths, figures for the pages, facts and control for the explanation).
+- `src/ai/explain.ts`: the call to Claude for "Explain this result" (live mode).
 - `scripts/build-data.ts`: builds the model and writes `data/`.
-- `test/`: engine tests, the figures quoted in the write-ups (`headlines.test.ts`), the Power BI drift test (`powerbi.test.ts`) and a tie-out of the Power BI check figures, recomputed from `data/` the way the measures compute them (`powerbi-figures.test.ts`).
+- `test/`: engine tests, the figures quoted in the write-ups (`headlines.test.ts`), the Power BI drift test (`powerbi.test.ts`) and a tie-out of the Power BI check figures, recomputed from `data/` the way the measures compute them (`powerbi-figures.test.ts`), and the control on "Explain this result" with a stubbed API (`explain.test.ts`).
 - `web/`: the web app (React, ECharts), seven pages.
 - `docs/case-study.md`: the write-up for the portfolio site.
 

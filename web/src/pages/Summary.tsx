@@ -4,6 +4,7 @@ import { agentAttributable, budget, budgetInMonth, commitmentStatus, engineering
 import { getModel } from "../model";
 import { EChart } from "../components/EChart";
 import { ChartCard } from "../components/ChartCard";
+import { ExplainCard } from "../components/ExplainCard";
 import { StatTile } from "../components/StatTile";
 import { lineOption } from "../components/charts";
 import { monthLabel, pct, share, signedUsdM, usd2, usdM } from "../format";
@@ -74,6 +75,8 @@ export function Summary({ theme, go }: { theme: ChartTheme; go: (page: string) =
           ], fmtM, LAST_ACTUAL, { min: 0 })}
         />
       </ChartCard>
+
+      <ExplainCard />
 
       <section className="card">
         <h3>Messages for management</h3>
