@@ -966,7 +966,7 @@ const PAGES: PageSpec[] = [
         roles: { Category: [dateAxis], Y: [mea("Output in FTE", "Output in FTE"), mea("Engineering FTE", "Headcount")] },
         sort: [{ field: dateAxis, direction: "Ascending" }],
         noFilterFrom: ["slicer_month"],
-        objects: { ...seriesStyle([[mea("Output in FTE"), TEAL], [mea("Engineering FTE"), BLUE]]), valueAxis: [{ properties: { start: lit(600) } }] },
+        objects: { ...seriesStyle([[mea("Output in FTE"), TEAL], [mea("Engineering FTE"), BLUE]]), valueAxis: [{ properties: { start: lit(400) } }] },
       },
       {
         type: "tableEx", id: "teams", box: { x: X0 + 532, y: TOP, w: CW - 532, h: 266 }, title: mea("Title Teams"),
