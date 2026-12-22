@@ -69,7 +69,7 @@ Eight checks run on every build and stop it if one fails: spend lines equal sour
 
 ## 4. What management gets
 
-- **Summary:** spend against budget, net AI benefit, tagging coverage, and agents' net output, with five messages that link to the detail.
+- **Summary:** spend against budget, net AI benefit, tagging coverage, and agents' net output, with five messages that link to the detail. "Explain this result" puts the year into plain English, prepared from the engine or written by Claude with the reader's own key; every number in it must be one the engine supplied, or the explanation is rejected.
 - **Spend tracking:** monthly spend by category, tagging coverage, the commitment burn-down, showback by use case and business unit, budget variance and the taxonomy.
 - **Unit economics:** price per token against volume, and cost per unit of work against the alternative.
 - **Agents vs developers:** cost of a pull request built up from tokens, platform, review and rework; headcount against output; a reconciliation of who left and what agents replaced; the digital workforce register.
